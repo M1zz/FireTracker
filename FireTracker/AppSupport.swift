@@ -11,7 +11,9 @@
 import SwiftUI
 import SwiftData
 import UserNotifications
+#if !os(macOS)
 import BackgroundTasks
+#endif
 import WidgetKit
 
 // MARK: - 저장 실패 알림
@@ -55,6 +57,9 @@ final class AppRouter {
     var showSellSignals = false
     // Siri · Spotlight 에서 고른 자산 — 자산 탭이 그 자산을 열고 비운다 (→ FireIntents.swift)
     var openAsset: UUID?
+    // 잔액 입력 화면(⌘N) · 새 자산(⇧⌘N) — 메뉴 막대 · 키보드 단축키가 연다.
+    var showBalanceEntry = false
+    var addAssetRequested = false
 
     enum Tab { static let dashboard = 0, assets = 1, journey = 2, calc = 3, settings = 4 }
 }
@@ -511,9 +516,11 @@ enum SellWatch {
 
     /// 다음 백그라운드 확인을 iOS 에 부탁한다. 언제 깨울지는 iOS 가 정한다(빨라야 1시간 뒤).
     static func scheduleBackgroundCheck() {
+        #if !os(macOS)
         let request = BGAppRefreshTaskRequest(identifier: taskID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 60 * 60)
         try? BGTaskScheduler.shared.submit(request)
+        #endif
     }
 }
 

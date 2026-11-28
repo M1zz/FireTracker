@@ -90,8 +90,11 @@ struct RootView: View {
         }
         .tint(Theme.accentText)
         // 펴면 시스템 탭바 대신 고르는 쪽 판 바닥에 막대가 선다. 대시보드는 늘 오른쪽 판에 있다.
+        // 맥은 접히지 않으니 창 위 탭 그대로.
+        #if !os(macOS)
         .foldTabBar(items: FoldTab<EmptyView>.items,
                     selected: router.selectedTab == 0 ? 1 : router.selectedTab) { router.selectedTab = $0 }
+        #endif
         .foldDashboardRedirect(selectedTab: $router.selectedTab)
         // Bigger baseline text, but still scales with the system text-size
         // setting (floor at xLarge, capped before the extreme accessibility
@@ -99,10 +102,7 @@ struct RootView: View {
         .dynamicTypeSize(.xLarge ... .accessibility1)
         // Dismiss the keyboard when switching tabs (e.g. leaving 설정 mid-edit).
         .onChange(of: router.selectedTab) { _, _ in
-            UIApplication.shared.sendAction(
-                #selector(UIResponder.resignFirstResponder),
-                to: nil, from: nil, for: nil
-            )
+            dismissKeyboard()
         }
         .onAppear {
             bootstrapSettings()
@@ -144,6 +144,8 @@ struct RootView: View {
         .sheet(isPresented: $router.showSellSignals, onDismiss: { router.sellFocus = nil }) {
             NavigationStack { SellSignalsView(focus: router.sellFocus, asSheet: true) }
         }
+        // 월말 잔액 입력 — ⌘N 이나 자산 탭의 + 메뉴에서.
+        .sheet(isPresented: $router.showBalanceEntry) { BalanceEntryView() }
         // 다른 기기의 변경이 내려오면 같은 날 기록·설정이 둘이 될 수 있다 — 하나만 남긴다.
         .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)) { _ in
             guard SyncManager.activeThisLaunch else { return }
@@ -266,6 +268,7 @@ struct RootView: View {
             try? context.save()
         }
 
+        #if canImport(UIKit)
         // Bars use dynamic colors so they adapt to light/dark automatically.
         let tabAppearance = UITabBarAppearance()
         tabAppearance.configureWithOpaqueBackground()
@@ -282,6 +285,7 @@ struct RootView: View {
         navAppearance.shadowColor = .clear
         UINavigationBar.appearance().standardAppearance = navAppearance
         UINavigationBar.appearance().compactAppearance = navAppearance
+        #endif
     }
 }
 
@@ -462,10 +466,13 @@ struct FoldTab<Choose: View>: View {
         // 아이패드 · 맥 · 비전의 넓은 창도 같은 두 판으로. 두 판 사이도 같은 바탕.
         .wideSplit()
         .background(Theme.bg.ignoresSafeArea())
+        #if !os(macOS)
         .foldTabBarRoom()
+        #endif
     }
 }
 
+#if !os(macOS)
 extension FoldTab where Choose == EmptyView {
     /// 펼쳤을 때 고르는 쪽 판 바닥에 서는 칸. 대시보드(0)는 늘 오른쪽 판에 있으므로 빠진다.
     @MainActor static var items: [FoldTabBar<Int>.Item] {
@@ -477,6 +484,7 @@ extension FoldTab where Choose == EmptyView {
         ]
     }
 }
+#endif
 
 extension View {
     /// 펼친 화면에서 대시보드 탭에 있으면 자산 탭으로 옮긴다. 대시보드는 그 오른쪽 판에 그대로 서 있다.

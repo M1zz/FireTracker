@@ -658,9 +658,23 @@ private struct BackupRestoreModifiers: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            #if os(macOS)
+            // 맥은 저장 위치를 고르는 창으로 백업 파일을 내보낸다.
+            .onChange(of: showShareSheet) { _, shown in
+                guard shown, let shareURL else { return }
+                showShareSheet = false
+                let panel = NSSavePanel()
+                panel.nameFieldStringValue = shareURL.lastPathComponent
+                panel.allowedContentTypes = [.json]
+                guard panel.runModal() == .OK, let target = panel.url else { return }
+                try? FileManager.default.removeItem(at: target)
+                try? FileManager.default.copyItem(at: shareURL, to: target)
+            }
+            #else
             .sheet(isPresented: $showShareSheet) {
                 if let shareURL { ShareSheet(items: [shareURL]) }
             }
+            #endif
             .fileImporter(isPresented: $showImporter,
                           allowedContentTypes: [.json],
                           allowsMultipleSelection: false,
@@ -681,6 +695,7 @@ private struct BackupRestoreModifiers: ViewModifier {
     }
 }
 
+#if canImport(UIKit)
 // 시스템 공유 시트 — 백업 파일을 파일 앱·iCloud·메일 등 어디로든 저장/전송.
 private struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -689,6 +704,7 @@ private struct ShareSheet: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
+#endif
 
 // 기기에 보관된 자동 백업 목록 — 날짜를 골라 그 시점으로 복원.
 private struct AutoBackupListView: View {

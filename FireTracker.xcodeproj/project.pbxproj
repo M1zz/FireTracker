@@ -61,6 +61,8 @@
 		EE2A5530FE505FB7D9D0AFE6 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2FA7A0D0A2BBD3B0B029E932 /* LeeoKit */; };
 		F3808CA53E41CA8046B99C85 /* FireTrackerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54AFE0290DA1AF556C4A919F /* FireTrackerWidget.swift */; };
 		FC4D1E8C3D32AC434F856C74 /* AppSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */; };
+		FACC3074CF0B4D57A3A99804 /* BalanceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB82462916E7466CACAECD8A /* BalanceEntryView.swift */; };
+		6169557EB0D44CDD91E3F969 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457EC16CCBCA414D9496D369 /* Platform.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,6 +91,8 @@
 
 /* Begin PBXFileReference section */
 		07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppSupport.swift; sourceTree = "<group>"; };
+		AB82462916E7466CACAECD8A /* BalanceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BalanceEntryView.swift; sourceTree = "<group>"; };
+		457EC16CCBCA414D9496D369 /* Platform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
 		1565B7348B6849C756363468 /* FireTrackerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerSpec.swift; sourceTree = "<group>"; };
 		25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		54AFE0290DA1AF556C4A919F /* FireTrackerWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerWidget.swift; sourceTree = "<group>"; };
@@ -240,6 +244,8 @@
 				B1000014 /* SavedCalcsView.swift */,
 				B1000013 /* SavedCalc.swift */,
 				07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */,
+				AB82462916E7466CACAECD8A /* BalanceEntryView.swift */,
+				457EC16CCBCA414D9496D369 /* Platform.swift */,
 				D870EF53B2A69CD2BBCA3E3C /* FireSummary.swift */,
 				CF6903DE5951883DA07B7400 /* QuickStartView.swift */,
 				25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */,
@@ -437,6 +443,8 @@
 				A1000014 /* SavedCalcsView.swift in Sources */,
 				A1000013 /* SavedCalc.swift in Sources */,
 				FC4D1E8C3D32AC434F856C74 /* AppSupport.swift in Sources */,
+				FACC3074CF0B4D57A3A99804 /* BalanceEntryView.swift in Sources */,
+				6169557EB0D44CDD91E3F969 /* Platform.swift in Sources */,
 				0AD91CF5213402C3FF4D8D9E /* FireSummary.swift in Sources */,
 				B80435CC7F315916A1F7D98D /* QuickStartView.swift in Sources */,
 				26E3C379EC0E6B701F33EE88 /* FireIntents.swift in Sources */,
@@ -625,9 +633,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FireTracker/FireTracker.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "FireTracker/FireTracker-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 24;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FireTracker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "퇴사각";
@@ -642,12 +653,13 @@
 				MARKETING_VERSION = 1.2.9;
 				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
@@ -658,9 +670,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FireTracker/FireTracker.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "FireTracker/FireTracker-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 24;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FireTracker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "퇴사각";
@@ -675,12 +690,13 @@
 				MARKETING_VERSION = 1.2.9;
 				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
@@ -723,7 +739,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.51.2;
+				minimumVersion = 3.54.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

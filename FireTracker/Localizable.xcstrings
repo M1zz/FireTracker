@@ -2724,6 +2724,302 @@
         }
       }
     },
+    "Mac 앱" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيق Mac"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikace pro Mac"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App til Mac"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-App"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εφαρμογή για Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac app"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App para Mac"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-appi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App pour Mac"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikasi Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App per Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macアプリ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App for Mac"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App voor Mac"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacja na Maca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App para Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение для Mac"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App för Mac"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แอปสำหรับ Mac"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac uygulaması"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng cho Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac 版 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac 版 App"
+          }
+        }
+      }
+    },
+    "Mac의 넓은 창에서 자산과 퇴사 날짜를 함께 보고, 월말 잔액은 키보드로 빠르게 넣어요. iCloud 동기화를 켜면 아이폰 기록이 그대로 와요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض أصولك وتاريخ استقالتك جنبًا إلى جنب في نافذة Mac واسعة، وأدخل أرصدة نهاية الشهر بسرعة من لوحة المفاتيح. شغّل مزامنة iCloud لتصلك سجلات iPhone كما هي."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Majetek a datum odchodu vedle sebe v širokém okně Macu, zůstatky na konci měsíce rychle zadáte z klávesnice. Zapněte synchronizaci přes iCloud a záznamy z iPhonu dorazí tak, jak jsou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dine aktiver og din stopdato side om side i et bredt Mac-vindue, og indtast saldi ved månedens udgang hurtigt fra tastaturet. Slå iCloud-synkronisering til, så kommer dine iPhone-registreringer direkte over."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh Vermögen und Ausstiegsdatum nebeneinander im großen Mac-Fenster und trag Monatsend-Salden schnell per Tastatur ein. Mit iCloud-Sync kommen deine iPhone-Einträge direkt mit."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε τα περιουσιακά σας στοιχεία και την ημερομηνία αποχώρησης δίπλα δίπλα σε ένα φαρδύ παράθυρο του Mac και περάστε γρήγορα τα υπόλοιπα του τέλους του μήνα από το πληκτρολόγιο. Με τον συγχρονισμό iCloud οι καταγραφές του iPhone έρχονται όπως είναι."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your assets and your quit date side by side in a wide Mac window, and type in month-end balances quickly from the keyboard. Turn on iCloud sync and your iPhone records come right over."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your assets and your quit date side by side in a wide Mac window, and type in month-end balances quickly from the keyboard. Turn on iCloud sync and your iPhone records come straight over."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve tus activos y tu fecha de salida juntos en una ventana amplia del Mac, y anota los saldos de fin de mes rápido con el teclado. Activa la sincronización con iCloud y tus registros del iPhone llegan tal cual."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näet varasi ja lopettamispäiväsi rinnakkain Macin leveässä ikkunassa ja syötät kuun lopun saldot nopeasti näppäimistöltä. Kun iCloud-synkronointi on päällä, iPhonen kirjaukset tulevat sellaisinaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez vos actifs et votre date de départ côte à côte dans une grande fenêtre sur Mac, et saisissez vite les soldes de fin de mois au clavier. Activez la synchronisation iCloud et vos relevés de l’iPhone arrivent tels quels."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat aset dan tanggal resign berdampingan di jendela lebar Mac, dan isi saldo akhir bulan dengan cepat lewat keyboard. Nyalakan sinkronisasi iCloud, catatan dari iPhone langsung ikut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda patrimonio e data di uscita affiancati in un’ampia finestra del Mac e inserisci in fretta i saldi di fine mese dalla tastiera. Attiva la sincronizzazione iCloud e le registrazioni dell’iPhone arrivano così come sono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macの広いウインドウで資産と退職日を並べて見られ、月末の残高はキーボードで素早く入力できます。iCloud同期をオンにすればiPhoneの記録がそのまま届きます。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eiendelene og sluttdatoen side om side i et bredt Mac-vindu, og skriv inn saldoer ved månedsslutt raskt fra tastaturet. Slå på iCloud-synkronisering, så kommer iPhone-registreringene rett over."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie je bezittingen en je stopdatum naast elkaar in een breed Mac-venster, en tik saldi aan het eind van de maand snel in met het toetsenbord. Zet iCloud-synchronisatie aan en je iPhone-gegevens komen er zo bij."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz majątek i datę odejścia obok siebie w szerokim oknie Maca, a salda na koniec miesiąca wpisuj szybko z klawiatury. Włącz synchronizację iCloud, a zapisy z iPhone’a pojawią się bez zmian."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja seus ativos e sua data de saída lado a lado numa janela ampla do Mac e digite os saldos do fim do mês rapidinho pelo teclado. Ative a sincronização com o iCloud e os registros do iPhone chegam do jeito que estão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активы и дата увольнения рядом в широком окне Mac, а остатки на конец месяца быстро вводятся с клавиатуры. Включите синхронизацию iCloud — и записи с iPhone появятся как есть."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dina tillgångar och ditt slutdatum sida vid sida i ett brett Mac-fönster, och skriv in saldon vid månadsskiftet snabbt med tangentbordet. Slå på iCloud-synkronisering så kommer dina iPhone-poster direkt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูสินทรัพย์คู่กับวันลาออกในหน้าต่างกว้างบน Mac และกรอกยอดคงเหลือสิ้นเดือนด้วยคีย์บอร์ดได้รวดเร็ว เปิดการซิงค์ iCloud แล้วบันทึกจาก iPhone จะตามมาครบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’in geniş penceresinde varlıklarını ve istifa tarihini yan yana gör, ay sonu bakiyelerini klavyeyle hızlıca gir. iCloud eşzamanlamayı açarsan iPhone’daki kayıtlar olduğu gibi gelir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem tài sản và ngày nghỉ việc cạnh nhau trên cửa sổ rộng của Mac, nhập số dư cuối tháng thật nhanh bằng bàn phím. Bật đồng bộ iCloud là dữ liệu từ iPhone sang ngay."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 的宽窗口中同时查看资产和辞职日期，月底余额用键盘快速录入。打开 iCloud 同步后，iPhone 上的记录会原样同步过来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 的寬視窗中同時查看資產和離職日期，月底餘額用鍵盤快速輸入。開啟 iCloud 同步後，iPhone 上的紀錄會原封不動同步過來。"
+          }
+        }
+      }
+    },
     "‘%@’ 갱신 · %@ → %@원" : {
       "comment" : "A line that shows the name of the matched asset, and the difference in the amount between the old and new values.",
       "isCommentAutoGenerated" : true,
@@ -168818,6 +169114,154 @@
         }
       }
     },
+    "잔액 입력" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث الأرصدة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadat zůstatky"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdater saldi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salden eintragen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημέρωση υπολοίπων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Balances"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Balances"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar saldos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitä saldot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour les soldes"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perbarui saldo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna saldi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残高を入力"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater saldoer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saldi bijwerken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz salda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar saldos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ввести остатки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppdatera saldon"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กรอกยอดคงเหลือ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakiyeleri gir"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập số dư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录入余额"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入餘額"
+          }
+        }
+      }
+    },
     "잘못된 요청 주소" : {
       "localizations" : {
         "ar" : {
@@ -193668,6 +194112,154 @@
         }
       }
     },
+    "직접 넣는 자산이 없어요. 시세로 매기는 자산은 저절로 갱신돼요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أصول مُدخلة يدويًا. الأصول المقيّمة بسعر السوق تتحدّث تلقائيًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemáte žádná ručně zadaná aktiva. Aktiva oceněná tržní cenou se aktualizují sama."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har ingen manuelt indtastede aktiver. Aktiver til markedspris opdateres af sig selv."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast keine manuell erfassten Vermögenswerte. Werte mit Marktpreis aktualisieren sich von selbst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν έχετε στοιχεία που καταχωρίσατε χειροκίνητα. Όσα αποτιμώνται σε τιμή αγοράς ενημερώνονται μόνα τους."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have no manually entered assets. Assets valued at market prices update on their own."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have no manually entered assets. Assets valued at market prices update on their own."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tienes activos introducidos a mano. Los que se valoran a precio de mercado se actualizan solos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinulla ei ole käsin syötettyjä varoja. Markkinahintaan arvostetut varat päivittyvät itsestään."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun actif saisi à la main. Les actifs valorisés au prix du marché se mettent à jour tout seuls."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada aset yang diisi manual. Aset dengan harga pasar diperbarui sendiri."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai beni inseriti a mano. Quelli valutati a prezzo di mercato si aggiornano da soli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手入力の資産がありません。時価で評価する資産は自動で更新されます。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har ingen manuelt registrerte eiendeler. Eiendeler til markedspris oppdateres av seg selv."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt geen handmatig ingevoerde bezittingen. Bezittingen tegen marktprijs worden vanzelf bijgewerkt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie masz aktywów wpisanych ręcznie. Aktywa wyceniane po cenie rynkowej aktualizują się same."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não tem ativos inseridos à mão. Os avaliados a preço de mercado se atualizam sozinhos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет активов, введённых вручную. Активы по рыночной цене обновляются сами."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har inga manuellt inmatade tillgångar. Tillgångar till marknadspris uppdateras av sig själva."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีสินทรัพย์ที่กรอกเอง สินทรัพย์ที่คิดตามราคาตลาดจะอัปเดตเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle girilen varlığın yok. Piyasa fiyatıyla değerlenen varlıklar kendiliğinden güncellenir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có tài sản nhập tay. Tài sản tính theo giá thị trường sẽ tự cập nhật."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有手动录入的资产。按市价计算的资产会自动更新。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有手動輸入的資產。按市價計算的資產會自動更新。"
+          }
+        }
+      }
+    },
     "직접 입력" : {
       "comment" : "A section for adding a custom category.",
       "isCommentAutoGenerated" : true,
@@ -202221,6 +202813,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "計程車"
+          }
+        }
+      }
+    },
+    "탭이나 리턴으로 다음 칸으로 넘어가요. 마지막 칸에서 리턴을 누르면 저장해요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط Tab أو Return للانتقال إلى الحقل التالي. الضغط على Return في الحقل الأخير يحفظ."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab nebo Return přejde na další pole. Return v posledním poli uloží."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på Tab eller Retur for at gå til næste felt. Retur i sidste felt gemmer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Tab oder Return zum nächsten Feld. Return im letzten Feld sichert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε Tab ή Return για το επόμενο πεδίο. Το Return στο τελευταίο πεδίο αποθηκεύει."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press Tab or Return to move to the next field. Return in the last field saves."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press Tab or Return to move to the next field. Return in the last field saves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa Tab o Retorno para pasar al siguiente campo. Retorno en el último guarda."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirry seuraavaan kenttään Tabilla tai Returnilla. Return viimeisessä kentässä tallentaa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab ou Retour pour passer au champ suivant. Retour dans le dernier champ enregistre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekan Tab atau Return untuk ke kolom berikutnya. Return di kolom terakhir menyimpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi Tab o Invio per passare al campo successivo. Invio nell’ultimo campo salva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabキーかReturnキーで次の欄へ。最後の欄でReturnを押すと保存します。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk Tab eller Retur for å gå til neste felt. Retur i siste felt lagrer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druk op Tab of Return voor het volgende veld. Return in het laatste veld bewaart."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab lub Return przechodzi do następnego pola. Return w ostatnim polu zapisuje."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Tab ou Return para ir ao próximo campo. Return no último campo salva."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab или Return — к следующему полю. Return в последнем поле сохраняет."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på Tabb eller Retur för att gå till nästa fält. Retur i sista fältet sparar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กด Tab หรือ Return เพื่อไปช่องถัดไป กด Return ที่ช่องสุดท้ายเพื่อบันทึก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki alana geçmek için Sekme veya Return’e bas. Son alanda Return kaydeder."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhấn Tab hoặc Return để sang ô tiếp theo. Nhấn Return ở ô cuối để lưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 Tab 或 Return 跳到下一栏。在最后一栏按 Return 即保存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 Tab 或 Return 跳到下一欄。在最後一欄按 Return 即儲存。"
           }
         }
       }

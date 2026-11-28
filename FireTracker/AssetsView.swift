@@ -4,6 +4,7 @@ import Charts
 import TipKit
 import PhotosUI
 import Vision
+import ImageIO
 import UniformTypeIdentifiers
 import LeeoKit
 
@@ -29,7 +30,9 @@ struct AssetsView: View {
     @State private var editing: Asset?
     // 스와이프로 지우기 전에 한 번 묻는다 — 지운 자산은 되돌릴 수 없다.
     @State private var pendingDelete: [Asset] = []
+    #if !os(macOS)
     @State private var editMode: EditMode = .inactive
+    #endif
     @State private var showingNew = false
     @State private var showingImport = false
     @State private var showingSellSignals = false
@@ -141,6 +144,12 @@ struct AssetsView: View {
                 guard let key else { return }
                 editing = assets.first { $0.key == key }
                 AppRouter.shared.openAsset = nil
+            }
+            // ⇧⌘N — 메뉴 막대에서 새 자산.
+            .onChange(of: AppRouter.shared.addAssetRequested, initial: true) { _, asked in
+                guard asked else { return }
+                AppRouter.shared.addAssetRequested = false
+                startNewAsset()
             }
             // 자산 변동 자동 기록은 RootView가 앱 전역에서 감지한다.
             .toolbar(.hidden, for: .navigationBar)
@@ -286,7 +295,9 @@ struct AssetsView: View {
         .scrollIndicators(.hidden)
         // 제목 바가 없으니 목록 위 기본 여백을 줄여 버튼 줄을 다른 탭과 같은 높이에 둔다.
         .contentMargins(.top, 0, for: .scrollContent)
+        #if !os(macOS)
         .environment(\.editMode, $editMode)
+        #endif
     }
 
     // 제목 바 자리에 있던 버튼들 — 새로고침 · 편집 · 추가. 목록 첫 줄에서 함께 스크롤한다.
@@ -305,6 +316,8 @@ struct AssetsView: View {
             .disabled(refresher.isRefreshing || assets.isEmpty)
             .accessibilityLabel("시세·배당 새로고침")
             Spacer()
+            // 맥 목록은 편집 모드 없이 끌어 옮기고 지운다.
+            #if !os(macOS)
             if !assets.isEmpty {
                 Button {
                     withAnimation { editMode = editMode.isEditing ? .inactive : .active }
@@ -314,7 +327,13 @@ struct AssetsView: View {
                         .topActionChip()
                 }
             }
+            #endif
             Menu {
+                if !assets.isEmpty {
+                    Button { AppRouter.shared.showBalanceEntry = true } label: {
+                        Label("잔액 입력", systemImage: "list.number")
+                    }
+                }
                 Button { showingCategoryPicker = true } label: {
                     Label("카테고리 추가", systemImage: "folder.badge.plus")
                 }
@@ -2845,8 +2864,7 @@ enum HoldingsOCR {
     private static let notNames: Set<String> = ["자산", "조회", "목표", "홈", "가계부", "건강보험",
                                                 "금융쇼핑", "투자", "주식", "전체", "국내", "해외"]
 
-    static func rows(from image: UIImage) -> [ParsedHolding] {
-        guard let cg = image.cgImage else { return [] }
+    static func rows(from cg: CGImage) -> [ParsedHolding] {
         var tokens: [Token] = []
         let request = VNRecognizeTextRequest { req, _ in
             for o in (req.results as? [VNRecognizedTextObservation]) ?? [] {
@@ -3446,9 +3464,11 @@ struct ScreenshotImportView: View {
             processing = false
             pickerItems = []
         }
-        var images: [UIImage] = []
+        var images: [CGImage] = []
         for item in items {
-            if let data = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: data) {
+            if let data = try? await item.loadTransferable(type: Data.self),
+               let source = CGImageSourceCreateWithData(data as CFData, nil),
+               let img = CGImageSourceCreateImageAtIndex(source, 0, nil) {
                 images.append(img)
             }
         }

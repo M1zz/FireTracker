@@ -21,7 +21,9 @@ struct FireTrackerApp: App {
         // 앱을 보는 중에 매도 알림이 와도 배너로 보이게.
         UNUserNotificationCenter.current().delegate = ForegroundNotificationPresenter.shared
         // 세그먼트 폭을 글자 길이에 맞춰 나눈다 — 긴 언어에서 한 칸만 '…'로 잘리지 않게.
+        #if canImport(UIKit)
         UISegmentedControl.appearance().apportionsSegmentWidthsByContent = true
+        #endif
         // 저장소는 bootstrap(백업 금고: 예약된 복원 · 업데이트 직전 백업) 뒤에 연다.
         // 프로퍼티 초기값으로 두면 init 보다 먼저 열린다.
         sharedModelContainer = Self.makeModelContainer()
@@ -79,8 +81,20 @@ struct FireTrackerApp: App {
                 .leeoSaleBanner { showsSalePaywall = true }
                 .sheet(isPresented: $showsSalePaywall) { ProPaywallView(lead: nil).environmentObject(proStore) }
                 .environmentObject(proStore)
+                #if os(macOS)
+                // 맥의 기본 모양(두 단 폼 · 테두리 단추 · 체크 상자)을 아이폰 · 아이패드와 같은 모양으로.
+                // 앱 맨 바깥에 걸어 시트 안까지 같게.
+                .formStyle(.grouped)
+                .buttonStyle(.borderless)
+                .toggleStyle(.switch)
+                #endif
         }
         .modelContainer(sharedModelContainer)
+        #if os(macOS)
+        // 넓은 창 — 왼쪽 탭과 오른쪽 대시보드가 나란히 선다(RootView 의 wideSplit).
+        .defaultSize(width: 1200, height: 820)
+        #endif
+        .commands { FireCommands() }
         // 포그라운드로 돌아올 때마다 사용 스냅샷을 다시 시도한다.
         //
         // 콜드 런치 때 한 번만 보내면, 그 순간 iCloud가 준비 안 된 사람(로그인 전,
@@ -100,9 +114,39 @@ struct FireTrackerApp: App {
             if phase != .inactive { Task { await AssetLibrary.reindex(sharedModelContainer) } }
         }
         // iOS 가 깨워 주면 시세를 확인하고, 다음 번을 다시 부탁한다.
+        #if !os(macOS)
         .backgroundTask(.appRefresh(SellWatch.taskID)) {
             await SellWatch.checkPrices(container: sharedModelContainer, force: true)
             SellWatch.scheduleBackgroundCheck()
         }
+        #endif
+    }
+}
+
+/// 키보드로 빠르게 — 메뉴 막대(맥) · ⌘ 길게 누르기(아이패드)에 보인다.
+struct FireCommands: Commands {
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {
+            Button("잔액 입력") { AppRouter.shared.showBalanceEntry = true }
+                .keyboardShortcut("n", modifiers: .command)
+            Button("자산 추가") {
+                AppRouter.shared.selectedTab = AppRouter.Tab.assets
+                AppRouter.shared.addAssetRequested = true
+            }
+            .keyboardShortcut("n", modifiers: [.command, .shift])
+        }
+        CommandGroup(before: .toolbar) {
+            tab("대시보드", AppRouter.Tab.dashboard, key: "1")
+            tab("자산", AppRouter.Tab.assets, key: "2")
+            tab("여정", AppRouter.Tab.journey, key: "3")
+            tab("계산", AppRouter.Tab.calc, key: "4")
+            tab("설정", AppRouter.Tab.settings, key: "5")
+            Divider()
+        }
+    }
+
+    private func tab(_ title: LocalizedStringKey, _ index: Int, key: KeyEquivalent) -> some View {
+        Button(title) { AppRouter.shared.selectedTab = index }
+            .keyboardShortcut(key, modifiers: .command)
     }
 }

@@ -5,11 +5,19 @@ import SwiftUI
 // lightHigh 를 주면 '대비 증가'를 켠 밝은 화면에서 그 값을 쓴다(본문 대비 4.5:1 이상).
 extension Color {
     init(light: String, dark: String, lightHigh: String? = nil) {
+        #if os(macOS)
+        self = Color(nsColor: NSColor(name: nil) { appearance in
+            let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            let isHigh = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+            return NSColor(Color(hexCode: isDark ? dark : (isHigh ? lightHigh ?? light : light)))
+        })
+        #else
         self = Color(uiColor: UIColor { trait in
             let isDark = trait.userInterfaceStyle == .dark
             let isHigh = trait.accessibilityContrast == .high
             return UIColor(Color(hexCode: isDark ? dark : (isHigh ? lightHigh ?? light : light)))
         })
+        #endif
     }
 }
 
@@ -39,6 +47,7 @@ enum Theme {
     static let gutter: CGFloat = 12
     static let cardRadius: CGFloat = 24
 
+    #if canImport(UIKit)
     // Dynamic UIColors for UIKit appearance proxies (nav/tab bars).
     static let surfaceUI = UIColor { trait in
         UIColor(Color(hexCode: trait.userInterfaceStyle == .dark ? "1C1C1E" : "FFFFFF"))
@@ -46,6 +55,7 @@ enum Theme {
     static let bgUI = UIColor { trait in
         UIColor(Color(hexCode: trait.userInterfaceStyle == .dark ? "000000" : "F2F2F5"))
     }
+    #endif
 }
 
 extension View {
@@ -80,7 +90,7 @@ extension View {
     @ViewBuilder
     func keyboardDismissable() -> some View {
         // visionOS 는 가상 키보드가 창 밖에 떠 있고 자기 닫기 단추가 있다 — 그대로 둔다.
-        #if os(visionOS)
+        #if os(visionOS) || os(macOS)
         self
         #else
         self
@@ -89,10 +99,7 @@ extension View {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("완료") {
-                        UIApplication.shared.sendAction(
-                            #selector(UIResponder.resignFirstResponder),
-                            to: nil, from: nil, for: nil
-                        )
+                        dismissKeyboard()
                     }
                 }
             }

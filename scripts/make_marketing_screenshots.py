@@ -4,6 +4,7 @@
 
 사용법: python3 scripts/make_marketing_screenshots.py [--pad] [언어 ...]   (없으면 전부)
         --pad 면 iPad 13" 제출본(2064x2752, ipad-NN-….png)을 만든다. 원본은 capture_ipad_screenshots.sh.
+        --mac 이면 맥 제출본(2880x1800, mac-NN-….png)을 만든다. 원본은 capture_mac_screenshots.sh.
 
 자리
   docs/screenshots/raw/<언어>/NN-….png          원본 캡처 (1320x2868, 스토어에 안 올라감)
@@ -138,6 +139,30 @@ body.dark .pad { border-color:#48484e; box-shadow: 0 0 160px %(glow)s, 40px 70px
 """
 PAD_BODY = '<div class="headline">{h}</div><div class="sub">{s}</div><div class="wrap"><div class="pad"><img src="{img}"></div></div>'
 
+# 맥: 같은 제목을 한 줄로 위에 두고, 창(왼쪽 탭 | 오른쪽 대시보드)을 아래 끝까지 크게 세운다.
+MAC_W, MAC_H = 2880, 1800
+MAC_SHOTS = [("mac-01-assets.png", 1, "light"), ("mac-02-dashboard.png", 0, "light"),
+             ("mac-03-journey.png", 2, "light"), ("mac-04-calc.png", 3, "dark")]
+MAC_CSS = """
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; }
+body { background:%(bg)s; font-family:-apple-system, "SF Pro Display", "Helvetica Neue", "Apple SD Gothic Neo", sans-serif; }
+:lang(ja) body { font-family:-apple-system, "Hiragino Sans", sans-serif; }
+:lang(zh-Hans) body { font-family:-apple-system, "PingFang SC", sans-serif; }
+:lang(zh-Hant) body { font-family:-apple-system, "PingFang TC", sans-serif; }
+.top { height:400px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 160px; }
+.headline { font-size:100px; font-weight:800; color:%(ink)s; letter-spacing:-2px; line-height:1.12; text-align:center; text-wrap:balance; }
+.sub { font-size:48px; font-weight:500; color:%(sub)s; line-height:1.3; text-align:center; text-wrap:balance; margin-top:26px; }
+:lang(ko) .headline, :lang(ko) .sub { word-break:keep-all; }
+.win { position:absolute; left:320px; top:400px; width:2240px; border-radius:30px 30px 0 0; overflow:hidden;
+  border:2px solid %(rim)s; border-bottom:0; box-shadow: 0 30px 120px rgba(0,0,0,.22), 0 8px 30px rgba(0,0,0,.10); }
+.win img { width:100%%; display:block; }
+body.dark { background:%(dark_bg)s; }
+body.dark .headline { color:%(dark_ink)s; } body.dark .sub { color:%(dark_sub)s; }
+body.dark .win { border-color:#48484e; box-shadow: 0 0 180px %(glow)s, 0 30px 120px rgba(0,0,0,.55); }
+"""
+MAC_BODY = '<div class="top"><div class="headline">{h}</div><div class="sub">{s}</div></div><div class="win"><img src="{img}"></div>'
+
 TEXT_FIRST = '<div class="headline">{h}</div><div class="sub">{s}</div><div class="wrap"><div class="phone"><img src="{img}"></div></div>'
 PHONE_FIRST = '<div class="wrap"><div class="phone"><img src="{img}"></div></div><div class="headline">{h}</div><div class="sub">{s}</div>'
 HTML = '<!doctype html><html lang="{lang}"{dir}><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
@@ -218,9 +243,32 @@ def main_pad(langs):
             render(html, out_dir / fname, PAD_W, PAD_H, tmp)
 
 
+def main_mac(langs):
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    css = MAC_CSS % dict(THEME, W=MAC_W, H=MAC_H)
+    for lang in langs:
+        out_dir = OUT / STORE[lang]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for fname, idx, tone in MAC_SHOTS:
+            h, s = SHOTS[idx][2][lang]
+            src = RAW / lang / fname
+            assert src.exists(), f"원본 없음: {src}"
+            html = tmp / f"{lang}-{fname}.html"
+            # 한 줄로 — 중국어 · 일본어는 띄어 쓰지 않으므로 그냥 붙인다.
+            one_line = h.replace("<br>", "" if lang in ("ja", "zh-Hans", "zh-Hant") else " ")
+            body = MAC_BODY.format(h=one_line, s=s, img=src.as_uri())
+            html.write_text(HTML.format(lang=lang, dir=dir_attr(lang), css=css + (RTL_CSS if lang in RTL else ""),
+                                        body=body).replace("<body>", f'<body class="{tone}">'),
+                            encoding="utf-8")
+            render(html, out_dir / fname, MAC_W, MAC_H, tmp)
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if "--pad" in args:
+    if "--mac" in args:
+        args.remove("--mac")
+        main_mac(args or list(STORE))
+    elif "--pad" in args:
         args.remove("--pad")
         main_pad(args or list(STORE))
     else:

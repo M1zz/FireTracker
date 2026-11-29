@@ -41,7 +41,9 @@ shot() { # 언어 출력파일 탭번호
   lang="$1"; out="$2"; tab="$3"
   pkill -x FireTracker 2>/dev/null || true; sleep 1
   # 실행 파일을 바로 부르면 창이 안 뜬다 — open 으로 띄운다.
-  open -n "$APP" --args -shotMode YES -shotTab "$tab" -AppleLanguages "($lang)" -AppleLocale "$(locale_of "$lang")"
+  # 아랍어: 아랍어 맥처럼 오른쪽에서 왼쪽으로 (실행 인자로 언어만 바꾸면 화면이 뒤집히지 않는다)
+  rtl=""; [ "$lang" = ar ] && rtl="-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES"
+  open -n "$APP" --args -shotMode YES -shotTab "$tab" -AppleLanguages "($lang)" -AppleLocale "$(locale_of "$lang")" $rtl
   sleep "$WAIT"
   pid=$(pgrep -nx FireTracker)
   osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid)

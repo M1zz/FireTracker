@@ -3,7 +3,7 @@ import LeeoKit
 
 // 계산 탭 — 질문으로 계산기 고르기.
 //
-// 계산기가 여덟 개라 처음부터 다 늘어놓으면 무엇을 눌러야 할지 모른다.
+// 계산기가 아홉 개라 처음부터 다 늘어놓으면 무엇을 눌러야 할지 모른다.
 // 그래서 계산기 이름 대신 "이게 궁금하신가요?" 를 먼저 묻고, 그렇다고 하면
 // 그 답을 내는 계산기를 계산 탭에 넣을지 한 번 더 묻는다. 넣은 계산기만 칩으로 보인다.
 
@@ -18,6 +18,7 @@ extension SimulatorView.SimMode {
         case .debtVsInvest: return String(localized: "빚을 먼저 갚는 게 나을지, 투자하는 게 나을지 헷갈리시나요?")
         case .loan:         return String(localized: "대출을 받으면 매달 얼마씩 갚아야 하는지 궁금하신가요?")
         case .savings:      return String(localized: "예금이나 적금 만기에 실제로 얼마를 받는지 궁금하신가요?")
+        case .power:        return String(localized: "가진 돈이 가만히 있어도 한 달에 얼마를 벌 수 있는지 궁금하신가요?")
         case .wage:         return String(localized: "월급은 올랐는데 왜 살림은 그대로인지 궁금하신가요?")
         case .time:         return String(localized: "돈을 써서 시간을 사는 게 이득인지 헷갈리시나요?")
         case .ruler:        return String(localized: "내 자산이 물가나 금값보다 정말 더 오른 건지 헷갈리시나요?")

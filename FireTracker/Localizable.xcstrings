@@ -2724,6 +2724,314 @@
         }
       }
     },
+    "%@원 · 연 %@%%" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ وون · %2$@%% سنويًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonů · %2$@%% ročně"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% om året"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Won · %2$@%% pro Jahr"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ γουόν · %2$@%% τον χρόνο"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% a year"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% a year"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wones · %2$@%% al año"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonia · %2$@%% vuodessa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wons · %2$@%% par an"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% per tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% l’anno"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ウォン · 年%2$@%%"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@원 · 연 %2$@%%"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% i året"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% per jaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonów · %2$@%% rocznie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wons · %2$@%% ao ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ вон · %2$@%% в год"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% per år"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ วอน · ปีละ %2$@%%"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · yıllık %%%2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won · %2$@%% mỗi năm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@韩元 · 年%2$@%%"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@韓元 · 年%2$@%%"
+          }
+        }
+      }
+    },
+    "%lld년 뒤 %@원" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ وون بعد %1$lld سنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wonů za %1$lld let"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won om %1$lld år"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ Won in %1$lld Jahren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ γουόν σε %1$lld χρόνια"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won in %1$lld years"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won in %1$lld years"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wones en %1$lld años"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wonia %1$lld vuoden päästä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wons dans %1$lld ans"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won dalam %1$lld tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won tra %1$lld anni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld年後 %2$@ウォン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld년 뒤 %2$@원"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won om %1$lld år"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won over %1$lld jaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wonów za %1$lld lat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ wons em %1$lld anos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ вон через %1$lld лет"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won om %1$lld år"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ วอนในอีก %1$lld ปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld yıl sonra %2$@ won"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ won sau %1$lld năm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld年后 %2$@韩元"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld年後 %2$@韓元"
+          }
+        }
+      }
+    },
     "Mac 앱" : {
       "localizations" : {
         "ar" : {
@@ -33999,6 +34307,302 @@
         }
       }
     },
+    "가진 돈이 가만히 있어도 한 달에 얼마를 벌 수 있는지 궁금하신가요?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد أن تعرف كم يمكن أن يكسب مالك في الشهر وهو في مكانه؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zajímá vás, kolik mohou vaše peníze vydělat za měsíc, jen když leží?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du vide, hvor meget dine penge kan tjene om måneden bare ved at stå?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möchtest du wissen, wie viel dein Geld im Monat verdienen könnte, ohne dass du etwas tust?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θέλετε να μάθετε πόσα θα μπορούσαν να κερδίζουν τα χρήματά σας τον μήνα χωρίς να κάνετε τίποτα;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wondering how much your money could earn in a month just by sitting there?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wondering how much your money could earn in a month just by sitting there?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres saber cuánto podría ganar tu dinero en un mes sin hacer nada?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haluatko tietää, paljonko rahasi voisi ansaita kuukaudessa vain olemalla?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous vous demandez combien votre argent pourrait rapporter par mois sans rien faire ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penasaran berapa yang bisa dihasilkan uangmu per bulan hanya dengan didiamkan?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti chiedi quanto potrebbe guadagnare in un mese il tuo denaro, senza fare nulla?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手元のお金が置いておくだけで月にいくら稼げるか気になりますか？"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lurer du på hvor mye pengene dine kan tjene i måneden bare ved å stå?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benieuwd hoeveel je geld per maand kan verdienen door het gewoon te laten staan?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciekawi cię, ile twoje pieniądze mogą zarobić w miesiąc, po prostu leżąc?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quer saber quanto seu dinheiro pode render por mês só de ficar parado?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хотите узнать, сколько ваши деньги могут приносить в месяц, просто лёжа на месте?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undrar du hur mycket dina pengar kan tjäna i månaden bara genom att stå kvar?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อยากรู้ไหมว่าเงินที่มีอยู่เฉยๆ หาเงินได้เดือนละเท่าไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paranın öylece durarak ayda ne kadar kazanabileceğini merak ediyor musun?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn muốn biết tiền để yên có thể kiếm được bao nhiêu mỗi tháng?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想知道手上的钱放着不动，一个月能赚多少吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想知道手上的錢放著不動，一個月能賺多少嗎？"
+          }
+        }
+      }
+    },
+    "가진 돈이 하루·한 달·한 해에 벌 수 있는 힘을 재요. 쓰거나 빌려줄 때 내려놓는 몫이에요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرف كم يمكن أن يكسب مالك في يوم وشهر وسنة. هذا ما تتخلى عنه حين تنفقه أو تُقرضه."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zjistěte, kolik mohou vaše peníze vydělat za den, měsíc a rok. Právě toho se vzdáváte, když je utratíte nebo půjčíte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se, hvad dine penge kan tjene på en dag, en måned og et år. Det er det, du giver afkald på, når du bruger eller låner dem ud."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, was dein Geld an einem Tag, in einem Monat und in einem Jahr verdienen kann. Genau darauf verzichtest du, wenn du es ausgibst oder verleihst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε πόσα μπορούν να κερδίσουν τα χρήματά σας σε μια μέρα, έναν μήνα και έναν χρόνο. Αυτό χάνετε όταν τα ξοδεύετε ή τα δανείζετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what your money can earn in a day, a month and a year. It's what you give up when you spend or lend it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what your money can earn in a day, a month and a year. It's what you give up when you spend or lend it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mide lo que tu dinero puede ganar en un día, un mes y un año. Es lo que dejas de ganar cuando lo gastas o lo prestas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katso, mitä rahasi voi ansaita päivässä, kuukaudessa ja vuodessa. Siitä luovut, kun käytät tai lainaat sen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesurez ce que votre argent peut rapporter en un jour, un mois et un an. C’est ce à quoi vous renoncez en le dépensant ou en le prêtant."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat berapa yang bisa dihasilkan uangmu dalam sehari, sebulan, dan setahun. Itulah yang kamu lepaskan saat membelanjakan atau meminjamkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri quanto può guadagnare il tuo denaro in un giorno, un mese e un anno. È ciò a cui rinunci quando lo spendi o lo presti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手元のお金が1日・1か月・1年で稼げる力を測ります。使ったり貸したりするときに手放す分です。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hva pengene dine kan tjene på en dag, en måned og et år. Det er dette du gir fra deg når du bruker eller låner dem ut."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie wat je geld kan verdienen op een dag, in een maand en in een jaar. Dat geef je op als je het uitgeeft of uitleent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz, ile twoje pieniądze mogą zarobić w dzień, miesiąc i rok. Z tego rezygnujesz, gdy je wydajesz lub pożyczasz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja quanto seu dinheiro pode render em um dia, um mês e um ano. É o que você deixa de ganhar ao gastar ou emprestar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Узнайте, сколько ваши деньги могут заработать за день, месяц и год. Именно от этого вы отказываетесь, когда тратите их или даёте в долг."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se vad dina pengar kan tjäna på en dag, en månad och ett år. Det är det du avstår när du spenderar eller lånar ut dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูว่าเงินที่มีหาเงินได้เท่าไรต่อวัน ต่อเดือน และต่อปี นี่คือสิ่งที่คุณสละไปเมื่อใช้หรือให้ยืม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paranın bir günde, bir ayda ve bir yılda ne kazanabileceğini gör. Harcadığında ya da borç verdiğinde vazgeçtiğin şey bu."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem số tiền bạn có kiếm được bao nhiêu mỗi ngày, mỗi tháng, mỗi năm. Đó là phần bạn bỏ lỡ khi tiêu hoặc cho vay."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算算手上的钱一天、一个月、一年能赚多少。花掉或借出去时，放弃的就是这部分。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算算手上的錢一天、一個月、一年能賺多少。花掉或借出去時，放棄的就是這部分。"
+          }
+        }
+      }
+    },
     "각 기록 시점에 ‘내 목표’에 적어 둔 월급·지출로 계산했어요. 실제와 다르면 기록을 눌러 수입·지출을 고쳐 주세요." : {
       "comment" : "A description of how the savings rate is calculated.",
       "isCommentAutoGenerated" : true,
@@ -51355,6 +51959,154 @@
         }
       }
     },
+    "기회비용이라고 해요. 이 돈을 쓰거나 남에게 빌려주는 동안, 이만큼을 벌 기회를 내려놓는다는 뜻이에요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُسمّى تكلفة الفرصة البديلة. ما دمت تنفق هذا المال أو تُقرضه، فأنت تتخلى عن فرصة كسب هذا القدر."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Říká se tomu náklady obětované příležitosti. Dokud tyto peníze utrácíte nebo je máte půjčené, vzdáváte se možnosti vydělat tolik."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det hedder alternativomkostning. Mens du bruger pengene eller låner dem ud, giver du afkald på chancen for at tjene så meget."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das nennt man Opportunitätskosten. Solange du dieses Geld ausgibst oder verleihst, verzichtest du auf die Chance, so viel zu verdienen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λέγεται κόστος ευκαιρίας. Όσο ξοδεύετε αυτά τα χρήματα ή τα δανείζετε, χάνετε την ευκαιρία να κερδίσετε τόσα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's called opportunity cost. While you spend this money or lend it out, you give up the chance to earn this much."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's called opportunity cost. While you spend this money or lend it out, you give up the chance to earn this much."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se llama coste de oportunidad. Mientras gastas este dinero o lo prestas, renuncias a la posibilidad de ganar esta cantidad."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä kutsutaan vaihtoehtoiskustannukseksi. Kun käytät rahan tai lainaat sen jollekulle, luovut mahdollisuudesta ansaita näin paljon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On appelle ça le coût d’opportunité. Tant que vous dépensez cet argent ou le prêtez, vous renoncez à la possibilité de gagner autant."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini disebut biaya peluang. Selama uang ini kamu belanjakan atau pinjamkan, kamu melepaskan kesempatan menghasilkan sebanyak ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si chiama costo opportunità. Finché spendi questo denaro o lo presti, rinunci alla possibilità di guadagnare questa cifra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機会費用といいます。このお金を使ったり人に貸したりしている間、これだけ稼ぐ機会を手放すという意味です。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det kalles alternativkostnad. Mens du bruker pengene eller låner dem ut, gir du fra deg muligheten til å tjene så mye."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit heet opportuniteitskosten. Zolang je dit geld uitgeeft of uitleent, geef je de kans op om zoveel te verdienen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To koszt alternatywny. Dopóki wydajesz te pieniądze albo je pożyczasz, rezygnujesz z szansy, by tyle zarobić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso se chama custo de oportunidade. Enquanto você gasta esse dinheiro ou empresta, abre mão da chance de ganhar esse valor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это называется альтернативными издержками. Пока вы тратите эти деньги или они у кого-то в долг, вы упускаете возможность заработать столько."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det kallas alternativkostnad. Medan du spenderar pengarna eller lånar ut dem avstår du chansen att tjäna så här mycket."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เรียกว่าค่าเสียโอกาส ระหว่างที่ใช้เงินก้อนนี้หรือให้คนอื่นยืม คุณสละโอกาสที่จะหาเงินได้เท่านี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buna fırsat maliyeti denir. Bu parayı harcadığın ya da borç verdiğin sürece bu kadar kazanma fırsatından vazgeçersin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây gọi là chi phí cơ hội. Trong lúc bạn tiêu số tiền này hay cho người khác vay, bạn bỏ lỡ cơ hội kiếm được ngần ấy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这叫机会成本。花掉这笔钱或借给别人期间，你就放弃了赚这么多钱的机会。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這叫機會成本。花掉這筆錢或借給別人期間，你就放棄了賺這麼多錢的機會。"
+          }
+        }
+      }
+    },
     "꺼내 쓸 수 있는 돈만으로 %lld세까지 버틸 확률이 85%%를 넘는 가장 이른 나이예요." : {
       "localizations" : {
         "ar" : {
@@ -58899,6 +59651,154 @@
         }
       }
     },
+    "누가 이 돈을 빌려 간다면" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا اقترض أحدهم هذا المال"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když si někdo tyto peníze půjčí"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis nogen låner disse penge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn sich jemand dieses Geld leiht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν κάποιος δανειστεί αυτά τα χρήματα"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If someone borrows this money"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If someone borrows this money"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si alguien te pide este dinero prestado"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos joku lainaa tämän rahan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si quelqu’un vous emprunte cet argent"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika ada yang meminjam uang ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se qualcuno ti chiede in prestito questo denaro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "誰かにこのお金を貸すなら"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis noen låner disse pengene"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als iemand dit geld van je leent"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli ktoś pożyczy te pieniądze"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alguém pedir esse dinheiro emprestado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если кто-то просит эти деньги в долг"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om någon lånar de här pengarna"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถ้ามีคนขอยืมเงินก้อนนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biri bu parayı borç isterse"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu có người mượn số tiền này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果有人向你借这笔钱"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果有人向你借這筆錢"
+          }
+        }
+      }
+    },
     "눌러서 직접 입력" : {
       "comment" : "A button that allows users to input a value directly.",
       "isCommentAutoGenerated" : true,
@@ -65236,6 +66136,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "把錢換算成我的時間，找出資產收益超過時薪的時點。"
+          }
+        }
+      }
+    },
+    "돈의 힘" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قوة المال"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Síla peněz"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengenes kraft"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geldkraft"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δύναμη του χρήματος"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money Power"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money Power"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder del dinero"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rahan voima"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir de l’argent"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kekuatan Uang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forza del denaro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お金の力"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengenes kraft"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geldkracht"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siła pieniądza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Força do dinheiro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сила денег"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengarnas kraft"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พลังของเงิน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paranın Gücü"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sức mạnh đồng tiền"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钱的力量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錢的力量"
           }
         }
       }
@@ -86741,6 +87789,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "賺的時薪比買的時薪高。一天真的變厚了%@。"
+          }
+        }
+      }
+    },
+    "벌어들인 몫을 계속 다시 굴리면 약 %@년 뒤 두 배가 돼요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا أعدت استثمار ما يكسبه باستمرار، يتضاعف خلال نحو %@ سنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když výnosy znovu investujete, zdvojnásobí se asi za %@ let."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geninvesterer du afkastet, fordobles beløbet på omkring %@ år."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legst du die Erträge immer wieder an, verdoppelt es sich in etwa %@ Jahren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν επανεπενδύετε τα κέρδη, διπλασιάζονται σε περίπου %@ χρόνια."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep reinvesting what it earns and it doubles in about %@ years."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep reinvesting what it earns and it doubles in about %@ years."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si reinviertes lo que gana, se duplica en unos %@ años."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun sijoitat tuoton aina uudelleen, summa kaksinkertaistuu noin %@ vuodessa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En réinvestissant ce qu’il rapporte, il double en environ %@ ans."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika hasilnya terus diinvestasikan kembali, jumlahnya berlipat dua dalam sekitar %@ tahun."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reinvesti ciò che guadagna, raddoppia in circa %@ anni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稼いだ分を回し続けると、約%@年で2倍になります。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinvesterer du avkastningen, dobles beløpet på omtrent %@ år."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je de opbrengst steeds herbelegt, verdubbelt het in ongeveer %@ jaar."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli reinwestujesz zyski, kwota podwoi się po około %@ latach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinvestindo o que ele rende, dobra em cerca de %@ anos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если снова вкладывать доход, сумма удвоится примерно за %@ лет."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du återinvesterar avkastningen fördubblas beloppet på ungefär %@ år."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถ้านำผลตอบแทนไปลงทุนต่อเรื่อยๆ จะเพิ่มเป็นสองเท่าในราว %@ ปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kazancı sürekli yeniden yatırırsan yaklaşık %@ yılda iki katına çıkar."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu tiếp tục tái đầu tư phần lãi, số tiền sẽ gấp đôi sau khoảng %@ năm."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把赚到的钱不断再投入，大约%@年后翻一倍。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把賺到的錢不斷再投入，大約%@年後翻一倍。"
           }
         }
       }
@@ -153519,6 +154715,154 @@
         }
       }
     },
+    "이 숫자를 부르는 말" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا يُسمّى هذا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak se tomu říká"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvad det hedder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie man das nennt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πώς λέγεται αυτό"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What this is called"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What this is called"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo se llama esto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitä tätä kutsutaan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment on appelle ça"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apa sebutannya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come si chiama"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この数字の呼び名"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva dette kalles"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe heet dit"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak to się nazywa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como isso se chama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как это называется"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vad det kallas"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลขนี้เรียกว่าอะไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buna ne denir"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con số này gọi là gì"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个数字叫什么"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個數字叫什麼"
+          }
+        }
+      }
+    },
     "이 예측, 어떻게 읽어야 할까?" : {
       "comment" : "Text on a button that triggers a user-facing AI-generated forecast.",
       "isCommentAutoGenerated" : true,
@@ -218341,6 +219685,154 @@
         }
       }
     },
+    "한 달" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شهر"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Měsíc"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måned"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monat"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μήνας"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Month"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuukausi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mese"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1か月"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måned"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maand"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miesiąc"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Месяц"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Månad"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต่อเดือน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ay"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tháng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月"
+          }
+        }
+      }
+    },
     "한 달 %@원 (%@년 보험료율 기준)" : {
       "localizations" : {
         "ar" : {
@@ -218491,6 +219983,462 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每月%1$@韓元（費率%2$@）"
+          }
+        }
+      }
+    },
+    "한 달에 %@원 · 한 해에 %@원" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ وون شهريًا · %2$@ وون سنويًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonů měsíčně · %2$@ wonů ročně"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won pr. måned · %2$@ won om året"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Won pro Monat · %2$@ Won pro Jahr"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ γουόν τον μήνα · %2$@ γουόν τον χρόνο"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won a month · %2$@ won a year"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won a month · %2$@ won a year"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wones al mes · %2$@ wones al año"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonia kuukaudessa · %2$@ wonia vuodessa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wons par mois · %2$@ wons par an"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won per bulan · %2$@ won per tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won al mese · %2$@ won l’anno"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月%1$@ウォン · 年%2$@ウォン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 달에 %1$@원 · 한 해에 %2$@원"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won per måned · %2$@ won i året"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won per maand · %2$@ won per jaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wonów miesięcznie · %2$@ wonów rocznie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wons por mês · %2$@ wons por ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ вон в месяц · %2$@ вон в год"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won per månad · %2$@ won per år"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ วอนต่อเดือน · %2$@ วอนต่อปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayda %1$@ won · yılda %2$@ won"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ won mỗi tháng · %2$@ won mỗi năm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月%1$@韩元 · 每年%2$@韩元"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月%1$@韓元 · 每年%2$@韓元"
+          }
+        }
+      }
+    },
+    "한 달에 %@원, 1년에 %@원보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا استرددت أقل من %1$@ وون شهريًا أو %2$@ وون سنويًا فأنت خاسر. لا فرق بين أن تُقرض من مدخراتك أو من مال اقترضته، فما تتخلى عنه واحد. لكن إذا كانت فائدة المال المقترض أعلى من هذا العائد، فإن إقراضه يكلّفك الفرق أيضًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když dostanete méně než %1$@ wonů měsíčně nebo %2$@ wonů ročně, proděláte. Je jedno, jestli půjčujete z úspor, nebo z vypůjčených peněz – vzdáváte se stejného. Pokud ale vypůjčené peníze stojí víc než tento výnos, zaplatíte navíc i rozdíl."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Får du mindre end %1$@ won om måneden eller %2$@ won om året tilbage, taber du. Det er det samme, om du låner ud af din opsparing eller af lånte penge. Men koster de lånte penge mere end dette afkast, koster det dig også forskellen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekommst du weniger als %1$@ Won im Monat oder %2$@ Won im Jahr zurück, machst du Verlust. Das gilt, egal ob du aus Erspartem oder mit geliehenem Geld verleihst. Kostet das geliehene Geld aber mehr als diese Rendite, zahlst du die Differenz zusätzlich."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν παίρνετε πίσω λιγότερα από %1$@ γουόν τον μήνα ή %2$@ γουόν τον χρόνο, χάνετε. Δεν έχει σημασία αν δανείζετε από αποταμιεύσεις ή από δανεικά, χάνετε το ίδιο. Αν όμως τα δανεικά κοστίζουν περισσότερο από αυτή την απόδοση, πληρώνετε επιπλέον και τη διαφορά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting back less than %1$@ won a month, or %2$@ won a year, means you lose out. It's the same whether you lend from savings or from borrowed money. But if the borrowed money costs more than this return, lending it costs you the difference too."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting back less than %1$@ won a month, or %2$@ won a year, means you lose out. It's the same whether you lend from savings or from borrowed money. But if the borrowed money costs more than this return, lending it costs you the difference too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si recibes menos de %1$@ wones al mes, o %2$@ wones al año, sales perdiendo. Da igual que lo prestes de tus ahorros o de dinero prestado. Pero si el dinero prestado te cuesta más que esta rentabilidad, prestarlo te sale caro por esa diferencia."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos saat takaisin alle %1$@ wonia kuukaudessa tai %2$@ wonia vuodessa, häviät. Sama pätee, lainaatpa säästöistä tai lainarahasta. Jos lainaraha kuitenkin maksaa enemmän kuin tämä tuotto, maksat lisäksi erotuksen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recevoir moins de %1$@ wons par mois, ou %2$@ wons par an, c’est perdre de l’argent. Que vous prêtiez votre épargne ou de l’argent emprunté, ce à quoi vous renoncez est le même. Mais si l’argent emprunté coûte plus que ce rendement, le prêter vous coûte en plus la différence."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menerima kurang dari %1$@ won per bulan, atau %2$@ won per tahun, berarti rugi. Sama saja apakah kamu meminjamkan dari tabungan atau dari uang pinjaman. Tapi jika bunga uang pinjaman lebih tinggi dari imbal hasil ini, meminjamkannya juga membuatmu menanggung selisihnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ricevi meno di %1$@ won al mese, o %2$@ won l’anno, ci perdi. Che tu lo presti dai risparmi o con denaro preso in prestito, ciò a cui rinunci è lo stesso. Ma se il denaro preso in prestito costa più di questo rendimento, prestarlo ti costa anche la differenza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月%1$@ウォン、年%2$@ウォンより少なく受け取ると損です。貯めたお金から貸しても借りたお金から貸しても、手放す分は同じです。ただし借りたお金の金利がこの利回りより高いなら、借りて貸すほうがその差だけ高くつきます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 달에 %1$@원, 1년에 %2$@원보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Får du tilbake mindre enn %1$@ won i måneden eller %2$@ won i året, taper du. Det er det samme om du låner ut av sparepenger eller lånte penger. Men koster de lånte pengene mer enn denne avkastningen, koster det deg også differansen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krijg je minder dan %1$@ won per maand of %2$@ won per jaar terug, dan verlies je. Of je nu uitleent van je spaargeld of van geleend geld, wat je opgeeft is hetzelfde. Maar kost het geleende geld meer dan dit rendement, dan betaal je ook nog het verschil."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli dostaniesz mniej niż %1$@ wonów miesięcznie lub %2$@ wonów rocznie, tracisz. Nieważne, czy pożyczasz z oszczędności, czy z pożyczonych pieniędzy – tracisz tyle samo. Ale jeśli pożyczone pieniądze kosztują więcej niż ta stopa zwrotu, płacisz dodatkowo różnicę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receber menos de %1$@ wons por mês, ou %2$@ wons por ano, é prejuízo. Tanto faz emprestar da sua reserva ou de dinheiro emprestado: o que você deixa de ganhar é o mesmo. Mas se o dinheiro emprestado custa mais que esse rendimento, emprestá-lo custa também essa diferença."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получить меньше %1$@ вон в месяц или %2$@ вон в год — значит остаться в убытке. Неважно, даёте вы в долг из сбережений или из заёмных денег: упущенное одинаково. Но если заёмные деньги стоят дороже этой доходности, дать их в долг обойдётся ещё и на эту разницу."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Får du tillbaka mindre än %1$@ won i månaden eller %2$@ won om året förlorar du. Det spelar ingen roll om du lånar ut av sparpengar eller lånade pengar. Men om de lånade pengarna kostar mer än den här avkastningen kostar det dig också mellanskillnaden."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถ้าได้คืนน้อยกว่าเดือนละ %1$@ วอน หรือปีละ %2$@ วอน ถือว่าขาดทุน ไม่ว่าจะให้ยืมจากเงินเก็บหรือจากเงินที่กู้มา สิ่งที่สละไปก็เท่ากัน แต่ถ้าดอกเบี้ยของเงินกู้สูงกว่าผลตอบแทนนี้ การกู้มาให้ยืมจะแพงขึ้นเท่าส่วนต่างนั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayda %1$@ won ya da yılda %2$@ won’dan az geri alırsan zarar edersin. Birikiminden de versen borç aldığın paradan da versen vazgeçtiğin aynıdır. Ama borç aldığın paranın faizi bu getiriden yüksekse, borç alıp vermek sana o farkı da ödetir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhận lại ít hơn %1$@ won mỗi tháng, hay %2$@ won mỗi năm, là bạn thiệt. Dù cho vay từ tiền tiết kiệm hay từ tiền đi vay, phần bỏ lỡ vẫn như nhau. Nhưng nếu lãi suất tiền đi vay cao hơn mức sinh lời này, vay để cho mượn sẽ tốn thêm đúng phần chênh lệch đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月收回少于%1$@韩元、每年少于%2$@韩元就是亏的。不管是从存款里借出还是从借来的钱里借出，放弃的部分都一样。但如果借来的钱利率高于这个收益率，借钱再借出就要多付这部分差价。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每月收回少於%1$@韓元、每年少於%2$@韓元就是虧的。不管是從存款裡借出還是從借來的錢裡借出，放棄的部分都一樣。但如果借來的錢利率高於這個報酬率，借錢再借出就要多付這部分差價。"
+          }
+        }
+      }
+    },
+    "한 달에 %@원을 벌 수 있는 돈이에요" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لهذا المال أن يكسب %@ وون شهريًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyto peníze mohou vydělat %@ wonů měsíčně"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse penge kan tjene %@ won om måneden"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Geld kann %@ Won im Monat verdienen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτά τα χρήματα μπορούν να κερδίζουν %@ γουόν τον μήνα"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This money can earn %@ won a month"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This money can earn %@ won a month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dinero puede ganar %@ wones al mes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä raha voi ansaita %@ wonia kuukaudessa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet argent peut rapporter %@ wons par mois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uang ini bisa menghasilkan %@ won per bulan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo denaro può guadagnare %@ won al mese"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月に%@ウォンを稼げるお金です"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse pengene kan tjene %@ won i måneden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit geld kan %@ won per maand verdienen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te pieniądze mogą zarobić %@ wonów miesięcznie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dinheiro pode render %@ wons por mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эти деньги могут приносить %@ вон в месяц"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De här pengarna kan tjäna %@ won i månaden"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เงินก้อนนี้หาได้เดือนละ %@ วอน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu para ayda %@ won kazanabilir"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số tiền này kiếm được %@ won mỗi tháng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这笔钱每月能赚%@韩元"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這筆錢每月能賺%@韓元"
           }
         }
       }
@@ -218800,6 +220748,302 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一次性購買，永久使用。資產記錄和離職日核心功能依然免費。"
+          }
+        }
+      }
+    },
+    "한 주" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسبوع"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Týden"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εβδομάδα"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semaine"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settimana"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1週間"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uke"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tydzień"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделя"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vecka"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต่อสัปดาห์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hafta"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週"
+          }
+        }
+      }
+    },
+    "한 해" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rok"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "År"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jahr"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρόνος"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuosi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Année"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anno"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1年"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "År"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rok"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Год"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "År"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต่อปี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yıl"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Năm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每年"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每年"
           }
         }
       }

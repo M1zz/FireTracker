@@ -627,12 +627,32 @@ struct AssetsView: View {
     }
 
     private var totalModePicker: some View {
+        #if os(macOS)
+        // 맥에서는 List 줄 안의 시스템 분할 컨트롤(NSSegmentedControl)이 손쉬운 사용과 맞물려
+        // 화면 갱신이 끝없이 돌며 앱이 멈췄다. SwiftUI 단추로 같은 모양을 그린다.
+        HStack(spacing: 2) {
+            ForEach(AssetTotalMode.allCases) { mode in
+                Button { totalMode = mode } label: {
+                    Text(LocalizedStringKey(mode.rawValue))
+                        .font(.callout.weight(totalMode == mode ? .semibold : .regular))
+                        .padding(.horizontal, 10).padding(.vertical, 3)
+                        .background(totalMode == mode ? Theme.surface : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(totalMode == mode ? AccessibilityTraits.isSelected : [])
+            }
+        }
+        .padding(2)
+        .background(Theme.surfaceHigh, in: RoundedRectangle(cornerRadius: 8))
+        #else
         Picker("", selection: $totalMode) {
             ForEach(AssetTotalMode.allCases) { mode in
                 Text(LocalizedStringKey(mode.rawValue)).tag(mode)
             }
         }
         .pickerStyle(.segmented)
+        #endif
     }
 
     private var assetCountLabel: some View {

@@ -150,3 +150,12 @@ struct FireCommands: Commands {
             .keyboardShortcut(key, modifiers: .command)
     }
 }
+
+#if os(macOS)
+/// 맥의 `Form` 은 기본이 두 단(왼쪽 이름 | 오른쪽 칸)이라 긴 이름이 창 왼쪽에서 잘리고 절 제목이 붙어 보였다.
+/// 앱 바깥에 건 `.formStyle(.grouped)` 는 시트 안까지 내려가지 않는다 — 이 앱의 모든 폼을 아이폰과 같은 묶음 모양으로.
+struct Form<Content: View>: View {
+    @ViewBuilder var content: Content
+    var body: some View { SwiftUI.Form { content }.formStyle(.grouped) }
+}
+#endif

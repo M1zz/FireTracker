@@ -49,6 +49,7 @@ struct SimulatorView: View {
         case debtVsInvest = "빚 vs 투자"
         case loan = "대출"
         case savings = "저축"
+        case power = "돈의 힘"
         case wage = "구매력"
         case time = "시간"
         case ruler = "잣대"
@@ -65,6 +66,7 @@ struct SimulatorView: View {
             case .debtVsInvest: return "같은 돈으로 빚을 갚을까, 투자할까. 어느 쪽이 퇴사를 앞당기는지 비교해요."
             case .loan:         return "대출 상환에 매달 얼마가 묶이는지 봐요. 빚이 끝나는 날이 퇴사각을 바꿔요."
             case .savings:      return "예금·적금 만기에 얼마를 받는지, 이자에 세금은 얼마인지 계산해요."
+            case .power:        return "가진 돈이 하루·한 달·한 해에 벌 수 있는 힘을 재요. 쓰거나 빌려줄 때 내려놓는 몫이에요."
             case .wage:         return "지난 월급을 물가로 나눠, 내 실질 구매력이 늘었는지 봐요."
             case .time:         return "돈을 내 시간으로 바꿔 보고, 자산 수익이 시급을 넘는 시점을 찾아요."
             case .ruler:        return "내 자산이 물가 · 금 · 달러 · 주가지수보다 더 올랐는지 여러 잣대로 재 봐요."
@@ -79,7 +81,7 @@ struct SimulatorView: View {
             case .wage:         return .purchasingPower
             case .time:         return .timeValue
             case .ruler:        return .valueRuler
-            case .lifecycle, .loan, .savings: return nil
+            case .lifecycle, .loan, .savings, .power: return nil
             }
         }
 
@@ -89,6 +91,7 @@ struct SimulatorView: View {
             case .lifecycle:    return "lifecycle"
             case .loan:         return "loan"
             case .savings:      return "savings"
+            case .power:        return "money_power"
             case .invest:       return "invest"
             case .debtVsInvest: return "debt_vs_invest"
             case .wage:         return "wage"
@@ -186,6 +189,7 @@ struct SimulatorView: View {
                                                 passiveIncomeValue: monthlyPassive)
                         case .loan: MortgageSimSection()
                         case .savings: SavingsSimSection()
+                        case .power: MoneyPowerSection(settings: settings, netWorth: totalNet)
                         case .invest: InvestForecastSection()
                         case .debtVsInvest:
                             WhatIfView(defaultAmount: totalDebt,
@@ -292,7 +296,7 @@ private func simActionButton(title: String, done: Bool,
     } message: { Text(confirmMessage) }
 }
 
-private func simStat(_ label: String, _ value: String, tint: Color = Theme.textPrimary) -> some View {
+func simStat(_ label: String, _ value: String, tint: Color = Theme.textPrimary) -> some View {
     VStack(alignment: .leading, spacing: 3) {
         Text(label)
             .font(.caption2)
@@ -3051,5 +3055,156 @@ enum ChinaMainlandGate {
         if let code = await Storefront.current?.countryCode { return code != "CHN" }
         // App Store 계정을 모르면(로그아웃 등) 기기 지역으로.
         return Locale.current.region?.identifier != "CN"
+    }
+}
+
+// MARK: - 돈의 힘 (가진 돈이 벌 수 있는 몫)
+
+// 금액 × 연 수익률 = 이 돈이 가만히 있어도 1년에 버는 몫. 이걸 하루 · 한 주 · 한 달로 나눠 보인다.
+// 돈을 쓰거나 빌려줄 때 내려놓는 것이 바로 이 몫(기회비용)이다 — 모아 둔 돈이든 빌린 돈이든 같다.
+// 차트는 그 몫을 계속 다시 굴렸을 때(연 복리) 금액이 어디까지 가는지 보여 준다.
+private struct MoneyPowerSection: View {
+    let settings: FireSettings
+    let netWorth: Double
+
+    @AppStorage("sim.power.amount")  private var amount = ""
+    @AppStorage("sim.power.ratePct") private var ratePct = ""
+    @AppStorage("sim.power.years")   private var years = "10"
+    @State private var showInfo = false
+    @State private var leverID = String(localized: "금액")
+
+    private struct Point: Identifiable { let id = UUID(); let year: Int; let value: Double }
+
+    private var principal: Double { max(0, Double(amount) ?? 0) }
+    private var rate: Double { (Double(ratePct) ?? 0) / 100 }
+    private var horizon: Int { max(1, Int(years) ?? 10) }
+    private var perYear: Double { principal * rate }
+
+    private var series: [Point] {
+        (0...horizon).map { Point(year: $0, value: principal * pow(1 + rate, Double($0))) }
+    }
+
+    /// 다시 굴리면 두 배가 되는 햇수. 수익률이 0 이하면 없다.
+    private var doublingYears: Double? {
+        rate > 0 ? log(2) / log(1 + rate) : nil
+    }
+
+    var body: some View {
+        let month = perYear / 12
+        VStack(alignment: .leading, spacing: 10) {
+            SimResultHeader(title: String(localized: "한 달에 \(Fmt.krw(month))원을 벌 수 있는 돈이에요"),
+                            icon: "bolt.circle.fill", tint: Theme.positive) { showInfo = true }
+
+            HStack(alignment: .top, spacing: 12) {
+                simStat(String(localized: "하루"), String(localized: "\(Fmt.krw(perYear / 365))원"), tint: Theme.positive)
+                simStat(String(localized: "한 주"), String(localized: "\(Fmt.krw(perYear / 52))원"), tint: Theme.positive)
+                simStat(String(localized: "한 달"), String(localized: "\(Fmt.krw(month))원"), tint: Theme.positive)
+                simStat(String(localized: "한 해"), String(localized: "\(Fmt.krw(perYear))원"), tint: Theme.positive)
+            }
+
+            growthChart
+                .frame(minHeight: 140, maxHeight: .infinity)
+
+            SimLeverPanel(levers: levers, selection: $leverID) {
+                EmptyView()
+            } footer: {
+                if let d = doublingYears {
+                    Text("벌어들인 몫을 계속 다시 굴리면 약 \(Fmt.number(d.rounded()))년 뒤 두 배가 돼요.")
+                        .font(.caption2)
+                        .foregroundStyle(Theme.textSecond)
+                }
+            }
+        }
+        .simResultCard()
+        .onAppear(perform: seed)
+        .sheet(isPresented: $showInfo) {
+            SimSheet(title: String(localized: "해석·저장")) {
+                SimInfoCard(title: String(localized: "이 숫자를 부르는 말")) {
+                    Text("기회비용이라고 해요. 이 돈을 쓰거나 남에게 빌려주는 동안, 이만큼을 벌 기회를 내려놓는다는 뜻이에요.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                SimInfoCard(title: String(localized: "누가 이 돈을 빌려 간다면")) {
+                    Text("한 달에 \(Fmt.krw(month))원, 1년에 \(Fmt.krw(perYear))원보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                CalcSaveRow(
+                    kind: .power,
+                    headline: String(localized: "한 달에 \(Fmt.krw(month))원 · 한 해에 \(Fmt.krw(perYear))원"),
+                    detail: String(localized: "\(Fmt.krw(principal))원 · 연 \(ratePct)%")
+                )
+                simDisclaimer
+            }
+        }
+    }
+
+    // 처음 열 때 내 순자산과 설정의 예상 수익률로 채운다.
+    private func seed() {
+        if amount.isEmpty {
+            amount = String(Int((netWorth > 0 ? netWorth : 10_000_000).rounded()))
+        }
+        if ratePct.isEmpty {
+            ratePct = Fmt.trimNumber((settings.expectedAnnualReturn * 1000).rounded() / 10)
+        }
+    }
+
+    private var levers: [SimLever] {
+        [
+            .money(String(localized: "금액"), $amount, 0...3_000_000_000, step: 1_000_000),
+            .percent(String(localized: "수익률"), $ratePct, 0...15, step: 0.5),
+            .count(String(localized: "기간"), $years, 1...40, suffix: String(localized: "년")),
+        ]
+    }
+
+    // 연 복리로 굴렸을 때의 금액 곡선 + 지금 금액 기준선.
+    private var growthChart: some View {
+        let pts = series
+        return Chart {
+            ForEach(pts) { p in
+                AreaMark(x: .value("년", p.year), yStart: .value("바닥", principal),
+                         yEnd: .value("금액", p.value))
+                    .foregroundStyle(LinearGradient(
+                        colors: [Theme.positive.opacity(0.28), Theme.positive.opacity(0.03)],
+                        startPoint: .top, endPoint: .bottom))
+                LineMark(x: .value("년", p.year), y: .value("금액", p.value))
+                    .foregroundStyle(Theme.positive)
+                    .lineStyle(StrokeStyle(lineWidth: 2.5))
+            }
+            if let last = pts.last, principal > 0 {
+                PointMark(x: .value("년", last.year), y: .value("금액", last.value))
+                    .foregroundStyle(Theme.positive)
+                    .annotation(position: .top, alignment: .trailing) {
+                        Text("\(horizon)년 뒤 \(Fmt.krw(last.value))원")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Theme.positive)
+                    }
+            }
+        }
+        .dataAxisLeftToRight()
+        .chartYAxis {
+            AxisMarks(position: .leading) { value in
+                AxisGridLine().foregroundStyle(Theme.hairline)
+                AxisValueLabel {
+                    if let v = value.as(Double.self) {
+                        Text("\(Fmt.krw(v))원").font(.caption2).foregroundStyle(Theme.textSecond)
+                    }
+                }
+            }
+        }
+        .chartYScale(domain: .automatic(includesZero: false))
+        .chartXScale(domain: 0...horizon)
+        .chartXAxis {
+            AxisMarks(values: .automatic(desiredCount: 5)) { value in
+                AxisGridLine().foregroundStyle(Theme.hairline)
+                if let y = value.as(Int.self) {
+                    AxisValueLabel {
+                        Text("\(y)년").font(.caption2).foregroundStyle(Theme.textSecond)
+                    }
+                }
+            }
+        }
     }
 }

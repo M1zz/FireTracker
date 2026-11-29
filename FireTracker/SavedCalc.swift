@@ -16,7 +16,7 @@ import SwiftData
 // MARK: - 계산 종류
 
 enum CalcKind: String, Codable, CaseIterable, Identifiable {
-    case lifecycle, loan, savings, invest, wage, time, ruler
+    case lifecycle, loan, savings, power, invest, wage, time, ruler
 
     var id: String { rawValue }
 
@@ -25,6 +25,7 @@ enum CalcKind: String, Codable, CaseIterable, Identifiable {
         case .lifecycle: return String(localized: "생애주기")
         case .loan:      return String(localized: "대출")
         case .savings:   return String(localized: "저축")
+        case .power:     return String(localized: "돈의 힘")
         case .invest:    return String(localized: "투자")
         case .wage:      return String(localized: "구매력")
         case .time:      return String(localized: "시간")
@@ -37,6 +38,7 @@ enum CalcKind: String, Codable, CaseIterable, Identifiable {
         case .lifecycle: return "figure.walk.motion"
         case .loan:      return "building.columns"
         case .savings:   return "banknote"
+        case .power:     return "bolt.circle"
         case .invest:    return "chart.line.uptrend.xyaxis"
         case .wage:      return "cart"
         case .time:      return "hourglass"
@@ -51,6 +53,7 @@ enum CalcKind: String, Codable, CaseIterable, Identifiable {
         case .lifecycle: return ["sim.life."]
         case .loan:      return ["sim.mtg."]
         case .savings:   return ["sim.sav."]
+        case .power:     return ["sim.power."]
         case .invest:    return ["sim.invest."]
         case .wage:      return ["sim.wage."]
         // 시간 계산은 구매력에 적어 둔 월급 기록을 시급 계산에 재사용한다.

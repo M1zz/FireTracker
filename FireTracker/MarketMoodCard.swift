@@ -658,26 +658,18 @@ private struct FearGreedGauge: View {
 
 // MARK: - 살 때 보는 한 줄
 
-/// 살 때 보는 시장 분위기 한 줄 — 매도 원칙 카드와 짝을 이룬다. 자산 탭 · 매수 기록에 둔다.
-/// `onTap` 이 있으면 눌러서 공포·탐욕 지수 화면으로 간다.
+/// 살 때 보는 시장 분위기 한 줄 — 매수 기록 칸에 둔다.
 struct MarketMoodRow: View {
-    var onTap: (() -> Void)? = nil
     @State private var snap: MarketMoodSnapshot?
 
     var body: some View {
-        Group {
-            if let onTap {
-                Button(action: onTap) { content(chevron: true) }.buttonStyle(.plain)
-            } else {
-                content(chevron: false)
+        content
+            .task {
+                if snap == nil { snap = try? await MarketMoodService.load() }
             }
-        }
-        .task {
-            if snap == nil { snap = try? await MarketMoodService.load() }
-        }
     }
 
-    private func content(chevron: Bool) -> some View {
+    private var content: some View {
         HStack(spacing: 10) {
             Image(systemName: "gauge.with.needle")
                 .font(.title3)
@@ -705,12 +697,6 @@ struct MarketMoodRow: View {
                 }
             }
             Spacer(minLength: 0)
-            if chevron {
-                Image(systemName: "chevron.forward")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.textSecond)
-            }
         }
-        .contentShape(Rectangle())
     }
 }

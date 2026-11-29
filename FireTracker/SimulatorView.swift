@@ -140,7 +140,8 @@ struct SimulatorView: View {
             }
             .sheet(isPresented: $showQuestions) {
                 SimSheet(title: String(localized: "궁금한 것 고르기")) {
-                    CalcQuestionList(shelfRaw: $shelfRaw) { m in
+                    // 시트 제목이 같은 말을 하므로 본문 큰 제목은 두지 않는다.
+                    CalcQuestionList(shelfRaw: $shelfRaw, showsTitle: false) { m in
                         select(m)
                         showQuestions = false
                     }
@@ -1527,16 +1528,8 @@ private struct MortgageSimSection: View {
         .simResultCard()
         .sheet(isPresented: $showInfo) {
             SimSheet(title: String(localized: "해석·저장")) {
-                SimInfoCard(title: String(localized: "상환 결과")) {
-                    HStack(alignment: .top, spacing: 12) {
-                        simStat(String(localized: "총 상환액"), String(localized: "\(Fmt.krw(totalPaid))원"))
-                        simStat(String(localized: "총 이자"), String(localized: "\(Fmt.krw(totalInterest))원"), tint: Theme.negative)
-                    }
-                    HStack(alignment: .top, spacing: 12) {
-                        simStat(String(localized: "이자 비율(원금 대비)"), Fmt.percent(p > 0 ? totalInterest / p : 0, fraction: 1),
-                                tint: Theme.negative)
-                        simStat(method == .bullet ? String(localized: "월 이자") : String(localized: "월 상환액"), monthlyText)
-                    }
+                // 총 이자 · 총 상환액 · 월 상환액은 바로 뒤 본 화면에 있다 — 여기서는 방식의 뜻만 푼다.
+                SimInfoCard(title: String(localized: "상환 방식")) {
                     Text(methodNote)
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
@@ -2429,8 +2422,10 @@ private struct WageSimSection: View {
                                 icon: change >= 0 ? "arrow.up.right" : "arrow.down.right",
                                 tint: change >= 0 ? Theme.rise : Theme.fall) { showInfo = true }
                 HStack(alignment: .top, spacing: 12) {
+                    // 실질(구매력) 변화는 바로 위 머리 줄이 말한다 — 타일은 그 답을 만든 두 숫자를 보인다.
                     simStat(String(localized: "명목 월급"), signed(nominal))
-                    simStat(String(localized: "실질(구매력)"), signed(change), tint: change >= 0 ? Theme.rise : Theme.fall)
+                    simStat(String(localized: "물가"), signed(country.inflation(from: span.first.year, to: span.last.year)),
+                            tint: Theme.negative)
                 }
                 nominalRealChart
                     .frame(minHeight: 140, maxHeight: .infinity)
@@ -3098,7 +3093,6 @@ private struct MoneyPowerSection: View {
             HStack(alignment: .top, spacing: 12) {
                 simStat(String(localized: "하루"), String(localized: "\(Fmt.krw(perYear / 365))원"), tint: Theme.positive)
                 simStat(String(localized: "한 주"), String(localized: "\(Fmt.krw(perYear / 52))원"), tint: Theme.positive)
-                simStat(String(localized: "한 달"), String(localized: "\(Fmt.krw(month))원"), tint: Theme.positive)
                 simStat(String(localized: "한 해"), String(localized: "\(Fmt.krw(perYear))원"), tint: Theme.positive)
             }
 

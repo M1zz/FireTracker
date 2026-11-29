@@ -35,8 +35,6 @@ struct AssetsView: View {
     #endif
     @State private var showingNew = false
     @State private var showingImport = false
-    @State private var showingSellSignals = false
-    @State private var showingFearGreed = false
     @State private var showingBreakdown = false
     @State private var totalMode: AssetTotalMode = .gross
     // 자산 구성 도넛에서 탭으로 선택된 조각(각도값).
@@ -128,8 +126,6 @@ struct AssetsView: View {
                     catalogList
                 }
             }
-            .navigationDestination(isPresented: $showingSellSignals) { SellSignalsView().toolbar(.visible, for: .navigationBar) }
-            .navigationDestination(isPresented: $showingFearGreed) { FearGreedView().toolbar(.visible, for: .navigationBar) }
             .background(Theme.bg.ignoresSafeArea())
             // 자산 탭에 들어올 때마다 최신화(15분 쓰로틀로 과도한 호출 방지).
             .task {
@@ -215,20 +211,7 @@ struct AssetsView: View {
                         .listRowBackground(Color.clear)
                 }
             }
-            // 1.5) 매도 원칙 — 지금 눈여겨볼 종목이 있는지 한 줄로.
-            if SellWatchCard.hasContent(assets) {
-                Section {
-                    SellWatchCard(showingAll: $showingSellSignals)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-                // 팔 때 보는 원칙 옆에, 살 때 보는 시장 분위기.
-                Section {
-                    MarketMoodRow { showingFearGreed = true }
-                        .padding(.vertical, 4)
-                        .listRowBackground(Theme.surface)
-                }
-            }
+            // 매매 원칙 요약과 시장 공포 나침반은 대시보드에 있다 — 여기서는 종목 줄의 신호 칩이 말한다.
             // 2) 내 자산 — 종류(카테고리)별로 묶어, 접고 펼치며 종목을 관리.
             ForEach(assetGroups) { group in
                 Section {
@@ -369,37 +352,31 @@ struct AssetsView: View {
                 .foregroundStyle(Theme.textSecond)
 
             liquidityBar
-            HStack(spacing: 10) {
-                legendDot(String(localized: "유동 \(Fmt.krw(liquidTotal))원"), Theme.positive)
-                if lockedTotal > 0 {
+            // 유동 금액은 위 큰 숫자가 이미 말한다 — 범례는 묶인 돈이 있을 때만, 그 금액과 함께.
+            if lockedTotal > 0 {
+                HStack(spacing: 10) {
+                    legendDot(String(localized: "유동"), Theme.positive)
                     legendDot(String(localized: "묶임 \(Fmt.krw(lockedTotal))원"), Theme.textSecond.opacity(0.5))
                 }
+                .font(.caption2)
             }
-            .font(.caption2)
 
             Button { showingBreakdown = true } label: {
                 HStack(spacing: 4) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("순자산 \(Fmt.krw(total))원")
-                            .font(.caption)
-                        Text("\(Fmt.wonKo(total)) · 내역 보기")
-                            .font(.caption2)
-                    }
+                    Text("순자산 \(Fmt.krw(total))원")
+                        .font(.caption)
                     Image(systemName: "chevron.forward").font(.caption2)
                     Spacer()
                 }
                 .foregroundStyle(Theme.textSecond)
             }
             .buttonStyle(.plain)
+            .accessibilityHint("순자산 내역")
 
-            if monthlyIncome > 0 || totalDebtCost > 0 || totalGain != 0 {
+            // 월 현금흐름과 연 합계는 아래 '패시브 인컴 상세' 카드가 말한다.
+            if totalDebtCost > 0 || totalGain != 0 {
                 Divider().overlay(Theme.hairline)
                 HStack(spacing: 0) {
-                    if monthlyIncome > 0 {
-                        flowStat(title: String(localized: "월 현금흐름"),
-                                 value: String(localized: "+\(Fmt.krw(monthlyIncome))원"),
-                                 tint: Theme.positive)
-                    }
                     if totalDebtCost > 0 {
                         flowStat(title: String(localized: "부채가 가져가는 돈"),
                                  value: String(localized: "−\(Fmt.krw(totalDebtCost))원"),
@@ -411,17 +388,6 @@ struct AssetsView: View {
                                  tint: totalGain >= 0 ? Theme.positive : Theme.negative)
                     }
                 }
-                if monthlyIncome > 0 {
-                    Text("연 예상 배당·현금흐름 \(Fmt.krw(monthlyIncome * 12))원 (배당·이자·월세 등 합산)")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.textSecond)
-                }
-                if monthlyIncome > 0 && totalDebtCost > 0 {
-                    let net = monthlyIncome - totalDebtCost
-                    Text("월 순현금흐름 \(net >= 0 ? "+" : "−")\(Fmt.krw(abs(net)))원 (현금흐름 − 부채)")
-                        .font(.caption2)
-                        .foregroundStyle(net >= 0 ? Theme.positive : Theme.negative)
-                }
             }
             refreshStatus
         }
@@ -429,28 +395,21 @@ struct AssetsView: View {
         .cardStyle()
     }
 
-    // 시세·배당 마지막 갱신 시각 + 탭하면 즉시 새로고침.
+    // 시세·배당 마지막 갱신 시각. 새로고침은 맨 위 ↻ 하나다.
     @ViewBuilder private var refreshStatus: some View {
-        Divider().overlay(Theme.hairline)
-        Button { refreshNow() } label: {
+        if refresher.isRefreshing || refresher.lastRefreshText != nil {
+            Divider().overlay(Theme.hairline)
             HStack(spacing: 6) {
                 if refresher.isRefreshing {
                     ProgressView().controlSize(.mini)
                     Text(refresher.statusMessage ?? String(localized: "갱신 중…"))
-                } else {
-                    Image(systemName: "arrow.clockwise")
-                    if let when = refresher.lastRefreshText {
-                        Text("시세·배당 \(when) 갱신 · 탭하면 새로고침")
-                    } else {
-                        Text("시세·배당 새로고침")
-                    }
+                } else if let when = refresher.lastRefreshText {
+                    Text("시세·배당 \(when) 갱신")
                 }
             }
             .font(.caption2)
             .foregroundStyle(Theme.textSecond)
         }
-        .buttonStyle(.plain)
-        .disabled(refresher.isRefreshing)
     }
 
     // 패시브 인컴 상세 — 월 현금흐름이 '어디서 얼마' 나오는지 펼쳐 보여준다.
@@ -1643,40 +1602,22 @@ struct AssetEditor: View {
             .reduce(0) { $0 + abs($1.netValue) }
     }
 
-    // 입력 중인 금액이 전체(자산 또는 부채)에서 차지하는 금액·비중을 실시간 표시.
+    // 입력 중인 금액이 전체(자산 또는 부채)에서 차지하는 비중을 실시간 표시.
+    // 금액 자체는 바로 위 칸이 이미 보여 주므로 여기서는 비중만 말한다.
     @ViewBuilder
     private var portfolioShareReadout: some View {
         let thisAmount = abs(Double(amount) ?? 0)
-        let others = otherSameSideTotal
-        let total = others + thisAmount
-        let pct = total > 0 ? thisAmount / total : 0
-        let sideLabel = isDebt ? String(localized: "전체 부채") : String(localized: "전체 자산")
-        let tint = isDebt ? Theme.negative : Theme.accent
-        AdaptiveRow {
-            Text("현재 \(sideLabel)")
-                .font(.caption).foregroundStyle(Theme.textSecond)
-        } trailing: {
-            Text("\(Fmt.krw(others))원")
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                .foregroundStyle(Theme.textPrimary)
-        }
         if thisAmount > 0 {
+            let pct = thisAmount / (otherSameSideTotal + thisAmount)
+            let sideLabel = isDebt ? String(localized: "전체 부채") : String(localized: "전체 자산")
             AdaptiveRow {
                 Text("이 자산 포함 시")
                     .font(.caption).foregroundStyle(Theme.textSecond)
             } trailing: {
-                Text("\(Fmt.krw(thisAmount))원 · \(sideLabel)의 \(Fmt.percent(pct, fraction: 1))")
+                Text("\(sideLabel)의 \(Fmt.percent(pct, fraction: 1))")
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                    .foregroundStyle(tint)
+                    .foregroundStyle(isDebt ? Theme.negative : Theme.accent)
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.hairline)
-                    Capsule().fill(tint)
-                        .frame(width: max(2, geo.size.width * min(pct, 1)))
-                }
-            }
-            .frame(height: 6)
         }
     }
 
@@ -1740,10 +1681,26 @@ struct AssetEditor: View {
         }
     }
 
+    // 아래 '매매 내역' 칸이 투자 원금 · 보유 수량을 이미 보여 주는가.
+    private var ledgerShown: Bool { hasTrades && asset != nil && supportsBuyMore }
+
     // 취득가 대비 평가 차익 — 자산이 값이 올라서 만든 부가가치.
+    // 현재 평가액은 바로 위 '평가액' 칸이, 매매 내역이 있을 때의 투자 원금은 아래 '매매 내역' 칸이 말하므로
+    // 여기서 다시 적지 않는다. 그때 원금이 0(전량 매도)이면 보일 것이 없어 칸을 통째로 뺀다.
+    @ViewBuilder
     private var costBasisSection: some View {
+        if !ledgerShown || (Double(costBasis) ?? 0) > 0 {
+            costBasisRows
+        }
+    }
+
+    private var costBasisRows: some View {
         Section {
-            if hasTrades {
+            if !hasTrades {
+                TextField("투자 원금 (산 가격, 원)", text: $costBasis.commaGrouped)
+                    .keyboardType(.numberPad)
+                MoneyReadout(amount: costBasis)
+            } else if !ledgerShown {
                 // 매매 내역이 진실의 원천 — 원금은 거기서 나온 값이라 직접 수정 금지.
                 HStack {
                     Text("투자 원금")
@@ -1755,21 +1712,9 @@ struct AssetEditor: View {
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                 }
-            } else {
-                TextField("투자 원금 (산 가격, 원)", text: $costBasis.commaGrouped)
-                    .keyboardType(.numberPad)
-                MoneyReadout(amount: costBasis)
             }
             if let cb = Double(costBasis), cb > 0 {
-                let cur = Double(amount) ?? 0
-                AdaptiveRow {
-                    Text("현재 평가액")
-                } trailing: {
-                    Text("\(Fmt.krw(cur))원")
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                }
-                let g = cur - cb
+                let g = (Double(amount) ?? 0) - cb
                 AdaptiveRow {
                     Text("평가 손익")
                 } trailing: {
@@ -1781,10 +1726,13 @@ struct AssetEditor: View {
         } header: {
             Text("투자 원금 · 평가 손익")
         } footer: {
-            Text(hasTrades
-                 ? "투자 원금과 보유 수량은 아래 ‘매매 내역’에서 자동으로 계산돼요. 평가액은 시세나 위 ‘평가액’ 칸을 따르고, 둘의 차이가 평가 손익입니다."
-                 : "투자 원금(산 가격)은 그대로 두고, 평가액은 시세에 따라 바뀝니다. 둘의 차이가 평가 손익이에요. 평가액은 위 ‘평가액’ 칸 또는 시세 자동으로 갱신돼요.")
-                .font(.caption)
+            // 매매 내역이 보이면 같은 설명을 그 칸의 꼬리말이 한다.
+            if !ledgerShown {
+                Text(hasTrades
+                     ? "투자 원금과 보유 수량은 아래 ‘매매 내역’에서 자동으로 계산돼요. 평가액은 시세나 위 ‘평가액’ 칸을 따르고, 둘의 차이가 평가 손익입니다."
+                     : "투자 원금(산 가격)은 그대로 두고, 평가액은 시세에 따라 바뀝니다. 둘의 차이가 평가 손익이에요. 평가액은 위 ‘평가액’ 칸 또는 시세 자동으로 갱신돼요.")
+                    .font(.caption)
+            }
         }
     }
 
@@ -4063,7 +4011,7 @@ struct SellActionRow: View {
     }
 }
 
-// 매도 원칙 요약 카드 — 대시보드와 자산 탭이 같이 쓴다.
+// 매도 원칙 요약 카드 — 대시보드에 선다.
 // 눈여겨볼 종목이 있으면 그 종목을, 없으면 "지금은 없어요" 를 한 줄로 먼저 말한다.
 struct SellWatchCard: View {
     @Query(sort: \Asset.sortOrder) private var assets: [Asset]

@@ -57,6 +57,8 @@ enum CalcShelf {
 /// 질문 카드 목록. 계산기가 하나도 없을 땐 계산 탭 본문에, 있으면 [+] 시트에 뜬다.
 struct CalcQuestionList: View {
     @Binding var shelfRaw: String
+    /// 시트로 뜰 때는 시트 제목이 같은 말을 하므로 큰 제목을 뺀다.
+    var showsTitle = true
     let onAdd: (SimMode) -> Void
 
     @EnvironmentObject private var pro: LeeoStore
@@ -67,9 +69,11 @@ struct CalcQuestionList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("무엇이 궁금하세요?")
-                    .font(.system(.title3, design: .rounded, weight: .bold))
-                    .foregroundStyle(Theme.textPrimary)
+                if showsTitle {
+                    Text("무엇이 궁금하세요?")
+                        .font(.system(.title3, design: .rounded, weight: .bold))
+                        .foregroundStyle(Theme.textPrimary)
+                }
                 Text("궁금한 질문을 고르면 그 답을 계산해 주는 계산기를 계산 탭에 넣어 드려요.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecond)

@@ -113,7 +113,7 @@ struct DashboardView: View {
     @State private var showingAddAsset = false
     @State private var showingQuickStart = false
     @State private var showingSellSignals = false
-    // 자주 안 보는 카드(필요 자금·지표·빚 vs 투자)는 접어 둔다. 펼친 상태는 기억.
+    // 자주 안 보는 카드(신호등·연말 예상·필요 자금)는 접어 둔다. 펼친 상태는 기억.
     @AppStorage("dashboard.showMore") private var showMore = false
     @State private var totalMode: AssetTotalMode = .gross
     // 0→1로 올라가며 막대가 0선에서 자라나게 하는 진행도.
@@ -160,8 +160,6 @@ struct DashboardView: View {
 
     // Spendable (liquid) net worth — the figure that actually matters for FIRE.
     private var catalogLiquid: Double { assets.reduce(0) { $0 + $1.liquidValue } }
-    private var liquidNetWorth: Double { hasCatalog ? catalogLiquid : (latest?.liquidNetWorth ?? 0) }
-    private var lockedNetWorth: Double { netWorth - liquidNetWorth }
 
     // Passive cash flow the catalog produces, and how much of the FIRE target
     // expense it already covers — the real measure of financial independence.
@@ -263,14 +261,6 @@ struct DashboardView: View {
     }
     // 순자산 변화 — 목표 달성률·총자산 막대 캡션에서 공용.
     private var lastNetChange: Double? { lastRecordChange.map { $0.assets - $0.debt } }
-    private var goalProgress: Double { fireNumber > 0 ? netWorth / fireNumber : 0 }
-    private var goalRemaining: Double { max(0, fireNumber - netWorth) }
-    // Percentage points of the goal gained (or lost) since the last record, by
-    // net worth — the figure the FIRE goal is measured against.
-    private var goalChangePP: Double {
-        guard fireNumber > 0, let net = lastNetChange else { return 0 }
-        return net / fireNumber
-    }
 
     // --- 재정 신호등 (financial health signals) ---
     // Monthly savings to read now: the latest recorded month, else the plan.
@@ -363,7 +353,7 @@ struct DashboardView: View {
                 } else {
                     ScrollView {
                         // 첫 화면은 한 질문("언제 그만둘 수 있나")을 위에서 아래로 푼다:
-                        // 답 → 이번 주에 어떻게 바뀌었나 → 어떻게 앞당기나 → 내 돈의 상태.
+                        // 답 → 이번 주에 어떻게 바뀌었나 → 어떻게 앞당기나 → 내 패시브 인컴.
                         // 그 밖의 지표는 '자세히 보기' 안에 둔다.
                         VStack(alignment: .leading, spacing: 20) {
                             fireHeroCard
@@ -390,16 +380,14 @@ struct DashboardView: View {
                                                          text: Theme.textPrimary, textMuted: Theme.textSecond))
                             }
                             if showLevers { leverCard }
-                            section(String(localized: "내 돈의 상태")) {
-                                cashFlowCard
-                                liquidityCard
-                            }
+                            // 쓸 수 있는 돈(유동 · 묶임)은 자산 탭에 있다. 카드가 제 제목을 달고 있어 묶음 머리는 두지 않는다.
+                            cashFlowCard
 
                             showMoreButton
                             if showMore {
                                 signalCard
-                                // 목표를 안 정했으면 기본값(9억) 막대를 내 목표처럼 보이지 않는다.
-                                if settings.goalConfigured { goalProgressCard }
+                                // 목표를 안 정했으면 기본값 막대를 내 목표처럼 보이지 않는다.
+                                if settings.goalConfigured && showIncomeGoal { incomeGoalCard }
                                 NavigationLink {
                                     ProjectionDetailView(startingAssets: projectionBase,
                                                          basisLabel: hasDebt ? String(localized: "순자산") : nil,
@@ -412,7 +400,6 @@ struct DashboardView: View {
                                 }
                                 .buttonStyle(.plain)
                                 capitalNeededCard
-                                metricsGrid
                                 NavigationLink {
                                     WhatIfView(defaultAmount: totalDebt,
                                                defaultInvestRatePct: settings.expectedAnnualReturn * 100)
@@ -1024,32 +1011,20 @@ struct DashboardView: View {
         .buttonStyle(.plain)
     }
 
-    // FIRE 목표 달성률 — 설정한 기준(자산/패시브 인컴/둘 다)에 따라 보여줌.
-    private var goalProgressCard: some View {
+    // 패시브 인컴 목표 달성률 — 달성률 기준이 패시브 인컴(또는 둘 다)일 때만.
+    // 자산 목표 달성률과 남은 금액은 맨 위 타일(남은 금액 · 목표 달성)이 말한다.
+    private var showIncomeGoal: Bool {
         let gt = settings.fireGoalType
-        let showAsset = (gt == .assets || gt == .both) && fireNumber > 0
-        let showIncome = (gt == .income || gt == .both) && settings.incomeGoalMonthly > 0
-        return VStack(alignment: .leading, spacing: 14) {
-            Text("목표 달성률")
-                .font(.headline)
-                .foregroundStyle(Theme.textPrimary)
-            if showAsset {
-                goalBar(title: String(localized: "자산 목표 달성률"),
-                        progress: goalProgress,
-                        detail: String(localized: "목표까지 \(Fmt.krw(goalRemaining))원 남음")
-                            + ((lastNetChange ?? 0) != 0
-                               ? String(localized: " · 이번에 \((lastNetChange ?? 0) > 0 ? "+" : "−")\(Fmt.percent(abs(goalChangePP), fraction: 1)) \((lastNetChange ?? 0) > 0 ? String(localized: "가까워졌어요") : String(localized: "멀어졌어요"))")
-                               : ""))
-            }
-            if showIncome {
-                let cov = settings.incomeGoalMonthly > 0 ? monthlyPassiveIncome / settings.incomeGoalMonthly : 0
-                goalBar(title: String(localized: "패시브 인컴 목표 달성률"),
-                        progress: cov,
-                        detail: String(localized: "목표 월 패시브 인컴 \(Fmt.krw(settings.incomeGoalMonthly))원의 \(Fmt.percent(min(cov, 1), fraction: 0)) 커버"))
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
+        return (gt == .income || gt == .both) && settings.incomeGoalMonthly > 0
+    }
+
+    private var incomeGoalCard: some View {
+        let cov = monthlyPassiveIncome / settings.incomeGoalMonthly
+        return goalBar(title: String(localized: "패시브 인컴 목표 달성률"),
+                       progress: cov,
+                       detail: String(localized: "목표 월 패시브 인컴 \(Fmt.krw(settings.incomeGoalMonthly))원의 \(Fmt.percent(min(cov, 1), fraction: 0)) 커버"))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
     }
 
     // Hero: the cash-flow question — does the income my assets produce cover the
@@ -1057,8 +1032,11 @@ struct DashboardView: View {
     // measure of financial independence and current liquidity.
     // 재정 신호등 — a quick green/yellow/red read on financial health, with the
     // individual signals behind it. "괜찮은가?" answered at a glance.
+    // 좋은 신호(자산 추세 · 월 저축 · 패시브 인컴)는 위 카드들이 이미 숫자로 말한다 —
+    // 여기서는 종합 한 줄과, 손봐야 할 신호(주의 · 경고)만 보인다.
     private var signalCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        let warnings = signals.filter { $0.level == .caution || $0.level == .bad }
+        return VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("재정 신호등")
@@ -1075,25 +1053,27 @@ struct DashboardView: View {
                 }
             }
 
-            VStack(spacing: 12) {
-                ForEach(signals) { sig in
-                    HStack(spacing: 12) {
-                        Image(systemName: sig.symbol)
-                            .font(.system(.subheadline))
-                            .foregroundStyle(sig.level.color)
-                            .frame(width: 24, height: 24)
-                            .background(sig.level.color.opacity(0.15))
-                            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(sig.title)
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(Theme.textPrimary)
-                            Text(sig.detail)
-                                .font(.caption2)
-                                .foregroundStyle(Theme.textSecond)
+            if !warnings.isEmpty {
+                VStack(spacing: 12) {
+                    ForEach(warnings) { sig in
+                        HStack(spacing: 12) {
+                            Image(systemName: sig.symbol)
+                                .font(.system(.subheadline))
+                                .foregroundStyle(sig.level.color)
+                                .frame(width: 24, height: 24)
+                                .background(sig.level.color.opacity(0.15))
+                                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(sig.title)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(Theme.textPrimary)
+                                Text(sig.detail)
+                                    .font(.caption2)
+                                    .foregroundStyle(Theme.textSecond)
+                            }
+                            Spacer(minLength: 8)
+                            Circle().fill(sig.level.color).frame(width: 9, height: 9)
                         }
-                        Spacer(minLength: 8)
-                        Circle().fill(sig.level.color).frame(width: 9, height: 9)
                     }
                 }
             }
@@ -1266,35 +1246,6 @@ struct DashboardView: View {
         .cardStyle()
     }
 
-    private var metricsGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-            MetricCard(
-                title: String(localized: "FIRE 목표 금액"),
-                value: String(localized: "\(Fmt.krw(fireNumber))원"),
-                symbol: "target",
-                tint: Theme.accent
-            )
-            MetricCard(
-                title: String(localized: "월 저축 (계획)"),
-                value: String(localized: "\(Fmt.krw(plannedSavings))원"),
-                symbol: "arrow.up.forward",
-                tint: Theme.positive
-            )
-            MetricCard(
-                title: String(localized: "지난주 대비"),
-                value: delta != nil ? String(localized: "\(delta! >= 0 ? "+" : "")\(Fmt.krw(delta!))원") : "—",
-                symbol: delta ?? 0 >= 0 ? "chart.line.uptrend.xyaxis" : "chart.line.downtrend.xyaxis",
-                tint: (delta ?? 0) >= 0 ? Theme.rise : Theme.fall
-            )
-            MetricCard(
-                title: String(localized: "저축률 (계획)"),
-                value: Fmt.percent(latest?.savingsRate ?? 0, fraction: 0),
-                symbol: "percent",
-                tint: Theme.accent
-            )
-        }
-    }
-
     // Projects assets to year-end from expected inflows only: salary-based
     // savings plus scheduled passive income. No asset-appreciation guesswork.
     private var projectionCard: some View {
@@ -1326,52 +1277,6 @@ struct DashboardView: View {
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
             }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
-    }
-
-    // Spendable vs. locked — FIRE is about usable money, not total net worth.
-    private var liquidityCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Text("쓸 수 있는 돈 (유동)")
-                            .font(.caption)
-                            .foregroundStyle(Theme.textSecond)
-                        InfoPopoverButton(text: String(localized: "순자산 \(Fmt.krw(netWorth))원 중 실제 쓸 수 있는 돈입니다. 실거주 부동산·전세보증금·연금·부채는 묶인 돈으로 빠집니다."))
-                    }
-                    Text("\(Fmt.krw(liquidNetWorth))원")
-                        .font(.system(.title, design: .rounded, weight: .bold))
-                        .foregroundStyle(Theme.positive)
-                }
-                Spacer()
-                if lockedNetWorth > 0 {
-                    VStack(alignment: .trailing, spacing: 4) {
-                        Label("묶인 돈", systemImage: "lock.fill")
-                            .font(.caption)
-                            .foregroundStyle(Theme.textSecond)
-                        Text("\(Fmt.krw(lockedNetWorth))원")
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                            .foregroundStyle(Theme.textSecond)
-                    }
-                }
-            }
-
-            GeometryReader { geo in
-                HStack(spacing: 2) {
-                    if liquidNetWorth > 0 {
-                        Capsule().fill(Theme.positive)
-                            .frame(width: max(2, geo.size.width * (netWorth > 0 ? liquidNetWorth / netWorth : 0)))
-                    }
-                    if lockedNetWorth > 0 {
-                        Capsule().fill(Theme.textSecond.opacity(0.4))
-                            .frame(width: max(2, geo.size.width * (netWorth > 0 ? lockedNetWorth / netWorth : 0)))
-                    }
-                }
-            }
-            .frame(height: 10)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -1479,34 +1384,6 @@ struct DeltaChip: View {
         .padding(.vertical, 4)
         .background(tint.opacity(0.12), in: Capsule())
         .fixedSize()
-    }
-}
-
-struct MetricCard: View {
-    let title: String
-    let value: String
-    let symbol: String
-    let tint: Color
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Image(systemName: symbol)
-                .font(.headline)
-                .foregroundStyle(tint)
-                .frame(width: 34, height: 34)
-                .background(tint.opacity(0.15))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            Text(value)
-                .font(.system(.title3, design: .rounded, weight: .bold))
-                .foregroundStyle(Theme.textPrimary)
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(Theme.textSecond)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
     }
 }
 

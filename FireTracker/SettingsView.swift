@@ -8,6 +8,8 @@ import LeeoKit
 struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Query private var settingsList: [FireSettings]
+    @Query private var assets: [Asset]
+    @Query private var snapshots: [NetWorthSnapshot]
 
     private var settings: FireSettings { settingsList.first ?? FireSettings() }
 
@@ -67,7 +69,7 @@ struct SettingsView: View {
             reminderSection
             apiSection
             backupSection
-            demoSection
+            if !bannerHasDemoToggle { demoSection }
             Section {
                 LeeoSupportSection<FireTrackerSpec>()
                 NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
@@ -84,7 +86,6 @@ struct SettingsView: View {
             if isMasterMode {
                 UsageDiagnosticsSection()
             }
-            DeveloperContactSection()
         }
         // 제목은 탭 이름과 같아 자리만 차지한다. 들어간 화면은 저마다 바를 다시 연다.
         .toolbar(.hidden, for: .navigationBar)
@@ -292,10 +293,6 @@ struct SettingsView: View {
             .tint(Theme.accent)
         } header: {
             Text("표시")
-        } footer: {
-            Text("끄면 ‘6억원’처럼 억·만 단위로, 켜면 ‘600,000,000원’처럼 숫자로만 표시합니다. 앱 전체에 적용돼요.")
-                .font(.caption)
-                .foregroundStyle(Theme.textSecond)
         }
     }
 
@@ -424,6 +421,11 @@ struct SettingsView: View {
 
     // 가상 인물(36세 직장인)의 데이터와 내 데이터를 토글로 오간다. 켜면 지금
     // 데이터가 스태시 파일에 보관되고, 끄면 그대로 돌아오므로 확인이 필요 없다.
+    // 맨 위 데모 배너(RootView.showDemoBanner)가 떠 있으면 같은 토글이 거기 있으니 이 칸은 두지 않는다.
+    private var bannerHasDemoToggle: Bool {
+        demoActive || (!SyncManager.activeThisLaunch && assets.isEmpty && snapshots.isEmpty)
+    }
+
     private var demoSection: some View {
         Section {
             Toggle(isOn: demoToggleBinding) {
@@ -458,8 +460,7 @@ struct SettingsView: View {
     private func enableDemo() {
         do {
             try DemoData.enable(context: context)
-            load()   // 화면 입력칸도 데모 설정값으로 새로고침.
-            show(message: String(localized: "데모 데이터로 전환했어요. 자산·추이·계산 탭을 확인해보세요. 토글을 끄면 내 데이터가 그대로 돌아옵니다."))
+            load()   // 화면 입력칸도 데모 설정값으로 새로고침. 켜졌다는 것은 맨 위 배너가 말한다.
         } catch {
             show(message: String(localized: "데모 데이터를 넣지 못했어요: \(error.localizedDescription)"))
         }
@@ -618,28 +619,6 @@ private struct GiftRows: View {
                     Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
                 }
             }
-        }
-    }
-}
-
-// MARK: - 개발자 문의
-struct DeveloperContactSection: View {
-    var body: some View {
-        Section {
-            Link(destination: URL(string: "mailto:leeo@kakao.com")!) {
-                Label("이메일로 문의하기", systemImage: "envelope")
-                    .foregroundStyle(Theme.accentText)
-            }
-            Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                Label("인스타그램 DM (@lee25_ios)", systemImage: "paperplane")
-                    .foregroundStyle(Theme.accentText)
-            }
-        } header: {
-            Text("개발자에게 문의")
-        } footer: {
-            Text("버그 제보와 기능 제안을 환영합니다.")
-                .font(.caption)
-                .foregroundStyle(Theme.textSecond)
         }
     }
 }

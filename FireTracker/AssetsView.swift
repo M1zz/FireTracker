@@ -424,9 +424,6 @@ struct AssetsView: View {
                     .font(.system(.subheadline, design: .rounded).weight(.bold))
                     .foregroundStyle(Theme.positive)
             }
-            Text("일하지 않아도 들어오는 돈이에요 — 어떤 자산이 어떤 방식으로 얼마씩 만드는지.")
-                .font(.caption2)
-                .foregroundStyle(Theme.textSecond)
 
             // 종류별 합계 칩.
             if incomeByKind.count > 1 {
@@ -1165,8 +1162,6 @@ struct CategoryPickerSheet: View {
                             }
                         }
                     }
-                } header: {
-                    Text("카테고리 선택")
                 } footer: {
                     Text("고르면 바로 그 카테고리의 종목 입력으로 이어져요. 종목을 저장하면 목록에 카테고리가 생깁니다.")
                         .font(.caption)
@@ -1402,8 +1397,6 @@ struct AssetEditor: View {
                             // 전세·반전세는 지분이 묶이고 보증금만 유동 → 지분을 묶임으로.
                             if newValue.hasDeposit { liquidity = .locked }
                         }
-                    } header: {
-                        Text("이용 형태")
                     } footer: {
                         Text(realEstateUseHint)
                             .font(.caption)
@@ -3647,9 +3640,6 @@ struct NetWorthBreakdownView: View {
                     Text("순자산 = 총자산(\(Fmt.krw(grossAssets))원) − 부채(\(Fmt.krw(debtTotal))원)")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
-                } footer: {
-                    Text("아래에서 자산·부채가 각각 순자산에 얼마씩 더하고 빼는지 확인하세요. 빚을 1,100만 졌는데 순자산이 −600만이라면, 총자산(보유 자산 합)이 500만이라는 뜻이에요.")
-                        .font(.caption)
                 }
 
                 Section {

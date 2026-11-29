@@ -300,14 +300,9 @@ struct SettingsView: View {
     private var securitySection: some View {
         Section {
             Toggle(isOn: $lockEnabled) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("앱 잠금")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textPrimary)
-                    Text(biometryLabel)
-                        .font(.caption2)
-                        .foregroundStyle(Theme.textSecond)
-                }
+                Text("앱 잠금")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textPrimary)
             }
             .tint(Theme.accent)
         } header: {
@@ -550,13 +545,6 @@ struct SettingsView: View {
         case .faceID:  return "Face ID"
         case .touchID: return "Touch ID"
         default:       return String(localized: "기기 암호")
-        }
-    }
-    private var biometryLabel: String {
-        switch biometryType {
-        case .faceID:  return String(localized: "Face ID로 자산 정보를 보호합니다")
-        case .touchID: return String(localized: "Touch ID로 자산 정보를 보호합니다")
-        default:       return String(localized: "기기 암호로 자산 정보를 보호합니다")
         }
     }
 

@@ -759,13 +759,6 @@ struct TrendView: View {
             .chartYAxis { krwYAxis() }
             .chartXSelection(value: $passiveSel)
             .frame(height: 240)
-
-            if let last = sorted.last, monthlyTargetExpense > 0 {
-                let coverage = last.monthlyPassiveIncome / monthlyTargetExpense
-                Text("현재 패시브 인컴이 은퇴 후 월 생활비의 \(Fmt.percent(coverage, fraction: 0))를 커버합니다.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecond)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -915,9 +908,6 @@ struct TrendView: View {
 
             HStack(spacing: 12) {
                 legendDot(String(localized: "순자산"), Theme.accent)
-                Text("막대는 카테고리별 자산, 라인은 부채를 뺀 순자산이에요.")
-                    .font(.caption2)
-                    .foregroundStyle(Theme.textSecond)
                 Spacer()
             }
         }

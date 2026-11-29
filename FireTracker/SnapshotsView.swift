@@ -111,7 +111,7 @@ struct SnapshotDetail: View {
                 Section("기간") {
                     DatePicker("월", selection: $date, displayedComponents: .date)
                 }
-                Section("순자산") {
+                Section {
                     AdaptiveRow {
                         Text("순자산")
                     } trailing: {

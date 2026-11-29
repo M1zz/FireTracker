@@ -365,7 +365,7 @@ struct DashboardView: View {
                             FuturePreviewEntry(compact: true)
                                 .cardStyle()
                             if SellWatchCard.hasContent(assets) {
-                                section(String(localized: "매매 원칙"), String(localized: "정해 둔 대로 팔 때, 다시 살 때가 됐나")) { sellCard }
+                                section(String(localized: "매매 원칙")) { sellCard }
                             }
                             // 팔 때 옆에 살 때 — 모두가 무서워할 때가 더 사는 때다. 카드가 제 제목과 안내를 달고 있어 묶음 머리는 두지 않는다.
                             MarketMoodCard()
@@ -1205,26 +1205,15 @@ struct DashboardView: View {
                         .foregroundStyle(Theme.textSecond)
                 }
 
-                // Progress of current income-producing capital toward the goal.
-                VStack(alignment: .leading, spacing: 6) {
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Theme.hairline)
-                            Capsule()
-                                .fill(incomeCoverage >= 1 ? Theme.accent : Theme.positive)
-                                .frame(width: max(2, geo.size.width * min(incomeCoverage, 1)))
-                        }
-                    }
-                    .frame(height: 10)
-                    if capitalGap > 0 {
-                        Text("현재 투자 자본 \(Fmt.krw(strategyCapitalBase))원 · 약 \(Fmt.krw(capitalGap))원 더 필요")
-                            .font(.caption)
-                            .foregroundStyle(Theme.textSecond)
-                    } else {
-                        Text("이미 목표 패시브 인컴을 낼 만큼 자본이 충분해요 🎉")
-                            .font(.caption)
-                            .foregroundStyle(Theme.positive)
-                    }
+                // 커버율 막대는 위 '내 패시브 인컴' 카드가 그린다. 여기서는 모자란 금액만 말한다.
+                if capitalGap > 0 {
+                    Text("현재 투자 자본 \(Fmt.krw(strategyCapitalBase))원 · 약 \(Fmt.krw(capitalGap))원 더 필요")
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecond)
+                } else {
+                    Text("이미 목표 패시브 인컴을 낼 만큼 자본이 충분해요 🎉")
+                        .font(.caption)
+                        .foregroundStyle(Theme.positive)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 6) {

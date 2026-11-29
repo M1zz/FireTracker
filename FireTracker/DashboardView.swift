@@ -351,6 +351,7 @@ struct DashboardView: View {
                 if isEmpty {
                     onboarding
                 } else {
+                    ScrollViewReader { proxy in
                     ScrollView {
                         // 첫 화면은 한 질문("언제 그만둘 수 있나")을 위에서 아래로 푼다:
                         // 답 → 이번 주에 어떻게 바뀌었나 → 어떻게 앞당기나 → 내 패시브 인컴.
@@ -379,7 +380,7 @@ struct DashboardView: View {
                                     .leeoStyle(LeeoStyle(accent: Theme.accent, surface: Theme.surface,
                                                          text: Theme.textPrimary, textMuted: Theme.textSecond))
                             }
-                            if showLevers { leverCard }
+                            if showLevers { leverCard.id(Self.leverCardID) }
                             // 쓸 수 있는 돈(유동 · 묶임)은 자산 탭에 있다. 카드가 제 제목을 달고 있어 묶음 머리는 두지 않는다.
                             cashFlowCard
 
@@ -412,6 +413,12 @@ struct DashboardView: View {
                         .padding(.horizontal, Theme.gutter).padding(.vertical, 16)
                     }
                     .scrollIndicators(.hidden)
+                    // 쿨타임이 아낀 돈을 넘기면 그 금액으로 계산한 줄이 보이게 내려간다.
+                    .onChange(of: AppRouter.shared.handoffSavings, initial: true) { _, amount in
+                        guard amount != nil else { return }
+                        withAnimation { proxy.scrollTo(Self.leverCardID, anchor: .center) }
+                    }
+                    }
                 }
             }
             .navigationDestination(isPresented: $showingSellSignals) { SellSignalsView() }
@@ -928,6 +935,7 @@ struct DashboardView: View {
     // 목표를 정했고 아직 닿지 않았을 때만 — 이미 닿았거나 기본값이면 의미가 없다.
     private var showLevers: Bool { settings.goalConfigured && outlook.progress < 1 }
     private static let leverStep: Double = 100_000
+    private static let leverCardID = "levers"
 
     // 월 저축이나 은퇴 후 생활비를 바꿨을 때의 퇴사까지 남은 기간(년).
     private func yearsIf(savingsDelta: Double = 0, expenseDelta: Double = 0) -> Double? {
@@ -949,6 +957,8 @@ struct DashboardView: View {
 
     private var leverCard: some View {
         let step = Self.leverStep
+        // 쿨타임이 넘긴 "매달 아낀 돈"이 있으면 첫 줄은 그 금액으로 계산한다.
+        let saveStep = AppRouter.shared.handoffSavings ?? step
         // 내 목표로 가는 입구는 맨 위 퇴사각 카드의 '내 목표 ›' 하나다. 이 카드는 읽는 카드라 누르는 곳이 없다.
         return VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
@@ -961,8 +971,8 @@ struct DashboardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             leverRow(symbol: "tray.and.arrow.down",
-                     title: String(localized: "매달 \(Fmt.krw(step))원 더 모으기"),
-                     effect: leverEffect(yearsIf(savingsDelta: step)))
+                     title: String(localized: "매달 \(Fmt.krw(saveStep))원 더 모으기"),
+                     effect: leverEffect(yearsIf(savingsDelta: saveStep)))
             Divider().overlay(Theme.hairline).padding(.leading, 40)
             leverRow(symbol: "cart",
                      title: String(localized: "은퇴 후 생활비 월 \(Fmt.krw(step))원 줄이기"),

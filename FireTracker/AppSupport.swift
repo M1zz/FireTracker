@@ -60,6 +60,20 @@ final class AppRouter {
     // 잔액 입력 화면(⌘N) · 새 자산(⇧⌘N) — 메뉴 막대 · 키보드 단축키가 연다.
     var showBalanceEntry = false
     var addAssetRequested = false
+    // 다른 앱(쿨타임)이 넘긴 "매달 아낀 돈" — 대시보드 '퇴사일을 앞당기려면' 첫 줄이 이 금액으로 계산한다.
+    // 저장하지 않는다. 앱을 다시 켜면 기본 금액으로 돌아간다.
+    var handoffSavings: Double?
+
+    /// `firetracker://handoff/savings?monthly=<금액>` — 금액이 말이 될 때만 받아 대시보드를 연다.
+    func open(_ url: URL) {
+        guard url.scheme == "firetracker", url.host == "handoff", url.path == "/savings",
+              let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                  .queryItems?.first(where: { $0.name == "monthly" })?.value,
+              raw.count <= 9, let monthly = Int(raw), (1...100_000_000).contains(monthly)
+        else { return }
+        handoffSavings = Double(monthly)
+        selectedTab = Tab.dashboard
+    }
 
     enum Tab { static let dashboard = 0, assets = 1, journey = 2, calc = 3, settings = 4 }
 }

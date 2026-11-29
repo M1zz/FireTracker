@@ -551,6 +551,7 @@ private struct ProMoments: ViewModifier {
                     AppUsage.log(.paywallShown)
                     paywallFeature = .widget
                 }
+                AppRouter.shared.open(url)
             }
             .alert("이미 퇴사각 Pro예요", isPresented: $legacyNotice) {
                 Button("확인", role: .cancel) {}

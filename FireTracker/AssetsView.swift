@@ -280,15 +280,11 @@ struct AssetsView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             }
-            // 4) 팁 + 추가.
+            // 4) 팁. 자산을 더하는 길은 위 [+] 메뉴와 묶음마다의 '종목 추가' 다.
             Section {
                 TipView(otherAssetsTip)
                     .tipBackground(Theme.surface)
                     .listRowBackground(Theme.surface)
-                Button { startNewAsset() } label: {
-                    Label("자산 추가", systemImage: "plus.circle")
-                }
-                .listRowBackground(Theme.surface)
             }
         }
         .scrollContentBackground(.hidden)

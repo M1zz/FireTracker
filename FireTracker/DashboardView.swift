@@ -377,10 +377,8 @@ struct DashboardView: View {
                             if SellWatchCard.hasContent(assets) {
                                 section(String(localized: "매매 원칙"), String(localized: "정해 둔 대로 팔 때, 다시 살 때가 됐나")) { sellCard }
                             }
-                            // 팔 때 옆에 살 때 — 모두가 무서워할 때가 더 사는 때다.
-                            section(String(localized: "더 살 때"), String(localized: "시장이 무서워할수록 더 사는 때")) {
-                                MarketMoodCard()
-                            }
+                            // 팔 때 옆에 살 때 — 모두가 무서워할 때가 더 사는 때다. 카드가 제 제목과 안내를 달고 있어 묶음 머리는 두지 않는다.
+                            MarketMoodCard()
                             section(String(localized: "이번 주"), String(localized: "지난 기록과 비교해 무엇이 달라졌나")) {
                                 welcomeCard
                             }
@@ -392,7 +390,7 @@ struct DashboardView: View {
                                                          text: Theme.textPrimary, textMuted: Theme.textSecond))
                             }
                             if showLevers { leverCard }
-                            section(String(localized: "내 돈의 상태"), String(localized: "자산이 벌어 오는 돈과 바로 쓸 수 있는 돈")) {
+                            section(String(localized: "내 돈의 상태")) {
                                 cashFlowCard
                                 liquidityCard
                             }
@@ -461,21 +459,6 @@ struct DashboardView: View {
                 }
                 .padding(.top, 24)
 
-                VStack(spacing: 14) {
-                    stepRow(number: 1,
-                            title: String(localized: "30초 만에 내 퇴사일 보기"),
-                            detail: String(localized: "생활비·나이·순자산·저축만 대략 넣으면 돼요"),
-                            symbol: "flame.fill")
-                    stepRow(number: 2,
-                            title: String(localized: "자산을 하나씩 적기"),
-                            detail: String(localized: "주식·코인·부동산·전세·현금 — 시세는 자동으로"),
-                            symbol: "wonsign.circle.fill")
-                    stepRow(number: 3,
-                            title: String(localized: "자동으로 쌓이는 기록"),
-                            detail: String(localized: "자산에 변동이 생기면 그날 기록이 자동 저장돼요"),
-                            symbol: "chart.xyaxis.line")
-                }
-
                 Button { showingQuickStart = true } label: {
                     HStack {
                         Image(systemName: "flame.fill")
@@ -499,33 +482,6 @@ struct DashboardView: View {
             .padding(.horizontal, Theme.gutter).padding(.vertical, 16)
         }
         .scrollIndicators(.hidden)
-    }
-
-    private func stepRow(number: Int, title: String, detail: String, symbol: String) -> some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(Theme.accentSoft)
-                    .frame(width: 36, height: 36)
-                Text("\(number)")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Theme.accentText)
-            }
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                Text(detail)
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecond)
-            }
-            Spacer()
-            Image(systemName: symbol)
-                .font(.system(.title3))
-                .foregroundStyle(Theme.accent.opacity(0.7))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
     }
 
     // First thing you see: how much you rose (붉은색) or fell (푸른색) since the
@@ -615,9 +571,6 @@ struct DashboardView: View {
         let items = assetDeltas
         if !items.isEmpty {
             Divider().overlay(Theme.hairline)
-            Text("무엇이 바뀌었나")
-                .font(.caption)
-                .foregroundStyle(Theme.textSecond)
             VStack(spacing: 6) {
                 ForEach(items.prefix(6)) { it in
                     AdaptiveRow {
@@ -936,17 +889,19 @@ struct DashboardView: View {
     // 고점에서 빠지면 팔기 · 목표가에 팔기. 알림만으론 놓치기 쉬워 첫 화면에도 띄운다.
     private var sellCard: some View { SellWatchCard(showingAll: $showingSellSignals) }
 
-    // 첫 화면의 묶음 머리 — 이 묶음이 무엇에 답하는지 한 줄로 밝힌다.
-    private func section<Content: View>(_ title: String, _ purpose: String,
+    // 첫 화면의 묶음 머리 — 이 묶음이 무엇에 답하는지 한 줄로 밝힌다. 카드 제목이 이미 답하면 부제는 뺀다.
+    private func section<Content: View>(_ title: String, _ purpose: String? = nil,
                                         @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
-                Text(purpose)
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecond)
+                if let purpose {
+                    Text(purpose)
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecond)
+                }
             }
             .padding(.horizontal, 8)
             .padding(.top, 6)
@@ -1007,41 +962,31 @@ struct DashboardView: View {
 
     private var leverCard: some View {
         let step = Self.leverStep
-        return NavigationLink { GoalSettingsView() } label: {
-            VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("퇴사일을 앞당기려면")
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(Theme.textPrimary)
-                    Text("하나만 골라 바꿔 보고, 다음 기록에서 확인하세요.")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecond)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                leverRow(symbol: "tray.and.arrow.down",
-                         title: String(localized: "매달 \(Fmt.krw(step))원 더 모으기"),
-                         effect: leverEffect(yearsIf(savingsDelta: step)))
-                Divider().overlay(Theme.hairline).padding(.leading, 40)
-                leverRow(symbol: "cart",
-                         title: String(localized: "은퇴 후 생활비 월 \(Fmt.krw(step))원 줄이기"),
-                         effect: leverEffect(yearsIf(expenseDelta: -step)))
-                Divider().overlay(Theme.hairline)
-                AdaptiveRow {
-                    Text("월 저축 \(Fmt.krw(outlook.monthlySavings))원 · 연 수익 \(Fmt.percent(outlook.annualReturn, fraction: 0)) 가정")
-                        .foregroundStyle(Theme.textSecond)
-                } trailing: {
-                    HStack(spacing: 2) {
-                        Text("내 목표 고치기")
-                        Image(systemName: "chevron.forward")
-                    }
-                }
-                .font(.caption)
-                .foregroundStyle(Theme.positive)
+        // 내 목표로 가는 입구는 맨 위 퇴사각 카드의 '내 목표 ›' 하나다. 이 카드는 읽는 카드라 누르는 곳이 없다.
+        return VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("퇴사일을 앞당기려면")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.textPrimary)
+                Text("하나만 골라 바꿔 보고, 다음 기록에서 확인하세요.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecond)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .cardStyle()
+            leverRow(symbol: "tray.and.arrow.down",
+                     title: String(localized: "매달 \(Fmt.krw(step))원 더 모으기"),
+                     effect: leverEffect(yearsIf(savingsDelta: step)))
+            Divider().overlay(Theme.hairline).padding(.leading, 40)
+            leverRow(symbol: "cart",
+                     title: String(localized: "은퇴 후 생활비 월 \(Fmt.krw(step))원 줄이기"),
+                     effect: leverEffect(yearsIf(expenseDelta: -step)))
+            Divider().overlay(Theme.hairline)
+            Text("월 저축 \(Fmt.krw(outlook.monthlySavings))원 · 연 수익 \(Fmt.percent(outlook.annualReturn, fraction: 0)) 가정")
+                .font(.caption)
+                .foregroundStyle(Theme.textSecond)
         }
-        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
     }
 
     private func leverRow(symbol: String, title: String, effect: String) -> some View {
@@ -1160,14 +1105,9 @@ struct DashboardView: View {
     private var cashFlowCard: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("내 패시브 인컴")
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
-                    Text("자산이 만들어내는 현금흐름")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.textSecond)
-                }
+                Text("내 패시브 인컴")
+                    .font(.headline)
+                    .foregroundStyle(Theme.textPrimary)
                 Spacer()
                 InfoPopoverButton(text: String(localized: "지금 받고 있는 패시브 인컴이에요(목표 아님) — 자산 탭에 등록한 월세·배당·이자·연금·스테이킹에서 자동으로 합산해요. 주 수입은 월÷4.345로 환산했고, 막대는 은퇴 후 월 생활비를 얼마나 커버하는지 보여줘요. 목표 대비 달성률은 아래 ‘패시브 인컴 목표 달성률’에 있어요."))
             }

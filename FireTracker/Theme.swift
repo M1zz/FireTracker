@@ -30,8 +30,9 @@ enum Theme {
     // Same gold in both modes so black-on-accent buttons stay legible.
     static let accent      = Color(hexCode: "E8A33D")
     // 글자·아이콘으로 쓰는 골드. 밝은 화면에서 골드 글자는 대비가 낮아(2:1)
-    // '대비 증가'를 켜면 짙은 호박색으로 바꾼다. 면(버튼 바탕)은 그대로 accent.
-    static let accentText  = Color(light: "E8A33D", dark: "E8A33D", lightHigh: "8A5A00")
+    // 짙은 호박색을 쓴다(흰 카드 5.9:1, 회색 바탕 5.3:1). '대비 증가'면 더 짙게(흰 카드 8.1:1).
+    // 면(버튼 바탕)은 그대로 accent.
+    static let accentText  = Color(light: "8A5A00", dark: "E8A33D", lightHigh: "6E4800")
     static let accentSoft  = accent.opacity(0.15)
     static let positive    = Color(light: "1FA05A", dark: "34C759", lightHigh: "13753F")
     static let negative    = Color(light: "E5484D", dark: "FF6B6B", lightHigh: "B42318")

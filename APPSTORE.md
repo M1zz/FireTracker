@@ -15,15 +15,15 @@ https://m1zz.github.io/FireTracker/
 
 ### 이름
 
-퇴사각
+퇴사각 - 조기 은퇴와 경제적 자유
 
 ### 부제
 
-파이어족 은퇴 계산기와 자산 기록
+파이어족 계산기와 순자산 기록
 
 ### 키워드
 
-노후계산,저축률,패시브인컴,은퇴자금,노후자금,파이어계산기,경제적자유,조기은퇴,노후준비,은퇴설계,노후설계,순자산계산,인출률,4%룰,사직서,자산추적
+노후계산,저축률,패시브인컴,은퇴자금,노후자금,노후준비,은퇴설계,인출률,4%룰,사직서,자산추적,FIRE,자산관리,연금,배당,복리,적금,주식,코인,대출,월급,부동산,재테크,목표금액
 
 ### 프로모션 텍스트
 
@@ -267,7 +267,7 @@ FIRE达成率与辞职时间
 
 ### 키워드
 
-储蓄率,4%法则,退休计划,复利计算,退休年龄,财务规划,资产记录,养老金,退休金,存钱计划,躺平,净资产,复利,被动收入,财务自由,养老,分红,资产管理,目标,记账,投资,理财,贷款
+储蓄率,4%法则,退休计划,复利计算,退休年龄,财务规划,资产记录,养老金,退休金,存钱计划,躺平,净资产,复利,被动收入,财务自由,养老,分红,资产管理,目标,记账,投资,理财,贷款,基金,股票
 
 ### 프로모션 텍스트
 
@@ -328,7 +328,7 @@ FIRE達成率與離職時間
 
 ### 키워드
 
-FIRE,提前退休,財務自由,淨資產,儲蓄率,被動收入,資產管理,養老,理財,記帳,分紅,複利,4%法則,貸款,投資,目標
+財務自由,淨資產,儲蓄率,被動收入,資產管理,退休金,退休規劃,養老,理財,記帳,分紅,複利,複利計算,4%法則,貸款,投資,目標,存錢,存股,股票,基金,ETF,房貸,勞退,年金,資產記錄,薪水
 
 ### 프로모션 텍스트
 
@@ -755,7 +755,7 @@ Toesagak: คำนวณ FIRE
 
 ### 키워드
 
-เกษียณ,อิสรภาพทางการเงิน,เงินออม,รายได้,ปันผล,สินทรัพย์,พอร์ต,หนี้,สินเชื่อ,ลงทุน,วางแผนการเงิน
+อิสรภาพทางการเงิน,เงินออม,รายได้,ปันผล,สินทรัพย์,พอร์ต,หนี้,สินเชื่อ,ลงทุน,วางแผนการเงิน,ลาออก,บำนาญ
 
 ### 프로모션 텍스트
 
@@ -816,7 +816,7 @@ Nghỉ hưu sớm, tài sản ròng
 
 ### 키워드
 
-tiết,kiệm,thu,nhập,cổ,tức,đầu,tư,nợ,vay,lãi,kép,tiền,quỹ,thuế,lương,lạm,phát,chứng,khoán,ETF
+tiết,kiệm,thu,nhập,cổ,tức,đầu,tư,nợ,vay,lãi,kép,tiền,quỹ,thuế,lương,lạm,phát,chứng,khoán,ETF,độc,lập
 
 ### 프로모션 텍스트
 
@@ -1060,7 +1060,7 @@ Varhainen eläke ja varallisuus
 
 ### 키워드
 
-taloudellinen,riippumattomuus,säästäminen,passiivinen,tulo,osingot,sijoittaminen,inflaatio,ETF
+taloudellinen,riippumattomuus,säästäminen,passiivinen,tulo,osingot,sijoittaminen,inflaatio,ETF,laina
 
 ### 프로모션 텍스트
 
@@ -1243,7 +1243,7 @@ Vroeg pensioen en vermogen
 
 ### 키워드
 
-financiële,vrijheid,sparen,passief,inkomen,dividend,beleggen,schuld,lening,budget,inflatie,ETF
+financiële,vrijheid,sparen,passief,inkomen,dividend,beleggen,schuld,lening,budget,inflatie,ETF,rente
 
 ### 프로모션 텍스트
 

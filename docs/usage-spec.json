@@ -7,7 +7,9 @@
   "appId": "com.devkoan.FireTracker",
   "appName": "퇴사각",
   "eventLabels": {
-    "asset_added": "자산을 추가함"
+    "asset_added": "자산을 추가함",
+    "onboarding_completed": "온보딩 마침",
+    "onboarding_skipped": "온보딩 건너뜀"
   },
   "release": {
     "coreAction": {
@@ -17,6 +19,6 @@
       ],
       "note": "자산을 넣어야 퇴사까지 남은 거리를 자기 숫자로 볼 수 있다."
     },
-    "onboarding": false
+    "onboarding": true
   }
 }

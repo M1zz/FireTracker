@@ -8,17 +8,27 @@
 //  주식·예금·부동산을 다 적어야 했고, 목표는 기본값(월 300만 원)이라 처음 보는
 //  숫자가 내 것이 아니었다. 앱 이름이 약속하는 답을 먼저 주고, 자세히 적는 건 그다음.
 //
+//  질문은 두 장으로 나눠 묻는다 — 나(생활비 · 나이) → 돈(순자산 · 매달 모으는 돈) → 답.
+//  첫 실행 온보딩도 이 화면 그대로다(`firstRun`): 앞에 "내 퇴사일은 언제일까?" 한 장이 붙고,
+//  닫기 대신 건너뛰기가 서고, 답이 나오면 그 숫자가 곧 내 첫 데이터다(RootView 가 띄운다).
+//
 
 import SwiftUI
 import SwiftData
 
 struct QuickStartView: View {
+    /// 첫 실행 온보딩으로 열었다 — 소개 한 장 · 건너뛰기 · 이벤트.
+    var firstRun = false
+
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var settingsList: [FireSettings]
     @Query(sort: \Asset.sortOrder) private var assets: [Asset]
     @AppStorage("appLockEnabled") private var lockEnabled = false
+    @AppStorage(Onboarding.seenKey) private var hasSeenOnboarding = false
 
+    @State private var step: Step
     @State private var monthlyLiving = ""
     @State private var age = ""
     @State private var retireAge = ""
@@ -26,6 +36,13 @@ struct QuickStartView: View {
     @State private var monthlySaving = ""
     @State private var result: FireOutlook?
     @State private var reminderOn = MonthlyReminder.isEnabled
+
+    private enum Step: Int { case intro, me, money }
+
+    init(firstRun: Bool = false) {
+        self.firstRun = firstRun
+        _step = State(initialValue: firstRun ? .intro : .me)
+    }
 
     /// 이미 자산을 적어 둔 사람에겐 순자산을 다시 묻지 않는다 — 적어 둔 게 정답이다.
     private var asksNetWorth: Bool { assets.isEmpty }
@@ -40,35 +57,87 @@ struct QuickStartView: View {
                 if let result {
                     resultView(result)
                 } else {
-                    form
+                    switch step {
+                    case .intro: intro
+                    case .me: meForm
+                    case .money: moneyForm
+                    }
                 }
             }
+            .id(result == nil ? step.rawValue : -1)
+            .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                              removal: .move(edge: .leading).combined(with: .opacity)))
             .background(Theme.bg.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("닫기", systemImage: "xmark") { dismiss() }
+                // 온보딩의 마지막 장(답)에는 건너뛸 것이 없다 — 아래 단추로 시작한다.
+                if !(firstRun && result != nil) {
+                    ToolbarItem(placement: .cancellationAction) {
+                        if firstRun {
+                            Button("건너뛰기") { skip() }
+                        } else {
+                            Button("닫기", systemImage: "xmark") { dismiss() }
+                        }
+                    }
                 }
             }
         }
+        .interactiveDismissDisabled(firstRun)
         .onAppear(perform: prefill)
+        // 질문에 답하는 사이 iCloud 에서 내 자산이 내려오면 이미 쓰던 사람이다 — 조용히 닫는다.
+        // (답을 내며 넣는 순자산 한 줄은 result 와 함께 들어오므로 여기 걸리지 않는다.)
+        .onChange(of: assets.isEmpty) { _, empty in
+            guard firstRun, !empty, result == nil else { return }
+            hasSeenOnboarding = true
+            dismiss()
+        }
     }
 
-    // MARK: 질문
+    private func go(_ next: Step) {
+        dismissKeyboard()
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { step = next }
+    }
 
-    private var form: some View {
-        Form {
-            Section {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("언제 그만둘 수 있을까요?")
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(Theme.textPrimary)
-                    Text("대략적인 숫자면 충분해요. 나중에 언제든 고칠 수 있어요.")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textSecond)
-                }
-                .listRowBackground(Color.clear)
+    // MARK: 소개 (첫 실행에만)
+
+    private var intro: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Image(systemName: "flame.fill")
+                    .font(.system(size: 56))
+                    .foregroundStyle(Theme.accentText)
+                    .accessibilityHidden(true)
+                    .padding(.top, 48)
+                Text("내 퇴사일은 언제일까?")
+                    .font(.title.weight(.bold))
+                    .foregroundStyle(Theme.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text("질문 몇 개에 답하면, 지금 모으는 속도로 언제 회사를 그만둘 수 있는지 바로 알려 드려요.")
+                    .font(.body)
+                    .foregroundStyle(Theme.textSecond)
+                    .multilineTextAlignment(.center)
+                Text("대략적인 숫자면 충분해요. 나중에 언제든 고칠 수 있어요.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecond)
+                    .multilineTextAlignment(.center)
+
+                primaryButton("시작하기") { go(.me) }
+                    .padding(.top, 16)
             }
+            .frame(maxWidth: 480)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Theme.gutter).padding(.vertical, 16)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    // MARK: 질문 — 나
+
+    private var meForm: some View {
+        Form {
+            header("언제 그만둘 수 있을까요?", step: 1,
+                   note: firstRun ? nil : "대략적인 숫자면 충분해요. 나중에 언제든 고칠 수 있어요.")
 
             Section {
                 moneyField(String(localized: "은퇴 후 한 달 생활비"), hint: "3,000,000", text: $monthlyLiving)
@@ -82,6 +151,22 @@ struct QuickStartView: View {
             }
 
             Section {
+                primaryButton("다음") { go(.money) }
+                    .disabled(!canSubmit)
+                    .listRowBackground(Color.clear)
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .keyboardDismissable()
+    }
+
+    // MARK: 질문 — 돈
+
+    private var moneyForm: some View {
+        Form {
+            header("얼마나 모으고 있나요?", step: 2)
+
+            Section {
                 if asksNetWorth {
                     moneyField(String(localized: "지금 순자산 (대략)"), hint: "50,000,000", text: $netWorth)
                 }
@@ -93,21 +178,50 @@ struct QuickStartView: View {
             }
 
             Section {
-                Button(action: submit) {
-                    Text("내 퇴사일 보기")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.accent)
-                .foregroundStyle(Color.black)
-                .disabled(!canSubmit)
-                .listRowBackground(Color.clear)
+                primaryButton("내 퇴사일 보기", action: submit)
+                    .disabled(!canSubmit)
+                    .listRowBackground(Color.clear)
+                Button("이전") { go(.me) }
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecond)
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
             }
         }
         .scrollContentBackground(.hidden)
         .keyboardDismissable()
+    }
+
+    /// 질문 장의 머리 — 제목과 두 장 중 몇째인지 보이는 막대.
+    private func header(_ title: LocalizedStringKey, step: Int, note: LocalizedStringKey? = nil) -> some View {
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                ProgressView(value: Double(step), total: 2)
+                    .tint(Theme.accentText)
+                Text(title)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                if let note {
+                    Text(note)
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textSecond)
+                }
+            }
+            .listRowBackground(Color.clear)
+        }
+    }
+
+    private func primaryButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Theme.accent)
+        .foregroundStyle(Color.black)
     }
 
     // MARK: 결과
@@ -265,8 +379,21 @@ struct QuickStartView: View {
         }
         guard context.saveReporting(String(localized: "목표")) else { return }
         FireSettings.markGoalConfigured()
+        // 첫 실행 안내를 끝까지 왔다 — 방금 낸 답이 곧 내 첫 데이터다.
+        if firstRun, !hasSeenOnboarding {
+            hasSeenOnboarding = true
+            AppUsage.log(.onboardingCompleted)
+        }
 
         withAnimation { result = FireOutlook(netWorth: catalogNet, settings: settings) }
+    }
+
+    private func skip() {
+        if !hasSeenOnboarding {
+            hasSeenOnboarding = true
+            AppUsage.log(.onboardingSkipped)
+        }
+        dismiss()
     }
 
     private func moneyField(_ title: String, hint: String, text: Binding<String>) -> some View {

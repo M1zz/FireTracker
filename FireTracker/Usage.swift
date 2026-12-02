@@ -44,6 +44,10 @@ enum AppUsage {
         case paywallShown = "paywall_shown"
         /// 퇴사각 프로를 샀다
         case proPurchased = "pro_purchased"
+        /// 첫 실행 안내를 끝까지 가서 내 퇴사일을 봤다
+        case onboardingCompleted = "onboarding_completed"
+        /// 첫 실행 안내를 건너뛰었다
+        case onboardingSkipped = "onboarding_skipped"
         /// 퇴사 그날 미리보기를 열었다
         case futurePreviewOpened = "future_preview_opened"
         /// 분기 리포트를 열었다

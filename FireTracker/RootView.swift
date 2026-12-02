@@ -17,6 +17,9 @@ struct RootView: View {
     @AppStorage("amountNumbersOnly") private var amountNumbersOnly = false
     @AppStorage(DemoData.activeKey) private var demoActive = false
     @AppStorage("appLockEnabled") private var lockEnabled = false
+    @AppStorage(Onboarding.seenKey) private var hasSeenOnboarding = false
+    /// 새로 깐 첫 실행 — 질문 몇 개로 내 퇴사일을 내 보는 안내(QuickStartView(firstRun:)).
+    @State private var showOnboarding = false
     // 시트·카드에서도 탭을 옮길 수 있게 공용 라우터에 둔다.
     @Bindable private var router = AppRouter.shared
     @Bindable private var alerts = AppAlerts.shared
@@ -109,6 +112,7 @@ struct RootView: View {
             #if DEBUG
             ShotMode.apply(context: context, demoActive: demoActive)
             #endif
+            decideOnboarding()
             // 익명 사용 스냅샷 — 지표를 먼저 채운 다음 보낸다(첫 실행에도 값이 실리도록).
             reportUsage()
             publishSummary()
@@ -144,6 +148,14 @@ struct RootView: View {
         .sheet(isPresented: $router.showSellSignals, onDismiss: { router.sellFocus = nil }) {
             NavigationStack { SellSignalsView(focus: router.sellFocus, asSheet: true) }
         }
+        // 첫 실행 안내. 맥에는 전체 화면 덮개가 없어 창 위 시트로.
+        #if os(macOS)
+        .sheet(isPresented: $showOnboarding) {
+            QuickStartView(firstRun: true).frame(minWidth: 520, minHeight: 640)
+        }
+        #else
+        .fullScreenCover(isPresented: $showOnboarding) { QuickStartView(firstRun: true) }
+        #endif
         // 월말 잔액 입력 — ⌘N 이나 자산 탭의 + 메뉴에서.
         .sheet(isPresented: $router.showBalanceEntry) { BalanceEntryView() }
         // 다른 기기의 변경이 내려오면 같은 날 기록·설정이 둘이 될 수 있다 — 하나만 남긴다.
@@ -169,6 +181,16 @@ struct RootView: View {
             )
         }
         }
+        }
+    }
+
+    /// 새로 깐 사람에게만 첫 실행 안내를 띄운다. 이미 쓰던 사람(자산 · 기록 · 목표 · 데모)은 본 것으로 둔다.
+    private func decideOnboarding() {
+        guard !hasSeenOnboarding, !Onboarding.suppressed else { return }
+        if !assets.isEmpty || !snapshots.isEmpty || demoActive || settingsList.first?.goalConfigured == true {
+            hasSeenOnboarding = true
+        } else {
+            showOnboarding = true
         }
     }
 
@@ -505,6 +527,20 @@ private struct FoldDashboardRedirect: ViewModifier {
 
     private func redirect() {
         if fold.isUnfolded, selectedTab == AppRouter.Tab.dashboard { selectedTab = AppRouter.Tab.assets }
+    }
+}
+
+/// 첫 실행 안내(→ QuickStartView(firstRun:)). 끝까지 가거나 건너뛰면 다시 뜨지 않는다.
+enum Onboarding {
+    static let seenKey = "hasSeenOnboarding"
+
+    /// 스크린샷 · 시험 실행에서는 띄우지 않는다(데모는 이미 쓰던 사람으로 본다).
+    static var suppressed: Bool {
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return true }
+        #if DEBUG
+        if ShotMode.isOn { return true }
+        #endif
+        return false
     }
 }
 

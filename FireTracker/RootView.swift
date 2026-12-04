@@ -186,6 +186,14 @@ struct RootView: View {
 
     /// 새로 깐 사람에게만 첫 실행 안내를 띄운다. 이미 쓰던 사람(자산 · 기록 · 목표 · 데모)은 본 것으로 둔다.
     private func decideOnboarding() {
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") {
+            hasSeenOnboarding = false
+            showOnboarding = true
+            return
+        }
+        #endif
         guard !hasSeenOnboarding, !Onboarding.suppressed else { return }
         if !assets.isEmpty || !snapshots.isEmpty || demoActive || settingsList.first?.goalConfigured == true {
             hasSeenOnboarding = true

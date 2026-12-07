@@ -264868,6 +264868,598 @@
           }
         }
       }
+    },
+    "지방세는 전국 평균으로 계산했어요. 사는 곳에 따라 달라요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضريبة البلدية محسوبة بالمتوسط الوطني، وتختلف حسب مكان سكنك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obecní daň je počítána celostátním průměrem. Liší se podle bydliště."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommuneskatten er beregnet med landsgennemsnittet. Den afhænger af, hvor du bor."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommunalsteuer mit dem Landesdurchschnitt berechnet. Je nach Wohnort weicht sie ab."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο δημοτικός φόρος υπολογίζεται με τον εθνικό μέσο όρο. Διαφέρει ανάλογα με το πού ζείτε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local tax uses the national average rate. Yours depends on where you live."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local tax uses the national average rate. Yours depends on where you live."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El impuesto municipal usa la media nacional. Varía según dónde vivas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunnallisvero on laskettu maan keskiarvolla. Se vaihtelee asuinkunnan mukaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impôt local calculé au taux moyen national. Il varie selon votre commune."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pajak daerah memakai rata-rata nasional. Besarnya tergantung tempat tinggalmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta locale calcolata con l’aliquota media nazionale. Varia in base a dove vivi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地方税は全国平均の税率で計算しています。住む場所によって変わります。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommuneskatten er beregnet med landsgjennomsnittet. Den avhenger av hvor du bor."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeentebelasting berekend met het landelijk gemiddelde. Het hangt af van waar je woont."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatek lokalny liczony według średniej krajowej. Zależy od miejsca zamieszkania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O imposto municipal usa a média nacional. Varia conforme onde você mora."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Местный налог рассчитан по средней ставке по стране. Он зависит от места жительства."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommunalskatten är beräknad med rikssnittet. Den beror på var du bor."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ภาษีท้องถิ่นคิดด้วยอัตราเฉลี่ยทั้งประเทศ ซึ่งต่างกันไปตามที่อยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel vergi ülke ortalamasıyla hesaplandı. Yaşadığın yere göre değişir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thuế địa phương tính theo mức trung bình cả nước. Thực tế tùy nơi bạn sống."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地方税按全国平均税率计算，实际因居住地而异。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地方稅按全國平均稅率計算，實際因居住地而異。"
+          }
+        }
+      }
+    },
+    "사는 곳의 실제 지방세율 — 전국 평균으로 계산했어요" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معدل الضريبة الفعلي في بلديتك (استُخدم المتوسط الوطني)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skutečná sazba vaší obce (použit celostátní průměr)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din kommunes faktiske skatteprocent (landsgennemsnittet er brugt)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der tatsächliche Steuersatz deiner Gemeinde (berechnet mit dem Landesdurchschnitt)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο πραγματικός συντελεστής του δήμου σας (χρησιμοποιείται ο εθνικός μέσος όρος)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your municipality's actual tax rate (the national average is used)"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your municipality's actual tax rate (the national average is used)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tipo real de tu municipio (se usa la media nacional)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oman kuntasi todellinen veroprosentti (laskettu maan keskiarvolla)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le taux réel de votre commune (la moyenne nationale est utilisée)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarif pajak sebenarnya di daerahmu (dipakai rata-rata nasional)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’aliquota effettiva del tuo comune (si usa la media nazionale)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お住まいの自治体の実際の税率(全国平均で計算)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommunens faktiske skattesats (landsgjennomsnittet er brukt)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het werkelijke tarief van je gemeente (het landelijk gemiddelde is gebruikt)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rzeczywista stawka w Twojej gminie (użyto średniej krajowej)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A alíquota real do seu município (usa-se a média nacional)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фактическая ставка вашего муниципалитета (взята средняя по стране)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din kommuns faktiska skattesats (rikssnittet används)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อัตราภาษีจริงของท้องถิ่นที่คุณอยู่ (ใช้ค่าเฉลี่ยทั้งประเทศ)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaşadığın belediyenin gerçek vergi oranı (ülke ortalaması kullanıldı)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thuế suất thực tế nơi bạn sống (đang dùng mức trung bình cả nước)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "居住地的实际地方税率（按全国平均计算）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "居住地的實際地方稅率（按全國平均計算）"
+          }
+        }
+      }
+    },
+    "상하이 기준이에요. 도시마다 사회보험료가 달라요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محسوب وفق شنغهاي. تختلف اشتراكات التأمين الاجتماعي من مدينة لأخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počítáno pro Šanghaj. Sociální pojištění se v jednotlivých městech liší."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beregnet for Shanghai. Sociale bidrag varierer fra by til by."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechnet für Shanghai. Die Sozialabgaben unterscheiden sich je nach Stadt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υπολογισμός για τη Σαγκάη. Οι εισφορές διαφέρουν από πόλη σε πόλη."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on Shanghai. Social insurance differs from city to city."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on Shanghai. Social insurance differs from city to city."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado para Shanghái. Las cotizaciones varían según la ciudad."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laskettu Shanghain mukaan. Sosiaalivakuutusmaksut vaihtelevat kaupungeittain."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculé pour Shanghai. Les cotisations varient d’une ville à l’autre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dihitung untuk Shanghai. Iuran jaminan sosial berbeda di tiap kota."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcolato per Shanghai. I contributi variano da città a città."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上海を基準にしています。社会保険料は都市によって異なります。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beregnet for Shanghai. Trygdeavgiftene varierer fra by til by."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berekend voor Shanghai. Sociale premies verschillen per stad."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczone dla Szanghaju. Składki różnią się w zależności od miasta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado para Xangai. As contribuições variam de cidade para cidade."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расчёт для Шанхая. Соцвзносы в разных городах отличаются."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beräknat för Shanghai. Socialavgifterna skiljer sig mellan städer."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คิดตามเกณฑ์ของเซี่ยงไฮ้ เงินประกันสังคมต่างกันไปในแต่ละเมือง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şanghay'a göre hesaplandı. Sosyal sigorta primleri şehre göre değişir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính theo Thượng Hải. Mức bảo hiểm xã hội mỗi thành phố một khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按上海标准计算，各城市社保缴费不同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以上海為準，各城市社保費用不同。"
+          }
+        }
+      }
+    },
+    "외국인 근로자 기준이에요. 자국민은 연금 보험료를 따로 내요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محسوب للموظفين الوافدين. المواطنون يدفعون أيضًا اشتراكات التقاعد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počítáno pro zahraniční zaměstnance. Občané navíc platí důchodové pojištění."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beregnet for udenlandske ansatte. Landets egne borgere betaler også pensionsbidrag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechnet für ausländische Beschäftigte. Staatsangehörige zahlen zusätzlich Rentenbeiträge."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υπολογισμός για αλλοδαπούς εργαζομένους. Οι υπήκοοι πληρώνουν επιπλέον συνταξιοδοτικές εισφορές."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculated for expatriate employees. Nationals also pay pension contributions."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculated for expatriate employees. Nationals also pay pension contributions."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado para empleados extranjeros. Los nacionales además cotizan para la pensión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laskettu ulkomaalaiselle työntekijälle. Maan kansalaiset maksavat lisäksi eläkemaksuja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculé pour un salarié expatrié. Les nationaux paient en plus des cotisations de retraite."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dihitung untuk karyawan asing. Warga negara setempat juga membayar iuran pensiun."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcolato per dipendenti stranieri. I cittadini versano anche i contributi pensionistici."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外国人労働者を基準にしています。自国民は別に年金保険料を払います。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beregnet for utenlandske ansatte. Landets egne borgere betaler også pensjonsavgift."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berekend voor buitenlandse werknemers. Staatsburgers betalen daarnaast pensioenpremie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczone dla pracowników zagranicznych. Obywatele płacą dodatkowo składki emerytalne."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado para empregados estrangeiros. Os nacionais também contribuem para a previdência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расчёт для иностранных работников. Граждане страны дополнительно платят пенсионные взносы."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beräknat för utländska anställda. Landets medborgare betalar dessutom pensionsavgift."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คิดตามเกณฑ์ของพนักงานต่างชาติ พลเมืองของประเทศต้องจ่ายเงินสมทบบำนาญเพิ่ม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yabancı çalışanlar için hesaplandı. Vatandaşlar ayrıca emeklilik primi öder."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính cho lao động nước ngoài. Công dân nước sở tại còn đóng thêm lương hưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按外籍雇员计算，本国公民还需缴纳养老金。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以外籍員工為準，本國公民還需繳納退休金。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

@@ -62,11 +62,12 @@ enum TakeHome {
 
     /// 이 계산이 넣지 않은 것 — 나라마다 해당하는 것만 고른다.
     enum Excluded: Hashable {
-        case regional, family, personal, pension, church, bonus, age
+        case regional, municipality, family, personal, pension, church, bonus, age
 
         var text: String {
             switch self {
             case .regional: return String(localized: "주 · 지방 정부가 따로 걷는 소득세")
+            case .municipality: return String(localized: "사는 곳의 실제 지방세율 — 전국 평균으로 계산했어요")
             case .family:   return String(localized: "배우자 · 자녀 · 부양가족 공제")
             case .personal: return String(localized: "의료비 · 기부금 · 주택 같은 개인별 공제")
             case .pension:  return String(localized: "회사 연금 · 개인연금에 넣는 돈")
@@ -79,11 +80,14 @@ enum TakeHome {
 
     /// 결과를 크게 바꾸는 가정 · 빠진 것 — 근거 화면까지 가지 않아도 세후 금액 바로 아래에 한 줄로 보인다.
     enum Caveat {
-        case stateTax
+        case stateTax, localAverage, shanghai, expatriate
 
         var text: String {
             switch self {
             case .stateTax: return String(localized: "주세는 넣지 않았어요. 실제 세후는 이보다 적어요.")
+            case .localAverage: return String(localized: "지방세는 전국 평균으로 계산했어요. 사는 곳에 따라 달라요.")
+            case .shanghai: return String(localized: "상하이 기준이에요. 도시마다 사회보험료가 달라요.")
+            case .expatriate: return String(localized: "외국인 근로자 기준이에요. 자국민은 연금 보험료를 따로 내요.")
             }
         }
     }
@@ -195,10 +199,14 @@ enum TakeHome {
     // MARK: 넣은 나라
 
     /// 넣은 나라 — 같은 통화 안에서는 앞에 선 나라가 대표다(유로 → 독일).
+    /// 스위스는 넣지 않았다 — 칸톤 · 게마인데마다 세금이 달라 같은 연봉(10만 프랑)의 세후가 추크와 베른 사이에서 15% 벌어진다.
     static let all: [Country] = [
         korea, unitedStates, unitedKingdom, japan,
         germany, france, italy, spain, netherlands,
         singapore, hongKong, canada, australia, norway, poland, czechia,
+        greece, turkey, russia, brazil, mexico, thailand, vietnam, indonesia,
+        sweden, denmark, finland,
+        taiwan, china, india, unitedArabEmirates, saudiArabia,
     ]
 }
 
@@ -890,4 +898,572 @@ extension TakeHome {
                         Line(name: "Income tax", amount: max(0, rates.tax(taxable) - lowIncomeOffset(taxable)))]
             })
     }()
+}
+
+// MARK: - 그리스 · 튀르키예 · 러시아
+
+extension TakeHome {
+    /// 그리스 2026 — 30세 초과, 자녀 없음(Ν. 5246/2025 의 새 세율표). 급여는 14번 나눠 받는다고 본다(보험료 상한이 지급 횟수마다 붙는다).
+    /// 노동부의 2026 최저임금 예시(월 920유로 × 14)와 1유로 안쪽, 언론에 실린 2025 → 2026 세후 증가액 두 사례와 같다.
+    static let greece: Country = {
+        let efka = Levy("Εισφορές e-ΕΦΚΑ", 0.1337, upTo: 7_761.94 * 14)
+        let scale = Brackets((10_000, 0.09), (20_000, 0.20), (30_000, 0.26), (40_000, 0.34), (60_000, 0.39), (.infinity, 0.44))
+        let credit = 777.0, creditFrom = 12_000.0
+        return .init(
+            region: "GR", currency: "EUR", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [efka.row]),
+                Basis("Φόρος εισοδήματος", scale.rows + [
+                    .init(name: "Μείωση φόρου", value: "\(num(credit)) (−20 / 1,000 > \(num(creditFrom)))"),
+                ]),
+            ],
+            excluded: [.age, .family, .personal, .pension],
+            sources: [
+                Source("ΑΑΔΕ — Ο 3068/18-11-2025 (Ν. 5246/2025)", "https://www.aade.gr/egkyklioi-kai-apofaseis/o-3068-18-11-2025"),
+                Source("e-ΕΦΚΑ — Εγκύκλιος 5/2026", "https://www.taxheaven.gr/circulars/52016/egkyklios-e-efka-5-2026"),
+                Source("PwC Tax Summaries — Greece", "https://taxsummaries.pwc.com/greece/individual/taxes-on-personal-income"),
+            ],
+            lines: { g in
+                let taxable = g - efka.amount(g)
+                let reduction = max(0, credit - 20 * max(0, taxable - creditFrom) / 1_000)
+                return [efka.line(g), Line(name: "Φόρος εισοδήματος", amount: max(0, scale.tax(taxable) - reduction))]
+            })
+    }()
+
+    /// 튀르키예 2026 — 같은 월급을 열두 번 받는 경우의 한 해 합계. 최저임금 몫의 소득세 · 인지세는 면제.
+    /// 공표된 2026 brütten nete 표(월 3.3만 · 5만 · 7.5만 · 10만 리라)의 열두 달 합과 1리라 안쪽으로 맞는다.
+    static let turkey: Country = {
+        let minimumWage = 33_030.0 * 12
+        let ceiling = 297_270.0 * 12
+        let sgk = Levy("SGK işçi payı", 0.14, upTo: ceiling)
+        let unemployment = Levy("İşsizlik sigortası işçi payı", 0.01, upTo: ceiling)
+        let scale = Brackets((190_000, 0.15), (400_000, 0.20), (1_500_000, 0.27), (5_300_000, 0.35), (.infinity, 0.40))
+        let stampRate = 0.00759
+        // 최저임금 근로자가 한 해 동안 낼 소득세 — 누구나 이만큼 면제된다.
+        let exemptTax = scale.tax(minimumWage * 0.85)
+        return .init(
+            region: "TR", currency: "TRY", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [sgk.row, unemployment.row]),
+                Basis("Gelir vergisi (ücret)", scale.rows + [
+                    .init(name: "Asgari ücret istisnası", value: "− \(num(exemptTax))"),
+                ]),
+                Basis("Damga vergisi", ("> \(num(minimumWage))", pct(stampRate))),
+            ],
+            excluded: [.family, .personal, .pension, .bonus],
+            sources: [
+                Source("Resmî Gazete — Gelir Vergisi Genel Tebliği (2026 tarifesi)", "https://www.alomaliye.com/?p=176555"),
+                Source("SGK Genelgesi 2026/2", "https://www.alomaliye.com/2026/01/08/sgk-genelgesi-2026-2/"),
+                Source("EY — 2026 gelir vergisi tarifesi", "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"),
+            ],
+            lines: { g in
+                let social = sgk.amount(g) + unemployment.amount(g)
+                return [sgk.line(g), unemployment.line(g),
+                        Line(name: "Gelir vergisi", amount: max(0, scale.tax(g - social) - exemptTax)),
+                        Line(name: "Damga vergisi", amount: max(0, g - minimumWage) * stampRate)]
+            })
+    }()
+
+    /// 러시아 2026 — НДФЛ 누진세율만. 근로자가 급여에서 내는 사회보험료는 없다(모두 회사 부담).
+    /// 연방세무청 세율표의 식 그대로이고, 공표된 예시(연 300만 · 350만 루블)와 같다.
+    static let russia: Country = {
+        let scale = Brackets((2_400_000, 0.13), (5_000_000, 0.15), (20_000_000, 0.18), (50_000_000, 0.20), (.infinity, 0.22))
+        return .init(
+            region: "RU", currency: "RUB", year: "2026",
+            basis: [Basis("НДФЛ (ст. 224 НК РФ)", scale.rows)],
+            excluded: [.regional, .family, .personal],
+            sources: [
+                Source("ФНС России — Налоговые ставки по НДФЛ", "https://www.nalog.gov.ru/html/sites/www.rn54.nalog.ru/deklar/stavki_NDFL_2025.pdf"),
+                Source("ФНС России — Прогрессивная шкала НДФЛ", "https://www.nalog.gov.ru/rn05/news/activities_fts/16606654/"),
+            ],
+            lines: { g in [Line(name: "НДФЛ", amount: scale.tax(g).rounded())] })
+    }()
+}
+
+// MARK: - 브라질 · 멕시코
+
+extension TakeHome {
+    /// 브라질 2026 — 연봉을 열두 달로 나눈 월급의 원천징수(INSS · IRRF) 합계. 13번째 월급은 따로 보지 않는다.
+    /// 공표된 2026 salário líquido 표(월 3,000 · 6,500 · 15,000헤알)와 1센타부까지 맞는다.
+    static let brazil: Country = {
+        let inss = Brackets((1_621.00 * 12, 0.075), (2_902.84 * 12, 0.09), (4_354.27 * 12, 0.12), (8_475.55 * 12, 0.14), (.infinity, 0))
+        let simplified = 607.20 * 12
+        let irrf = Brackets((2_428.80 * 12, 0), (2_826.65 * 12, 0.075), (3_751.05 * 12, 0.15), (4_664.68 * 12, 0.225), (.infinity, 0.275))
+        // Lei 15.270/2025 — 월 5,000헤알까지는 세금 0, 7,350헤알까지는 줄여 준다.
+        let exemptUpTo = 5_000.0 * 12, reducedUpTo = 7_350.0 * 12
+        return .init(
+            region: "BR", currency: "BRL", year: "2026",
+            basis: [
+                Basis("INSS", Array(inss.rows.dropLast())),
+                Basis("IRRF", [.init(name: "Desconto simplificado", value: num(simplified))] + irrf.rows + [
+                    .init(name: "Redução (Lei 15.270/2025) ≤ \(num(exemptUpTo))", value: "100%"),
+                    .init(name: "\(num(exemptUpTo)) – \(num(reducedUpTo))", value: "11,743.44 − 13.3145%"),
+                ]),
+            ],
+            excluded: [.bonus, .family, .personal, .pension],
+            sources: [
+                Source("Receita Federal — Tabelas 2026", "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"),
+                Source("Portaria Interministerial MPS/MF nº 13/2026 — Tabela do INSS", "https://documentacao.senior.com.br/exigenciaslegais/noticias/trabalhista-previdenciaria/2026/2026-01-12-trabalhista-portaria-interministerial-mps-mf-n-13-nova-tabela-de-contribuicao-do-inss-para-2026/"),
+            ],
+            lines: { g in
+                let social = inss.tax(g)
+                var tax = irrf.tax(g - max(social, simplified))
+                if g <= exemptUpTo { tax = 0 }
+                else if g <= reducedUpTo { tax = max(0, tax - (11_743.44 - 0.133145 * g)) }
+                return [Line(name: "INSS", amount: social), Line(name: "IRRF", amount: tax)]
+            })
+    }()
+
+    /// 멕시코 2026 — ISR(Anexo 8 RMF 2026 세율표)과 IMSS 근로자 몫. 보험료 기준은 급여 그대로(통합 계수 없음).
+    /// 공표된 2026 sueldo neto 계산(월 2만 페소)과 같고, 통합 계수 1.0493 을 쓰는 표(월 1.5만 · 4만 · 10만)와 0.2% 안쪽.
+    static let mexico: Country = {
+        let uma = 3_566.22 * 12
+        let cap = 25 * uma, excessFrom = 3 * uma
+        let imss = Levy("IMSS (prestaciones en dinero, pensionados, invalidez y vida, cesantía y vejez)", 0.02375, upTo: cap)
+        let imssExcess = Levy("IMSS (enfermedad y maternidad, excedente de 3 UMA)", 0.004, over: excessFrom, upTo: cap)
+        let scale = Brackets((10_135.11, 0.0192), (86_022.11, 0.064), (151_176.19, 0.1088), (175_735.66, 0.16),
+                             (210_403.69, 0.1792), (424_353.97, 0.2136), (668_840.14, 0.2352), (1_276_925.98, 0.30),
+                             (1_702_567.97, 0.32), (5_107_703.92, 0.34), (.infinity, 0.35))
+        let subsidy = 535.65 * 12, subsidyUpTo = 11_492.66 * 12
+        return .init(
+            region: "MX", currency: "MXN", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [imss.row, imssExcess.row]),
+                Basis("ISR (artículo 152 LISR)", scale.rows + [
+                    .init(name: "Subsidio para el empleo ≤ \(num(subsidyUpTo))", value: "− \(num(subsidy))"),
+                ]),
+            ],
+            excluded: [.bonus, .family, .personal, .pension],
+            sources: [
+                Source("SAT — Anexo 8 de la RMF 2026", "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf"),
+                Source("INEGI — UMA 2026", "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"),
+                Source("Cuotas IMSS 2026", "https://www.elcontribuyente.mx/indicadores/cuotas-imss/"),
+            ],
+            lines: { g in
+                [Line(name: "IMSS", amount: imss.amount(g) + imssExcess.amount(g)),
+                 Line(name: "ISR", amount: max(0, scale.tax(g) - (g <= subsidyUpTo ? subsidy : 0)))]
+            })
+    }()
+}
+
+// MARK: - 태국 · 베트남 · 인도네시아
+
+extension TakeHome {
+    /// 태국 2026(พ.ศ. 2569) — 사회보장기금 상한이 월 17,500바트로 오른 해.
+    /// 은행이 공표한 2569년 세금표(월 3만 · 8만 · 10만 바트)와 같다.
+    static let thailand: Country = {
+        let fund = Levy("กองทุนประกันสังคม", 0.05, upTo: 17_500 * 12)
+        let expenseRate = 0.5, expenseMax = 100_000.0, allowance = 60_000.0
+        let scale = Brackets((150_000, 0), (300_000, 0.05), (500_000, 0.10), (750_000, 0.15), (1_000_000, 0.20),
+                             (2_000_000, 0.25), (5_000_000, 0.30), (.infinity, 0.35))
+        return .init(
+            region: "TH", currency: "THB", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [fund.row]),
+                Basis("ภาษีเงินได้บุคคลธรรมดา",
+                      [.init(name: "ค่าใช้จ่าย", value: "\(pct(expenseRate)) · ≤ \(num(expenseMax))"),
+                       .init(name: "ค่าลดหย่อนส่วนตัว", value: num(allowance)),
+                       .init(name: "เงินสมทบกองทุนประกันสังคม", value: "100%")] + scale.rows),
+            ],
+            excluded: [.pension, .family, .personal],
+            sources: [
+                Source("กรมสรรพากร — อัตราภาษีเงินได้บุคคลธรรมดา", "https://www.rd.go.th/59670.html"),
+                Source("กรมสรรพากร — การหักค่าใช้จ่าย", "https://www.rd.go.th/556.html"),
+                Source("กรมสรรพากร — การหักลดหย่อน", "https://www.rd.go.th/557.html"),
+                Source("KPMG — Social Security wage ceiling 2026", "https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html"),
+            ],
+            lines: { g in
+                let taxable = g - min(expenseMax, g * expenseRate) - allowance - fund.amount(g)
+                return [fund.line(g), Line(name: "ภาษีเงินได้บุคคลธรรมดา", amount: scale.tax(max(0, taxable)))]
+            })
+    }()
+
+    /// 베트남 2026 — 새 소득세법(109/2025/QH15)의 5단계 세율과 본인 공제 월 1,550만 동, 1지역(Vùng I).
+    /// 보험료 상한은 7월에 기본급(lương cơ sở)이 오르며 바뀐다 — 여섯 달씩 더한 한 해 상한.
+    /// 급여 계산기(2026 · 1지역)와 월 1,500만 · 3,000만 · 4,000만 · 1억 동에서 같다.
+    static let vietnam: Country = {
+        let baseCap = (2_340_000.0 + 2_530_000) * 20 * 6
+        let social = Levy("BHXH", 0.08, upTo: baseCap)
+        let health = Levy("BHYT", 0.015, upTo: baseCap)
+        let unemployment = Levy("BHTN (Vùng I)", 0.01, upTo: 5_310_000 * 20 * 12)
+        let personal = 15_500_000.0 * 12
+        let scale = Brackets((120_000_000, 0.05), (360_000_000, 0.10), (720_000_000, 0.20), (1_200_000_000, 0.30), (.infinity, 0.35))
+        return .init(
+            region: "VN", currency: "VND", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [social.row, health.row, unemployment.row]),
+                Basis("Thuế thu nhập cá nhân",
+                      [.init(name: "Giảm trừ gia cảnh (bản thân)", value: num(personal)),
+                       .init(name: "BHXH · BHYT · BHTN", value: "100%")] + scale.rows),
+            ],
+            excluded: [.regional, .family, .personal, .bonus],
+            sources: [
+                Source("Luật Thuế thu nhập cá nhân số 109/2025/QH15", "https://cms.luatvietnam.vn/uploaded/Others/2025/12/30/Luat-109-2025-QH15_3012143156.pdf"),
+                Source("Cổng Thông tin Chính phủ — Biểu thuế lũy tiến từng phần", "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm"),
+                Source("Báo Chính phủ — Thời điểm áp dụng biểu thuế mới", "https://baochinhphu.vn/thoi-diem-ap-dung-bieu-thue-thu-nhap-ca-nhan-moi-102260324150030818.htm"),
+                Source("Nhân Dân — Mức đóng BHXH, BHYT theo lương cơ sở mới", "https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html"),
+            ],
+            lines: { g in
+                let insurance = social.amount(g) + health.amount(g) + unemployment.amount(g)
+                return [social.line(g), health.line(g), unemployment.line(g),
+                        Line(name: "Thuế thu nhập cá nhân", amount: scale.tax(max(0, g - insurance - personal)))]
+            })
+    }()
+
+    /// 인도네시아 2026 — PPh 21 연간 계산(PMK 168/2023), TK/0. JP 임금 상한은 3월에 바뀐다(두 달 + 열 달).
+    /// PMK 168/2023 의 공식 계산 예와 세액이 같고, 급여 계산 표(월 800만 · 2,000만 루피아)와 0.1% 안쪽으로 맞는다.
+    static let indonesia: Country = {
+        let health = Levy("BPJS Kesehatan", 0.01, upTo: 12_000_000 * 12)
+        let jht = Levy("JHT", 0.02)
+        let jp = Levy("JP", 0.01, upTo: 10_547_400 * 2 + 11_086_300 * 10)
+        let costRate = 0.05, costMax = 6_000_000.0, ptkp = 54_000_000.0
+        let scale = Brackets((60_000_000, 0.05), (250_000_000, 0.15), (500_000_000, 0.25), (5_000_000_000, 0.30), (.infinity, 0.35))
+        return .init(
+            region: "ID", currency: "IDR", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [health.row, jht.row, jp.row]),
+                Basis("PPh 21",
+                      [.init(name: "Biaya jabatan", value: "\(pct(costRate)) · ≤ \(num(costMax))"),
+                       .init(name: "Iuran JHT + JP", value: "100%"),
+                       .init(name: "PTKP (TK/0)", value: num(ptkp))] + scale.rows),
+            ],
+            excluded: [.bonus, .family, .personal, .pension],
+            sources: [
+                Source("Kementerian Keuangan — PMK 168/2023", "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf"),
+                Source("BPJS Ketenagakerjaan — Besaran iuran", "https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht,-jkk,-jkm,-jp-dan-jkp.bpjs"),
+                Source("Batas upah Jaminan Pensiun 2026", "https://www.legal500.com/intelligence/indonesia/employment-and-hr/socialization-of-pension-wage-limit-regulations-for-the-year-2026-indonesia"),
+            ],
+            lines: { g in
+                let taxable = g - min(costMax, g * costRate) - jht.amount(g) - jp.amount(g) - ptkp
+                return [health.line(g), jht.line(g), jp.line(g),
+                        Line(name: "PPh 21", amount: scale.tax((max(0, taxable) / 1_000).rounded(.down) * 1_000))]
+            })
+    }()
+}
+
+// MARK: - 스웨덴 · 덴마크 · 핀란드 (지방세는 전국 평균)
+
+extension TakeHome {
+    /// 스웨덴 2026 — 66세 미만. 지방세는 SCB 가 공표한 전국 평균(kommun + region 32.38%), 교회세 없음.
+    /// 같은 식에 표 번호의 세율을 넣으면 Skatteverket 2026 월 세액표(32 · 33 · 34, kolumn 1)의 481줄이 1크로나 안쪽으로 나온다.
+    static let sweden: Country = {
+        let pbb = 59_200.0, ibb = 83_400.0
+        let municipal = 0.3238, burial = 0.00292, stateFrom = 643_000.0, stateRate = 0.20
+        let pensionRate = 0.07, pensionCap = 8.07 * ibb
+        let serviceRate = 0.01, serviceCap = 1.42 * ibb
+
+        func grundavdrag(_ x: Double) -> Double {
+            let raw = piecewise(x, [
+                (0.99 * pbb, { _ in 0.423 * pbb }),
+                (2.72 * pbb, { 0.423 * pbb + 0.20 * ($0 - 0.99 * pbb) }),
+                (3.11 * pbb, { _ in 0.77 * pbb }),
+                (7.88 * pbb, { 0.77 * pbb - 0.10 * ($0 - 3.11 * pbb) }),
+                (.infinity, { _ in 0.293 * pbb }),
+            ])
+            return min(x, ((raw - 0.000_001) / 100).rounded(.up) * 100)
+        }
+        // Jobbskatteavdrag 의 밑수 — 여기서 grundavdrag 를 빼고 지방세율을 곱한다.
+        func workBase(_ x: Double) -> Double {
+            piecewise(x, [
+                (0.91 * pbb, { $0 }),
+                (3.24 * pbb, { 0.91 * pbb + 0.3874 * ($0 - 0.91 * pbb) }),
+                (8.08 * pbb, { 1.813 * pbb + 0.251 * ($0 - 3.24 * pbb) }),
+                (.infinity, { _ in 3.027 * pbb }),
+            ])
+        }
+
+        return .init(
+            region: "SE", currency: "SEK", year: "2026",
+            basis: [
+                Basis("Kommunal inkomstskatt",
+                      ("Genomsnittlig skattesats (kommun + region)", pct(municipal)),
+                      ("Grundavdrag", "\(num(0.293 * pbb)) – \(num(0.77 * pbb))"),
+                      ("Jobbskatteavdrag", "≤ (\(num(3.027 * pbb)) − grundavdrag) × \(pct(municipal))"),
+                      ("Skattereduktion för förvärvsinkomst", "≤ 1,500")),
+                Basis("Statlig inkomstskatt", ("> \(num(stateFrom))", pct(stateRate))),
+                Basis("Avgifter",
+                      ("Allmän pensionsavgift (skattereduktion 100%)", "\(pct(pensionRate)) · ≤ \(num(pensionCap))"),
+                      ("Begravningsavgift", pct(burial)),
+                      ("Public service-avgift", "\(pct(serviceRate)) · ≤ \(num(serviceCap * serviceRate))")),
+            ],
+            excluded: [.municipality, .church, .age, .personal, .pension],
+            caveat: .localAverage,
+            sources: [
+                Source("Skatteverket — Belopp och procent, inkomstår 2026", "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba89.html"),
+                Source("Skatteverket — Teknisk beskrivning SKV 433 (2026)", "https://skatteverket.se/download/18.1522bf3f19aea8075ba55c/1766385913260/teknisk-beskrivning-skv-433-2026-utgava-36.pdf"),
+                Source("SCB — Kommunalskatterna 2026", "https://www.scb.se/hitta-statistik/statistik-efter-amne/offentlig-ekonomi/finanser-for-den-kommunala-sektorn/kommunalskatterna/"),
+                Source("Begravningsavgiften 2026", "https://www.svenskakyrkan.se/gbs/nyheter/begravningsavgiften-for-2026-faststalld"),
+            ],
+            lines: { g in
+                let income = (g / 100).rounded(.down) * 100
+                let allowance = grundavdrag(income)
+                let taxable = income - allowance
+                let state = taxable - stateFrom >= 200 ? stateRate * (taxable - stateFrom) : 0
+                var local = (taxable * municipal).rounded(.down)
+                // Pensionsavgift 는 100크로나 단위(정확히 50 은 내림)이고, 그만큼 세금에서 돌려받는다.
+                let fee = income < 0.423 * pbb ? 0 : ((pensionRate * min(income, pensionCap) - 0.000_001) / 100).rounded() * 100
+                let feeCredit = min(fee, state + local)
+                local -= min(feeCredit, local)
+                local -= min(local, (max(0, workBase(income) - allowance) * municipal).rounded(.down))
+                local -= min(local, min(1_500, (max(0, taxable - 40_000) * 0.0075).rounded(.down)))
+                return [Line(name: "Kommunal inkomstskatt", amount: local),
+                        Line(name: "Statlig inkomstskatt", amount: state - max(0, feeCredit - (taxable * municipal).rounded(.down))),
+                        Line(name: "Allmän pensionsavgift", amount: fee),
+                        Line(name: "Begravningsavgift", amount: (taxable * burial).rounded(.down)),
+                        Line(name: "Public service-avgift", amount: (min(taxable, serviceCap) * serviceRate).rounded(.down))]
+            })
+    }()
+
+    /// 덴마크 2026 — 지방세는 Skatteministeriet 가 공표한 전국 평균(kommuneskat 25.049%), 교회세 · 회사 연금 없음.
+    /// PwC 의 2026 계산 예(평균 지방세율 · 교회세 없음)를 같은 식으로 1크로네까지 다시 낼 수 있고,
+    /// 급여 계산기(연 45만 크로네 · 평균 지방세 + 교회세)와 0.9% 차이 — 교회세만큼이다.
+    static let denmark: Country = {
+        let atp = 99.0 * 12, amRate = 0.08
+        let allowance = 54_100.0, municipal = 0.25049, bund = 0.1201
+        let upper = Brackets((641_200, 0), (777_900, 0.075), (2_592_700, 0.15), (.infinity, 0.20))
+        let workRate = 0.1275, workMax = 63_300.0
+        let jobRate = 0.045, jobFrom = 235_200.0, jobMax = 3_100.0
+        return .init(
+            region: "DK", currency: "DKK", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), ("ATP", num(atp)), ("AM-bidrag", pct(amRate))),
+                Basis("Kommuneskat",
+                      ("Gennemsnitlig kommuneskat", pct(municipal)),
+                      ("Beskæftigelsesfradrag", "\(pct(workRate)) · ≤ \(num(workMax))"),
+                      ("Jobfradrag", "\(pct(jobRate)) · > \(num(jobFrom)) · ≤ \(num(jobMax))")),
+                Basis("Indkomstskat til staten",
+                      ("Personfradrag", num(allowance)),
+                      ("Bundskat", pct(bund)),
+                      ("Mellemskat > 641,200", "7.5%"),
+                      ("Topskat > 777,900", "7.5%"),
+                      ("Toptopskat > 2,592,700", "5%")),
+            ],
+            excluded: [.municipality, .church, .pension, .personal],
+            caveat: .localAverage,
+            sources: [
+                Source("Skatteministeriet — Personskatteloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven"),
+                Source("Skatteministeriet — Ligningsloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/ligningsloven"),
+                Source("Skatteministeriet — Kommuneskatter, gennemsnitsprocenter", "https://skm.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-siden-2007"),
+                Source("borger.dk — ATP-satser 2026", "https://www.borger.dk/pension-og-efterloen/atp-livslang-pension-oversigt/atp-bidraget/atp-satser-for-privat-virksomhed"),
+            ],
+            lines: { g in
+                let own = min(atp, g)
+                let am = (g - own) * amRate
+                let personal = g - own - am
+                // 공제의 밑수는 AM-bidrag 밑수에 본인 · 회사 ATP 를 더한 값.
+                let base = g + 2 * own
+                let taxable = personal - min(workMax, base * workRate) - min(jobMax, max(0, base - jobFrom) * jobRate)
+                return [Line(name: "ATP", amount: own), Line(name: "AM-bidrag", amount: am),
+                        Line(name: "Kommuneskat", amount: max(0, taxable - allowance) * municipal),
+                        Line(name: "Bundskat", amount: max(0, personal - allowance) * bund),
+                        Line(name: "Mellemskat + topskat", amount: upper.tax(personal))]
+            })
+    }()
+
+    /// 핀란드 2026 — 18~64세. 지방세는 Kuntaliitto 가 공표한 평균(7.57%), 교회세 없음.
+    /// 같은 식에 평균 교회세 1.38% 를 더하면 Veronmaksajat 의 "Palkansaajan veroprosentit 2026" 표 17줄이 1유로 안쪽으로 나온다.
+    static let finland: Country = {
+        let tyel = Levy("Työeläkemaksu (TyEL)", 0.073)
+        let unemployment = Levy("Työttömyysvakuutusmaksu", 0.0089)
+        let dailyRate = 0.0088, dailyFrom = 17_255.0
+        let municipal = 0.0757, medical = 0.011
+        let state = Brackets((22_000, 0.1264), (32_600, 0.19), (40_100, 0.3025), (52_100, 0.3325), (.infinity, 0.375))
+        let expenses = 750.0, basicMax = 4_265.0
+        return .init(
+            region: "FI", currency: "EUR", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [
+                    tyel.row, unemployment.row,
+                    .init(name: "Sairausvakuutuksen päivärahamaksu", value: "\(pct(dailyRate)) · ≥ \(num(dailyFrom))"),
+                    .init(name: "Sairaanhoitomaksu", value: pct(medical)),
+                ]),
+                Basis("Valtion tulovero",
+                      [.init(name: "Tulonhankkimisvähennys", value: num(expenses)),
+                       .init(name: "Perusvähennys", value: "≤ \(num(basicMax))")] + state.rows
+                      + [.init(name: "Työtulovähennys", value: "18% · 3,119 – 3,430")]),
+                Basis("Kunnallisvero", ("Keskimääräinen tuloveroprosentti", pct(municipal))),
+                Basis("Yleisradiovero", ("> 15,150", "2.5% · ≤ 160")),
+            ],
+            excluded: [.municipality, .church, .age, .family, .personal],
+            caveat: .localAverage,
+            sources: [
+                Source("Verohallinto — Ennakonpidätyksen laskentaperusteet 2026", "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/"),
+                Source("Verohallinto — Sosiaalivakuutusmaksut 2026", "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/"),
+                Source("Kuntaliitto — Kuntien veroprosentit", "https://www.kuntaliitto.fi/talous/verotus/kuntien-veroprosentit"),
+                Source("Veronmaksajat — Palkansaajan veroprosentit 2026", "https://www.veronmaksajat.fi/tutkimus-ja-tilastot/tuloverot/palkansaajan-veroprosentit/"),
+            ],
+            lines: { g in
+                let daily = g >= dailyFrom ? g * dailyRate : 0
+                let pure = g - min(expenses, g)
+                let after = max(0, pure - tyel.amount(g) - unemployment.amount(g) - daily)
+                let taxable = after - min(after, max(0, basicMax - 0.18 * max(0, after - basicMax)))
+                // Työtulovähennys 는 국세에서 먼저 빼고, 남으면 지방세와 sairaanhoitomaksu 에서 같은 비율로 뺀다.
+                let credit = max(0, min(0.18 * g, 3_430) - 0.02 * max(0, min(pure, 50_550) - 35_000))
+                let stateTax = state.tax(taxable)
+                let local = taxable * (municipal + medical)
+                let kept = local > 0 ? 1 - min(max(0, credit - stateTax), local) / local : 1
+                return [tyel.line(g), unemployment.line(g),
+                        Line(name: "Sairausvakuutuksen päivärahamaksu", amount: daily),
+                        Line(name: "Valtion tulovero", amount: max(0, stateTax - credit)),
+                        Line(name: "Kunnallisvero", amount: taxable * municipal * kept),
+                        Line(name: "Sairaanhoitomaksu", amount: taxable * medical * kept),
+                        Line(name: "Yleisradiovero", amount: min(160, max(0, pure - 15_150) * 0.025))]
+            })
+    }()
+}
+
+// MARK: - 대만 · 중국 · 인도
+
+extension TakeHome {
+    /// 대만 — 2026년(115年度) 소득. 勞退 6% 는 회사 부담이라 없다. 보험료는 投保 등급 대신 급여에 요율을 곱한다(등급표와 0.25% 안쪽).
+    /// 세금 식은 재정부 공식 試算(114年度 값으로 8개 연봉)과 1달러까지 같고, 115年度 공제액은 재정부 공고 · 면세 예시와 맞는다.
+    /// 보험료는 2026-01-01 勞保 · 健保 부담금액표와 맞는다. 세후 전체를 견줄 공식 계산기는 없다.
+    static let taiwan: Country = {
+        let labor = Levy("勞工保險 + 就業保險", 0.125 * 0.2, upTo: 45_800 * 12)
+        let health = Levy("全民健康保險", 0.0517 * 0.3, upTo: 313_000 * 12)
+        let exemption = 101_000.0, standard = 136_000.0, salaryDeduction = 227_000.0
+        let scale = Brackets((610_000, 0.05), (1_380_000, 0.12), (2_770_000, 0.20), (5_190_000, 0.30), (.infinity, 0.40))
+        return .init(
+            region: "TW", currency: "TWD", year: "2026",
+            basis: [
+                Basis(String(localized: "사회보험료"), [labor.row, health.row]),
+                Basis("綜合所得稅",
+                      [.init(name: "免稅額", value: num(exemption)),
+                       .init(name: "標準扣除額", value: num(standard)),
+                       .init(name: "薪資所得特別扣除額", value: num(salaryDeduction))] + scale.rows),
+            ],
+            excluded: [.bonus, .family, .personal, .pension],
+            sources: [
+                Source("財政部 — 115年度綜合所得稅免稅額、扣除額及課稅級距", "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139"),
+                Source("財政部稅務入口網 — 綜合所得稅試算", "https://www.etax.nat.gov.tw/etwmain/etw158w/15"),
+                Source("衛生福利部中央健康保險署 — 保險費負擔金額表", "https://www.nhi.gov.tw/ch/dl-93508-d686c1e5bad442a08382e5eb648ae512-1.pdf"),
+                Source("勞動部 — 勞工保險投保薪資分級表", "https://www.mol.gov.tw/1607/1632/1640/86680/"),
+            ],
+            lines: { g in
+                // 보험료는 표준공제를 쓰면 따로 공제되지 않는다.
+                let taxable = max(0, g - min(g, salaryDeduction) - standard - exemption)
+                return [labor.line(g), health.line(g), Line(name: "綜合所得稅", amount: scale.tax(taxable))]
+            })
+    }()
+
+    /// 중국 2026 — 상하이 기준(도시마다 사회보험 요율 · 상한이 다르다). 住房公积金은 7% 로 본다(회사가 5~7% 에서 정한다).
+    /// 납부 기준 상한은 7월에 바뀐다(37,302 → 37,731위안) — 여섯 달씩 더한 한 해 상한.
+    /// 요율 · 상한 · 세율표는 상하이 人社局 · 公积金 · 国家税务总局 자료이고, 월 1만 · 2만 위안은 급여 계산기 식과 같다.
+    /// 상한을 넘는 급여(월 5만 위안)는 견줄 계산기를 찾지 못해 공식 상한으로 계산한 값이다.
+    static let china: Country = {
+        let cap = (37_302.0 + 37_731) * 6
+        let pension = Levy("养老保险", 0.08, upTo: cap)
+        let medical = Levy("医疗保险", 0.02, upTo: cap)
+        let unemployment = Levy("失业保险", 0.005, upTo: cap)
+        let housing = Levy("住房公积金", 0.07, upTo: cap)
+        let standard = 60_000.0
+        let scale = Brackets((36_000, 0.03), (144_000, 0.10), (300_000, 0.20), (420_000, 0.25),
+                             (660_000, 0.30), (960_000, 0.35), (.infinity, 0.45))
+        return .init(
+            region: "CN", currency: "CNY", year: "2026",
+            basis: [
+                Basis("\(String(localized: "사회보험료")) (上海)", [pension.row, medical.row, unemployment.row, housing.row]),
+                Basis("个人所得税 (综合所得)",
+                      [.init(name: "基本减除费用", value: num(standard)),
+                       .init(name: "专项扣除 (三险一金)", value: "100%")] + scale.rows),
+            ],
+            excluded: [.regional, .family, .personal, .pension, .bonus],
+            caveat: .shanghai,
+            sources: [
+                Source("上海市人力资源和社会保障局 — 2026年度社会保险缴费基数", "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html"),
+                Source("上海市人力资源和社会保障局 — 社会保险缴费比例", "https://rsj.sh.gov.cn/tdjjf_17554/20200828/t0035_1393484.html"),
+                Source("上海市住房公积金管理委员会 — 沪公积金管委会〔2026〕3号", "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435"),
+                Source("国家税务总局 — 个人所得税预扣率表", "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200946/content.html"),
+            ],
+            lines: { g in
+                let levies = [pension, medical, unemployment, housing]
+                let taxable = g - standard - levies.reduce(0) { $0 + $1.amount(g) }
+                return levies.map { $0.line(g) } + [Line(name: "个人所得税", amount: scale.tax(max(0, taxable)))]
+            })
+    }()
+
+    /// 인도 — 2026-27 과세연도, 신 세제(new regime)의 소득세만. EPF 와 주별 professional tax 는 넣지 않는다
+    /// (EPF 는 기본급의 12% 인데 기본급이 연봉의 얼마인지는 회사마다 다르다).
+    /// CBDT 의 세액표(환급 한계 구간 포함)와 같고, 공표된 계산 예(연 10 · 15 · 20 · 40 · 50 · 60 lakh)와 1루피까지 같다.
+    static let india: Country = {
+        let standard = 75_000.0, rebateUpTo = 1_200_000.0, cess = 0.04
+        let slabs = Brackets((400_000, 0), (800_000, 0.05), (1_200_000, 0.10), (1_600_000, 0.15),
+                             (2_000_000, 0.20), (2_400_000, 0.25), (.infinity, 0.30))
+        let surcharges: [(over: Double, rate: Double)] = [(5_000_000, 0.10), (10_000_000, 0.15), (20_000_000, 0.25)]
+
+        // 문턱을 막 넘은 소득은 넘은 금액보다 세금이 더 늘지 않게 한다(marginal relief).
+        func tax(_ x: Double) -> Double {
+            guard x > rebateUpTo else { return 0 }
+            var total = min(slabs.tax(x), x - rebateUpTo)
+            var below = 0.0
+            for s in surcharges where x > s.over {
+                total = min(slabs.tax(x) * (1 + s.rate), slabs.tax(s.over) * (1 + below) + (x - s.over))
+                below = s.rate
+            }
+            return total * (1 + cess)
+        }
+
+        return .init(
+            region: "IN", currency: "INR", year: "2026–27",
+            basis: [
+                Basis("Income tax (new regime)",
+                      [.init(name: "Standard deduction", value: num(standard))] + slabs.rows
+                      + [.init(name: "Rebate (section 87A)", value: "100% ≤ \(num(rebateUpTo))")]
+                      + surcharges.map { .init(name: "Surcharge > \(num($0.over))", value: pct($0.rate)) }
+                      + [.init(name: "Health and education cess", value: pct(cess))]),
+            ],
+            excluded: [.pension, .regional, .family, .personal],
+            sources: [
+                Source("Income Tax Department — Salaried individuals", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+                Source("Income Tax Department — Income-tax Act, 2025", "https://www.incometaxindia.gov.in/w/section-156-88"),
+                Source("Finance Bill 2026 — Memorandum", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+            ],
+            lines: { g in [Line(name: "Income tax + cess", amount: tax(max(0, g - standard)))] })
+    }()
+}
+
+// MARK: - 아랍에미리트 · 사우디아라비아
+
+extension TakeHome {
+    /// 아랍에미리트 2026 — 근로소득세가 없다. 외국인 근로자 기준이라 떼는 것이 없다(민간 근로자의 97% 이상이 외국인).
+    /// 자국민은 GPSSA 연금 기여를 낸다 — 근거 표에 요율만 보인다. 실업보험(ILOE)은 급여에서 떼지 않고 본인이 따로 든다.
+    static let unitedArabEmirates: Country = .init(
+        region: "AE", currency: "AED", year: "2026",
+        basis: [
+            Basis("Income tax", ("Employment income", "0%")),
+            Basis("GPSSA (UAE nationals)",
+                  ("Federal Decree-Law 57 of 2023", "11% · ≤ 70,000 / month"),
+                  ("Federal Law 7 of 1999", "5% · ≤ 50,000 / month")),
+            Basis("ILOE (unemployment insurance)", ("Paid by the worker", "60 – 120 / year + VAT")),
+        ],
+        excluded: [],
+        caveat: .expatriate,
+        sources: [
+            Source("UAE Government — Taxation", "https://u.ae/en/information-and-services/finance-and-investment/taxation"),
+            Source("GPSSA — Distribution of contributions", "https://gpssa.gov.ae/pages/en/help/faq/what-distribution-contributions-due-insured-individuals"),
+            Source("Federal Decree-Law 57 of 2023", "https://uaelegislation.gov.ae/en/legislations/2254"),
+            Source("ILOE", "https://iloe.ae/"),
+        ],
+        lines: { _ in [] })
+
+    /// 사우디아라비아 2026 — 근로소득세가 없다. 외국인 근로자 기준이라 떼는 것이 없다(민간 근로자의 약 80% 가 외국인).
+    /// 자국민은 GOSI 를 낸다(기본급 + 주거수당의 9.75%, 2024년 7월 뒤 처음 가입했으면 2026년은 10.25% → 7월부터 10.75%) — 근거 표에 요율만 보인다.
+    /// 급여 계산기의 예(외국인 · 자국민 9.75%)와 같다.
+    static let saudiArabia: Country = .init(
+        region: "SA", currency: "SAR", year: "2026",
+        basis: [
+            Basis("Income tax", ("Employment income", "0%")),
+            Basis("GOSI (Saudi nationals)",
+                  ("Annuities + SANED", "9.75% · ≤ 45,000 / month"),
+                  ("First registered after 3 July 2024", "10.25% → 10.75% (July 2026)")),
+        ],
+        excluded: [],
+        caveat: .expatriate,
+        sources: [
+            Source("GOSI — Contribution rates", "https://awareness.gosi.gov.sa/businessJourney.html"),
+            Source("GOSI — Gradual increase of contributions", "https://awareness.gosi.gov.sa/pdf/Contributions.pdf"),
+            Source("Social Insurance Law", "https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf"),
+            Source("PwC Tax Summaries — Saudi Arabia", "https://taxsummaries.pwc.com/saudi-arabia/individual/taxes-on-personal-income"),
+        ],
+        lines: { _ in [] })
 }

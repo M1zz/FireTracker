@@ -113,12 +113,14 @@ struct TakeHomeBasisView: View {
                     }
                 }
 
-                SimInfoCard(title: String(localized: "넣지 않은 것")) {
-                    ForEach(country.excluded, id: \.self) { item in
-                        Label(item.text, systemImage: "minus")
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.textSecond)
-                            .fixedSize(horizontal: false, vertical: true)
+                if !country.excluded.isEmpty {
+                    SimInfoCard(title: String(localized: "넣지 않은 것")) {
+                        ForEach(country.excluded, id: \.self) { item in
+                            Label(item.text, systemImage: "minus")
+                                .font(.subheadline)
+                                .foregroundStyle(Theme.textSecond)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
 

@@ -259838,6 +259838,598 @@
           }
         }
       }
+    },
+    "입력한 가정으로 계산한 추정이에요. 금액은 모두 오늘 돈 기준이에요. 세금 · 보험료 · 공적연금은 따로 계산하지 않으니 퇴사 후 생활비에 함께 넣어 주세요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقدير مبني على الافتراضات التي أدخلتها. جميع المبالغ بقيمة اليوم. لا تُحسب الضرائب وأقساط التأمين والمعاش الحكومي بشكل منفصل، لذا أضفها إلى تكاليف معيشتك بعد الاستقالة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odhad podle zadaných předpokladů. Všechny částky jsou v dnešních cenách. Daně, pojistné a státní důchod se zvlášť nepočítají, proto je zahrňte do životních nákladů po odchodu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et skøn ud fra de antagelser, du har indtastet. Alle beløb er i nutidskroner. Skat, forsikring og offentlig pension beregnes ikke særskilt, så regn dem med i dine leveomkostninger, når du er stoppet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Schätzung auf Basis deiner Annahmen. Alle Beträge in heutiger Kaufkraft. Steuern, Versicherungsbeiträge und gesetzliche Rente werden nicht gesondert berechnet – rechne sie in deine Lebenskosten nach dem Ausstieg ein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εκτίμηση με βάση τις παραδοχές που εισαγάγατε. Όλα τα ποσά είναι σε σημερινές τιμές. Φόροι, ασφάλιστρα και κρατική σύνταξη δεν υπολογίζονται χωριστά, γι’ αυτό συμπεριλάβετέ τα στα έξοδα διαβίωσης μετά την αποχώρηση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An estimate based on the assumptions you entered. All amounts are in today's money. Taxes, insurance premiums and state pensions aren't calculated separately, so include them in your living costs after quitting."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An estimate based on the assumptions you entered. All amounts are in today's money. Taxes, insurance premiums and state pensions aren't calculated separately, so include them in your living costs after quitting."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una estimación según los supuestos que has introducido. Todos los importes están en dinero de hoy. Los impuestos, los seguros y la pensión pública no se calculan aparte, así que inclúyelos en tus gastos de vida tras dejar el trabajo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arvio antamiesi oletusten pohjalta. Kaikki summat ovat nykyrahassa. Veroja, vakuutusmaksuja ja lakisääteistä eläkettä ei lasketa erikseen, joten sisällytä ne lopettamisen jälkeisiin elinkustannuksiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une estimation fondée sur vos hypothèses. Tous les montants sont en valeur d’aujourd’hui. Impôts, cotisations d’assurance et retraite publique ne sont pas calculés à part : incluez-les dans vos dépenses après le départ."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan berdasarkan asumsi yang Anda masukkan. Semua jumlah dalam nilai uang hari ini. Pajak, premi asuransi, dan pensiun pemerintah tidak dihitung terpisah, jadi masukkan ke biaya hidup setelah berhenti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una stima basata sulle ipotesi inserite. Tutti gli importi sono in valore di oggi. Tasse, premi assicurativi e pensione pubblica non sono calcolati a parte: includili nelle spese di vita dopo aver smesso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した前提にもとづく試算です。金額はすべて現在の価値で表しています。税金・保険料・公的年金は別に計算しないので、退職後の生活費に含めて入力してください。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et anslag basert på forutsetningene du har lagt inn. Alle beløp er i dagens pengeverdi. Skatt, forsikring og offentlig pensjon beregnes ikke for seg, så ta dem med i levekostnadene etter at du har sluttet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een schatting op basis van je aannames. Alle bedragen zijn in geld van vandaag. Belasting, verzekeringspremies en staatspensioen worden niet apart berekend, dus neem ze mee in je leefkosten na het stoppen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szacunek na podstawie podanych założeń. Wszystkie kwoty są w dzisiejszych pieniądzach. Podatki, składki i emerytura państwowa nie są liczone osobno, więc uwzględnij je w kosztach życia po odejściu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma estimativa com base nas premissas que você informou. Todos os valores estão em dinheiro de hoje. Impostos, seguros e aposentadoria pública não são calculados à parte, então inclua-os no seu custo de vida depois de parar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка на основе введённых допущений. Все суммы — в сегодняшних деньгах. Налоги, страховые взносы и государственная пенсия отдельно не считаются, поэтому включите их в расходы на жизнь после ухода."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En uppskattning utifrån dina antaganden. Alla belopp är i dagens penningvärde. Skatt, försäkringspremier och allmän pension räknas inte separat, så ta med dem i dina levnadskostnader efter att du slutat."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เป็นการประมาณจากสมมติฐานที่คุณกรอก จำนวนเงินทั้งหมดเป็นมูลค่าเงินวันนี้ ภาษี เบี้ยประกัน และบำนาญของรัฐไม่ได้คำนวณแยก จึงควรรวมไว้ในค่าครองชีพหลังออกจากงาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Girdiğiniz varsayımlara dayalı bir tahmindir. Tüm tutarlar bugünün parasıyladır. Vergi, sigorta primi ve devlet emekli maaşı ayrıca hesaplanmaz; bunları işi bıraktıktan sonraki geçim giderinize ekleyin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là ước tính dựa trên các giả định bạn đã nhập. Mọi số tiền đều theo giá trị hôm nay. Thuế, phí bảo hiểm và lương hưu nhà nước không được tính riêng, nên hãy gộp vào sinh hoạt phí sau khi nghỉ việc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是根据你输入的假设做出的估算。所有金额均按今天的币值计算。税费、保险费和公共养老金不会单独计算，请一并计入辞职后的生活费。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是根據你輸入的假設做出的估算。所有金額皆以今天的幣值計算。稅金、保險費和公共年金不會另外計算，請一併計入離職後的生活費。"
+          }
+        }
+      }
+    },
+    "세금과 보험료까지 넣은 금액으로 적어 주세요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل مبلغًا يشمل الضرائب والتأمين."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadejte částku včetně daní a pojištění."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angiv et beløb, der også dækker skat og forsikring."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib einen Betrag an, der Steuern und Versicherungen enthält."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εισαγάγετε ποσό που περιλαμβάνει φόρους και ασφάλιση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter an amount that includes taxes and insurance."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter an amount that includes taxes and insurance."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un importe que incluya impuestos y seguros."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna summa, joka sisältää verot ja vakuutukset."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indiquez un montant qui inclut impôts et assurances."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan jumlah yang sudah termasuk pajak dan asuransi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un importo che comprenda tasse e assicurazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "税金と保険料を含めた金額を入力してください。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppgi et beløp som også dekker skatt og forsikring."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vul een bedrag in inclusief belasting en verzekeringen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaj kwotę uwzględniającą podatki i ubezpieczenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe um valor que já inclua impostos e seguros."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите сумму с учётом налогов и страховки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ange ett belopp som även täcker skatt och försäkringar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กรอกจำนวนเงินที่รวมภาษีและประกันแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergi ve sigortayı da içeren bir tutar girin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy nhập số tiền đã gồm thuế và bảo hiểm."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请填写包含税费和保险费的金额。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請填寫包含稅金和保險費的金額。"
+          }
+        }
+      }
+    },
+    "퇴사하는 날의 나를 미리 봐요. 그날 굴릴 수 있는 돈, 그 돈이 몇 살까지 버틸 확률, 다른 선택을 했을 때의 미래까지." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهد نفسك في يوم استقالتك: المال الذي ستستثمره، واحتمال أن يكفيك، وكيف تغيّر الخيارات الأخرى مستقبلك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podívejte se na sebe v den odchodu: kolik peněz budete mít k investování, jaká je šance, že vydrží, a jak jiné volby mění vaši budoucnost."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dig selv den dag, du stopper: pengene du har at investere, chancen for at de holder, og hvordan andre valg ændrer din fremtid."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh dich am Tag deines Ausstiegs: das Geld, das du dann anlegen kannst, die Chance, dass es reicht, und wie andere Entscheidungen deine Zukunft verändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε τον εαυτό σας την ημέρα που θα σταματήσετε: τα χρήματα που θα έχετε για επένδυση, την πιθανότητα να αντέξουν και πώς άλλες επιλογές αλλάζουν το μέλλον σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See yourself on the day you quit: the money you'll have to invest, the chance it lasts, and how other choices change your future."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See yourself on the day you quit: the money you'll have to invest, the chance it lasts, and how other choices change your future."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mírate el día en que lo dejes: el dinero que tendrás para invertir, la probabilidad de que dure y cómo otras decisiones cambian tu futuro."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katso itseäsi lopetuspäivänä: sijoitettavissa olevat rahasi, niiden riittämisen todennäköisyys ja miten muut valinnat muuttavat tulevaisuuttasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez-vous le jour de votre départ : l’argent que vous pourrez placer, la chance qu’il tienne et la façon dont d’autres choix changent votre avenir."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat diri Anda di hari berhenti: uang yang bisa Anda investasikan, peluang uang itu bertahan, dan bagaimana pilihan lain mengubah masa depan Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardati il giorno in cui smetti: i soldi che potrai investire, la probabilità che durino e come altre scelte cambiano il tuo futuro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職する日の自分を見てみましょう。その日に運用できるお金、お金が持つ確率、ほかの選択が将来をどう変えるか。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se deg selv den dagen du slutter: pengene du har å investere, sjansen for at de holder, og hvordan andre valg endrer fremtiden din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie jezelf op de dag dat je stopt: het geld dat je kunt beleggen, de kans dat het meegaat en hoe andere keuzes je toekomst veranderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz siebie w dniu odejścia: pieniądze, które będziesz mieć do inwestowania, szansę, że wystarczą, i jak inne wybory zmieniają twoją przyszłość."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja-se no dia em que parar: o dinheiro que terá para investir, a chance de ele durar e como outras escolhas mudam o seu futuro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увидьте себя в день ухода: деньги, которые можно будет инвестировать, шанс, что их хватит, и то, как другие выборы меняют ваше будущее."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dig själv den dag du slutar: pengarna du har att investera, chansen att de räcker och hur andra val ändrar din framtid."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูตัวเองในวันที่ออกจากงาน: เงินที่นำไปลงทุนได้ โอกาสที่เงินอยู่ได้ และการเลือกอย่างอื่นเปลี่ยนอนาคตคุณอย่างไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bıraktığınız günkü kendinizi görün: yatırıma ayırabileceğiniz para, paranızın yetme ihtimali ve başka seçimlerin geleceğinizi nasıl değiştirdiği."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy nhìn chính mình vào ngày nghỉ việc: số tiền bạn có để đầu tư, khả năng tiền trụ được và những lựa chọn khác thay đổi tương lai bạn thế nào."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看看辞职那天的自己：那天可以用来投资的钱、钱能撑住的概率，以及其他选择如何改变你的未来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看看離職那天的自己：那天可以用來投資的錢、錢能撐住的機率，以及其他選擇如何改變你的未來。"
+          }
+        }
+      }
+    },
+    "퇴사 후 내 돈이 몇 살까지 버틸까" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلى أي عمر تكفيك أموالك بعد الاستقالة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak dlouho vám peníze po odchodu vydrží"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor længe pengene holder, når du stopper"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange dein Geld nach dem Ausstieg reicht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πόσο θα αντέξουν τα χρήματά σας μετά"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long your money lasts after you quit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long your money lasts after you quit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto dura tu dinero después de dejarlo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuinka kauan rahasi riittävät lopettamisen jälkeen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combien de temps votre argent tient après le départ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berapa lama uang Anda bertahan setelah berhenti"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto durano i tuoi soldi dopo aver smesso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職後、お金は何歳まで持つか"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor lenge pengene varer etter at du slutter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoelang je geld meegaat nadat je stopt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na jak długo wystarczą pieniądze po odejściu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo seu dinheiro dura depois de parar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На сколько хватит денег после ухода"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hur länge pengarna räcker när du slutat"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หลังออกจากงาน เงินจะอยู่ได้ถึงอายุเท่าไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bıraktıktan sonra paranız kaç yaşına kadar yeter"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau khi nghỉ việc, tiền của bạn trụ được đến tuổi nào"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辞职后，钱能撑到几岁"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離職後，錢能撐到幾歲"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

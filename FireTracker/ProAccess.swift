@@ -104,10 +104,11 @@ enum ProFeature: String, CaseIterable, Identifiable, LeeoProFeature {
 
     var id: String { rawValue }
 
-    /// 한국 제도 · 국내 증권사를 전제로 한 기능은 원화를 고른 사람에게만 있다(Currency.koreanRules).
+    /// 한국 물가 · 국내 증권사를 전제로 한 기능은 원화를 고른 사람에게만 있다(Currency.koreanRules).
+    /// 그날의 나는 누구에게나 있고, 그 안의 한국 제도 부분만 원화일 때 보인다.
     var isOffered: Bool {
         switch self {
-        case .futurePreview, .valueRuler, .screenshotImport: return Currency.koreanRules
+        case .valueRuler, .screenshotImport: return Currency.koreanRules
         default: return true
         }
     }
@@ -142,7 +143,9 @@ enum ProFeature: String, CaseIterable, Identifiable, LeeoProFeature {
     var leeoDetail: String {
         switch self {
         case .futurePreview:
-            return String(localized: "퇴사하는 날의 나를 미리 봐요. 건강보험료·국민연금까지 넣은 진짜 생활비, 그 돈이 몇 살까지 버틸 확률, 세금이 가장 적은 인출 순서, 다른 선택을 했을 때의 미래까지.")
+            return Currency.koreanRules
+                ? String(localized: "퇴사하는 날의 나를 미리 봐요. 건강보험료·국민연금까지 넣은 진짜 생활비, 그 돈이 몇 살까지 버틸 확률, 세금이 가장 적은 인출 순서, 다른 선택을 했을 때의 미래까지.")
+                : String(localized: "퇴사하는 날의 나를 미리 봐요. 그날 굴릴 수 있는 돈, 그 돈이 몇 살까지 버틸 확률, 다른 선택을 했을 때의 미래까지.")
         case .quarterlyReport:
             return String(localized: "석 달마다 퇴사 날짜가 얼마나 당겨졌는지, 무엇이 움직였는지 정리해 알려줘요.")
         case .iCloudSync:
@@ -481,7 +484,7 @@ struct FuturePreviewEntry: View {
                 Text("그날의 나 미리보기")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
-                Text("건보료·연금·세금까지 넣은 퇴사 후의 삶")
+                Text(Currency.koreanRules ? LocalizedStringKey("건보료·연금·세금까지 넣은 퇴사 후의 삶") : LocalizedStringKey("퇴사 후 내 돈이 몇 살까지 버틸까"))
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)

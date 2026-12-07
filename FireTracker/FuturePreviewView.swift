@@ -139,6 +139,9 @@ struct FutureContext {
         if p.pensionAccountShare <= 0, investable > 0 {
             p.pensionAccountShare = min(100, pensionAssets / investable * 100)
         }
+        // 국민연금은 한국 제도다 — 원화로 쓰다 통화를 바꾼 사람의 옛 입력이 확률에 섞이지 않게 비운다.
+        // (건강보험 · 임의가입 · 실업급여는 PostQuitCosts.compute 가 같은 이유로 0 을 낸다.)
+        if !Currency.koreanRules { p.publicPensionMonthly = 0 }
         return p
     }
 
@@ -222,10 +225,12 @@ struct FuturePreviewView: View {
                     let c = ctx
                     let costs = c.costs
                     let mc = c.monteCarlo()
+                    // 건강보험료 · 국민연금 · 실업급여 · 연금계좌 인출 순서는 한국 제도라 원화일 때만 보인다.
+                    let korean = Currency.koreanRules
                     header(c)
-                    monthlyCard(c, costs)
+                    if korean { monthlyCard(c, costs) }
                     survivalCard(c, mc)
-                    withdrawalCard(c)
+                    if korean { withdrawalCard(c) }
                     scenarioCard(c)
                     if costs.unemploymentTotal > 0 { unemploymentCard(costs) }
                     assumptionsCard
@@ -361,7 +366,7 @@ struct FuturePreviewView: View {
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
-                if c.effectiveProfile.publicPensionMonthly <= 0 {
+                if Currency.koreanRules, c.effectiveProfile.publicPensionMonthly <= 0 {
                     Label("예상 국민연금을 넣지 않아 연금 없이 계산했어요. 매달 나가는 돈에서 넣을 수 있어요.", systemImage: "exclamationmark.circle")
                         .font(.body)
                         .foregroundStyle(Theme.accentText)
@@ -473,7 +478,9 @@ struct FuturePreviewView: View {
     }
 
     private var assumptionsCard: some View {
-        Text("2026년 제도(건강보험료율 7.19%, 재산 점수당 211.5원, 국민연금 9.5%에서 해마다 0.5%p 인상, 사적연금 연 1,500만원 저율과세)와 입력한 가정으로 계산한 추정이에요. 금액은 모두 오늘 돈 기준이고, 실제 보험료와 세금은 공단과 국세청에서 확인하세요.")
+        Text(Currency.koreanRules
+             ? LocalizedStringKey("2026년 제도(건강보험료율 7.19%, 재산 점수당 211.5원, 국민연금 9.5%에서 해마다 0.5%p 인상, 사적연금 연 1,500만원 저율과세)와 입력한 가정으로 계산한 추정이에요. 금액은 모두 오늘 돈 기준이고, 실제 보험료와 세금은 공단과 국세청에서 확인하세요.")
+             : LocalizedStringKey("입력한 가정으로 계산한 추정이에요. 금액은 모두 오늘 돈 기준이에요. 세금 · 보험료 · 공적연금은 따로 계산하지 않으니 퇴사 후 생활비에 함께 넣어 주세요."))
             .font(.body)
             .foregroundStyle(Theme.textSecond)
             .fixedSize(horizontal: false, vertical: true)
@@ -682,7 +689,9 @@ struct FutureTimingEditor: View {
             } header: {
                 Text("생활비")
             } footer: {
-                Text("건강보험료·국민연금은 따로 계산해 더해요. 여기엔 먹고 사는 돈만 넣어 주세요.")
+                Text(Currency.koreanRules
+                     ? LocalizedStringKey("건강보험료·국민연금은 따로 계산해 더해요. 여기엔 먹고 사는 돈만 넣어 주세요.")
+                     : LocalizedStringKey("세금과 보험료까지 넣은 금액으로 적어 주세요."))
                     .font(.body)
             }
 

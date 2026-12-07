@@ -350,7 +350,7 @@ struct ProPaywallView: View {
 
     private var rows: [(String, Cell, Cell, Cell)] {
         let unlimited = String(localized: "무제한")
-        // 원화가 아니면 가려지는 기능(그날의 나 · 가져오기)은 표에서도 뺀다.
+        // 원화가 아니면 가려지는 기능(가져오기)은 표에서도 뺀다.
         let korean = Currency.koreanRules
         let all: [(String, Cell, Cell, Cell)?] = [
             (String(localized: "자산 기록"), .text(unlimited), .text(unlimited), .text(unlimited)),
@@ -361,7 +361,7 @@ struct ProPaywallView: View {
             (String(localized: "투자 예측 · 빚 vs 투자"), .no, .yes, .yes),
             (String(localized: "월급 구매력 · 돈과 시간"), .no, .yes, .yes),
             (String(localized: "매매 원장"), .no, .yes, .yes),
-            korean ? (String(localized: "그날의 나 미리보기"), .no, .no, .yes) : nil,
+            (String(localized: "그날의 나 미리보기"), .no, .no, .yes),
             (String(localized: "분기 리포트"), .no, .no, .yes),
             (String(localized: "iCloud 동기화"), .no, .no, .yes),
             korean ? (String(localized: "스크린샷으로 한 번에 추가"), .no, .no, .yes) : nil,

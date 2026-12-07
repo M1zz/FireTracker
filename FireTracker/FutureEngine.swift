@@ -170,7 +170,16 @@ struct PostQuitCosts {
     /// 퇴사 후 매달 새로 생기는 고정비(건보료 최선안 + 국민연금 임의가입).
     var monthlyFixed: Double { bestHealthMonthly + voluntaryPensionMonthly }
 
+    /// 한국 제도가 맞지 않는 사람의 값 — 아무것도 더하지 않는다.
+    static let none = PostQuitCosts(
+        regional: Health(incomeMonthly: 0, incomePremium: 0, propertyBase: 0, propertyScore: 0,
+                         propertyPremium: 0, total: 0),
+        continued: nil, dependentPossible: false, bestHealthMonthly: 0, bestHealthLabel: "",
+        voluntaryPensionMonthly: 0, unemploymentTotal: 0, unemploymentDays: 0, unemploymentDaily: 0)
+
     static func compute(_ p: FutureProfile, quitAge: Int, quitYear: Int) -> PostQuitCosts {
+        // 건강보험 · 국민연금 · 실업급여는 한국 제도다. 원화가 아니면 계산에 넣지 않는다.
+        guard Currency.koreanRules else { return .none }
         typealias R = KoreaRules2026
         // 지역가입자 소득: 이자·배당은 1천만원 초과 시 전액, 공적연금은 50%(퇴사 직후엔 보통 0).
         let fin = p.annualFinancialIncome > R.financialIncomeThreshold ? p.annualFinancialIncome : 0

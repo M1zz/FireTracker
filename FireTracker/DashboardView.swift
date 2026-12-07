@@ -363,11 +363,8 @@ struct DashboardView: View {
                                 .tipBackground(Theme.surface)
 
                             // 언제 그만둘 수 있나(무료) 다음 질문 — 그날 가면 어떤 삶인가(프로).
-                            // 건강보험료 · 국민연금 · 연금계좌 인출까지 한국 제도로 계산하므로 원화일 때만.
-                            if Currency.koreanRules {
-                                FuturePreviewEntry(compact: true)
-                                    .cardStyle()
-                            }
+                            FuturePreviewEntry(compact: true)
+                                .cardStyle()
                             if SellWatchCard.hasContent(assets) {
                                 section(String(localized: "매매 원칙")) { sellCard }
                             }

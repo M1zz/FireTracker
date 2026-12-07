@@ -44,10 +44,10 @@ struct BalanceEntryView: View {
                             Spacer()
                             let change = newNetWorth - oldNetWorth
                             if abs(change) >= 1 {
-                                DeltaChip(text: Fmt.krwBoth(abs(change)), up: change > 0,
+                                DeltaChip(text: Fmt.money(abs(change)), up: change > 0,
                                           tint: change > 0 ? Theme.rise : Theme.fall)
                             }
-                            Text(Fmt.krwBoth(newNetWorth))
+                            Text(Fmt.money(newNetWorth))
                                 .font(.system(.body, design: .rounded).weight(.semibold))
                                 .monospacedDigit()
                         }
@@ -79,7 +79,7 @@ struct BalanceEntryView: View {
 
     private func row(_ asset: Asset) -> some View {
         LabeledContent {
-            TextField(asset.isDebt ? "남은 대출 잔액 (원)" : "금액 (원)", text: binding(asset.key).commaGrouped)
+            TextField(asset.isDebt ? "남은 대출 잔액 (\(Fmt.unit))" : "금액 (\(Fmt.unit))", text: binding(asset.key).commaGrouped)
                 .keyboardType(.numberPad)
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)

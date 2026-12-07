@@ -18,8 +18,9 @@ enum DemoData {
         let annualYieldPct: Double   // 스냅샷의 패시브 인컴 근사 계산용
     }
 
-    private static func makeItems(now: Date) -> [Item] {
-        let m = 1_000_000.0
+    // 금액은 원화 크기로 적혀 있다. 다른 통화를 고른 사람에게는 같은 살림을 그 통화의 크기로 보인다.
+    private static func makeItems(now: Date, in c: Currency) -> [Item] {
+        let m = c.sized(1_000_000)
         return [
             Item(asset: Asset(name: String(localized: "래미안 아파트"), assetClass: .realEstate,
                               amount: 650 * m, costBasis: 520 * m,
@@ -27,26 +28,26 @@ enum DemoData {
                  history: [610, 612, 615, 618, 622, 628, 635, 640, 645, 650].map { $0 * m },
                  annualYieldPct: 0),
             Item(asset: Asset(name: String(localized: "주택담보대출"), assetClass: .debt,
-                              amount: 280 * m, incomeKind: .other, monthlyIncome: 1_250_000),
+                              amount: 280 * m, incomeKind: .other, monthlyIncome: c.sized(1_250_000)),
                  history: [302.5, 300, 297.5, 295, 292.5, 290, 287.5, 285, 282.5, 280].map { $0 * m },
                  annualYieldPct: 0),
             Item(asset: Asset(name: String(localized: "삼성전자"), assetClass: .stocks,
                               amount: 11.7 * m, quantity: 150, symbol: "005930",
-                              currency: "KRW", autoPriced: true, unitPriceKRW: 78_000,
+                              currency: "KRW", autoPriced: true, unitPriceKRW: c.sized(78_000),
                               lastPriced: now, incomeKind: .dividend, annualYieldPct: 2.1,
                               costBasis: 10.68 * m),
                  history: [7.1, 7.4, 6.9, 7.6, 8.2, 8.0, 10.9, 11.2, 11.5, 11.7].map { $0 * m },
                  annualYieldPct: 2.1),
             Item(asset: Asset(name: "Apple", assetClass: .stocks,
                               amount: 3.48 * m, quantity: 12, symbol: "AAPL",
-                              currency: "USD", autoPriced: true, unitPriceKRW: 290_000,
+                              currency: "USD", autoPriced: true, unitPriceKRW: c.sized(290_000),
                               lastPriced: now, incomeKind: .dividend, annualYieldPct: 0.5,
                               costBasis: 3.1 * m),
                  history: [2.9, 3.0, 3.1, 2.95, 3.05, 3.2, 3.15, 3.3, 3.4, 3.48].map { $0 * m },
                  annualYieldPct: 0.5),
             Item(asset: Asset(name: "KODEX 200", assetClass: .fund,
                               amount: 8.4 * m, quantity: 200, symbol: "069500",
-                              currency: "KRW", autoPriced: true, unitPriceKRW: 42_000,
+                              currency: "KRW", autoPriced: true, unitPriceKRW: c.sized(42_000),
                               lastPriced: now, incomeKind: .dividend, annualYieldPct: 1.8,
                               costBasis: 7.6 * m),
                  history: [6.2, 6.5, 6.4, 6.8, 7.1, 7.0, 7.6, 7.9, 8.2, 8.4].map { $0 * m },
@@ -102,8 +103,11 @@ enum DemoData {
             try BackupManager.restore(from: backup, context: context)
             try? FileManager.default.removeItem(at: stashURL)
         } else {
+            let c = Currency.current
             try wipe(context: context)
-            context.insert(FireSettings())
+            let settings = FireSettings()
+            settings.use(c)
+            context.insert(settings)
             try context.save()
         }
         UserDefaults.standard.set(false, forKey: activeKey)
@@ -123,23 +127,25 @@ enum DemoData {
     /// 모든 데이터를 지우고 데모 데이터를 채운다. 보통은 enable/disable을 쓸 것.
     @MainActor
     static func load(context: ModelContext) throws {
+        let c = Currency.current   // 지우기 전에 — 데모도 내가 고른 통화로 보인다
         try wipe(context: context)
 
         let now = Date()
         let cal = Calendar.gregorian
 
         // 설정 — 36세, 55세 은퇴, 은퇴 후 월 350만 지출 목표(4% 룰 → 10.5억).
-        let settings = FireSettings(targetAnnualExpense: 42_000_000,
+        let settings = FireSettings(targetAnnualExpense: c.sized(42_000_000),
                                     safeWithdrawalRate: 0.04,
                                     expectedAnnualReturn: 0.05,
-                                    monthlyTakeHome: 4_800_000,
-                                    plannedMonthlyExpense: 3_000_000)
+                                    monthlyTakeHome: c.sized(4_800_000),
+                                    plannedMonthlyExpense: c.sized(3_000_000))
+        settings.currencyCode = c.code
         settings.currentAge = 36
         settings.targetRetireAge = 55
         context.insert(settings)
 
         // 자산 카탈로그.
-        let items = makeItems(now: now)
+        let items = makeItems(now: now, in: c)
         for (i, item) in items.enumerated() {
             item.asset.sortOrder = i
             context.insert(item.asset)
@@ -153,7 +159,7 @@ enum DemoData {
             var passive = 0.0
             var liquid = 0.0
             let snap = NetWorthSnapshot(date: date, note: String(localized: "데모 데이터"),
-                                        monthlyIncome: 4_800_000, monthlyExpense: expense)
+                                        monthlyIncome: c.sized(4_800_000), monthlyExpense: c.sized(expense))
             context.insert(snap)
             for (item, value) in zip(items, values) {
                 let a = item.asset

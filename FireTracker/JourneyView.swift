@@ -133,7 +133,7 @@ struct JourneyGoalsSection: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
-                Text(isAsset ? "\(Fmt.krw(target))원" : "월 \(Fmt.krw(target))원")
+                Text(isAsset ? Fmt.money(target) : String(localized: "월 \(Fmt.money(target))"))
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.accentText)
             }
@@ -146,8 +146,8 @@ struct JourneyGoalsSection: View {
             }
             .frame(height: 7)
             Text(gap < 1
-                 ? "이미 달성 🎉 · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.krw(current))원 (목표 \(isAsset ? "" : String(localized: "월 "))\(Fmt.krw(target))원)"
-                 : "\(Fmt.percent(progress, fraction: 0)) · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.krw(current))원 · \(isAsset ? "" : String(localized: "월 "))\(Fmt.krw(gap))원 더 필요")
+                 ? "이미 달성 🎉 · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(current)) (목표 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(target)))"
+                 : "\(Fmt.percent(progress, fraction: 0)) · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(current)) · \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(gap)) 더 필요")
                 .font(.caption2)
                 .foregroundStyle(gap < 1 ? Theme.positive : Theme.textSecond)
         }
@@ -268,7 +268,7 @@ struct JourneyGoalsSection: View {
                     AxisGridLine().foregroundStyle(Theme.hairline)
                     AxisValueLabel {
                         if let v = value.as(Double.self) {
-                            Text("\(Fmt.krw(v))원")
+                            Text(Fmt.money(v))
                                 .font(.caption2)
                                 .foregroundStyle(Theme.textSecond)
                         }
@@ -308,7 +308,7 @@ struct JourneyGoalsSection: View {
                let hit = records.min(by: {
                    abs($0.date.timeIntervalSince(sel)) < abs($1.date.timeIntervalSince(sel))
                }) {
-                Text("\(recordDateText(hit.date)) 기록 · \(metric == .assets ? "" : String(localized: "월 "))\(Fmt.krw(hit.value))원")
+                Text("\(recordDateText(hit.date)) 기록 · \(metric == .assets ? "" : String(localized: "월 "))\(Fmt.money(hit.value))")
                     .font(.caption2)
                     .foregroundStyle(Theme.accentText)
             } else if !records.isEmpty {
@@ -381,7 +381,7 @@ struct JourneyGoalsSection: View {
                 Text("목표까지 필요 저축")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
-                Text("FIRE 목표 \(Fmt.krw(fireNumber))원까지 \(months / 12)년 \(months % 12)개월 · 남은 \(Fmt.krw(goalRemaining))원")
+                Text("FIRE 목표 \(Fmt.money(fireNumber))까지 \(months / 12)년 \(months % 12)개월 · 남은 \(Fmt.money(goalRemaining))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
                 HStack(spacing: 0) {
@@ -392,8 +392,8 @@ struct JourneyGoalsSection: View {
                 if monthlySavingsNow > 0 {
                     let ratio = monthlySavingsNow / monthly
                     Text(ratio >= 1
-                         ? "지금 월 저축 \(Fmt.krw(monthlySavingsNow))원 — 목표 페이스를 넘었어요 🎉"
-                         : "지금 월 저축 \(Fmt.krw(monthlySavingsNow))원 · 목표 페이스의 \(Fmt.percent(ratio, fraction: 0))")
+                         ? "지금 월 저축 \(Fmt.money(monthlySavingsNow)) — 목표 페이스를 넘었어요 🎉"
+                         : "지금 월 저축 \(Fmt.money(monthlySavingsNow)) · 목표 페이스의 \(Fmt.percent(ratio, fraction: 0))")
                         .font(.caption2)
                         .foregroundStyle(ratio >= 1 ? Theme.positive : Theme.textSecond)
                 }
@@ -406,7 +406,7 @@ struct JourneyGoalsSection: View {
     private func paceStat(_ label: String, _ value: Double) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label).font(.caption2).foregroundStyle(Theme.textSecond)
-            Text("\(Fmt.krw(value))원")
+            Text(Fmt.money(value))
                 .font(.system(.subheadline, design: .rounded).weight(.bold))
                 .foregroundStyle(Theme.accentText)
                 .lineLimit(1).minimumScaleFactor(0.7)

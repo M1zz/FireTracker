@@ -25,6 +25,11 @@ extension SimulatorView.SimMode {
         }
     }
 
+    /// 지금 통화에서 쓸 수 있는 계산기. 잣대는 한국 물가와 원화 환율로 재므로 원화일 때만.
+    static var available: [SimulatorView.SimMode] {
+        Currency.koreanRules ? allCases : allCases.filter { $0 != .ruler }
+    }
+
     /// 칩 이름의 번역된 글자 — 문장 안에 넣을 때 쓴다.
     var titleText: String { String(localized: String.LocalizationValue(rawValue)) }
 }
@@ -37,12 +42,12 @@ enum CalcShelf {
     /// 하던 대로 전부 보이게 두고, 새로 온 사람은 비워서 질문부터 보여 준다.
     static var initial: String {
         let used = UserDefaults.standard.dictionaryRepresentation().keys.contains { $0.hasPrefix("sim.") }
-        return used ? SimMode.allCases.map(\.metricKey).joined(separator: ",") : ""
+        return used ? SimMode.available.map(\.metricKey).joined(separator: ",") : ""
     }
 
     static func modes(_ raw: String) -> [SimMode] {
         let keys = Set(raw.split(separator: ",").map(String.init))
-        return SimMode.allCases.filter { keys.contains($0.metricKey) }
+        return SimMode.available.filter { keys.contains($0.metricKey) }
     }
 
     static func adding(_ m: SimMode, to raw: String) -> String {
@@ -81,7 +86,7 @@ struct CalcQuestionList: View {
             }
             .padding(.bottom, 4)
 
-            ForEach(SimMode.allCases) { m in
+            ForEach(SimMode.available) { m in
                 card(m)
             }
         }

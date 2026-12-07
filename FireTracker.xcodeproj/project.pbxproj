@@ -42,6 +42,7 @@
 		A1000015 /* GoalSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000015 /* GoalSettingsView.swift */; };
 		A1000016 /* JourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000016 /* JourneyView.swift */; };
 		A1000020 /* CPIData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000020 /* CPIData.swift */; };
+		A10000C1 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C1 /* Currency.swift */; };
 		A1000021 /* TimeValueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000021 /* TimeValueView.swift */; };
 		A1000070 /* ValueRulerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000070 /* ValueRulerView.swift */; };
 		A1000071 /* CalcQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000071 /* CalcQuestionsView.swift */; };
@@ -127,6 +128,7 @@
 		B1000015 /* GoalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalSettingsView.swift; sourceTree = "<group>"; };
 		B1000016 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
 		B1000020 /* CPIData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPIData.swift; sourceTree = "<group>"; };
+		B10000C1 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
 		B1000021 /* TimeValueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeValueView.swift; sourceTree = "<group>"; };
 		B1000070 /* ValueRulerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueRulerView.swift; sourceTree = "<group>"; };
 		B1000071 /* CalcQuestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcQuestionsView.swift; sourceTree = "<group>"; };
@@ -227,6 +229,7 @@
 				B1000040 /* MarketMoodCard.swift */,
 				B1000060 /* HoldingsImport.swift */,
 				B1000020 /* CPIData.swift */,
+				B10000C1 /* Currency.swift */,
 				B1000021 /* TimeValueView.swift */,
 				B1000070 /* ValueRulerView.swift */,
 				B1000071 /* CalcQuestionsView.swift */,
@@ -428,6 +431,7 @@
 				A1000040 /* MarketMoodCard.swift in Sources */,
 				A1000060 /* HoldingsImport.swift in Sources */,
 				A1000020 /* CPIData.swift in Sources */,
+				A10000C1 /* Currency.swift in Sources */,
 				A1000021 /* TimeValueView.swift in Sources */,
 				A1000070 /* ValueRulerView.swift in Sources */,
 				A1000071 /* CalcQuestionsView.swift in Sources */,

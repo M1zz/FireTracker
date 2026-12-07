@@ -191,18 +191,21 @@ enum HoldingsFile {
                     qty: nums[0], avg: nums[1], cost: nil, value: nil, inUSD: nil)
     }
 
-    /// 달러로 읽은 줄을 원으로 바꾼다 — 앱의 금액은 모두 원이다.
-    static func toKRW(_ rows: [ParsedHolding]) async -> [ParsedHolding] {
-        guard rows.contains(where: \.inUSD), let fx = try? await PriceService.usdToKrw() else { return rows }
-        return rows.map { r in
-            guard r.inUSD else { return r }
-            var r = r
-            r.amountText = String(Int((r.amount * fx).rounded()))
-            r.cost = r.cost.map { ($0 * fx).rounded() }
-            r.gain = r.gain.map { $0 * fx }
+    /// 읽은 줄(달러 또는 원)을 표기 통화로 바꾼다. 환율을 못 받은 줄은 버린다 —
+    /// 다른 통화의 숫자가 그대로 섞여 들어가는 것보다 낫다.
+    static func toDisplay(_ rows: [ParsedHolding]) async -> [ParsedHolding] {
+        var out: [ParsedHolding] = []
+        for var r in rows {
+            guard let fx = try? await PriceService.inDisplay(1, from: r.inUSD ? "USD" : "KRW") else { continue }
+            if fx != 1 {
+                r.amountText = String(Int((r.amount * fx).rounded()))
+                r.cost = r.cost.map { ($0 * fx).rounded() }
+                r.gain = r.gain.map { $0 * fx }
+            }
             r.inUSD = false
-            return r
+            out.append(r)
         }
+        return out
     }
 }
 

@@ -21,9 +21,10 @@ enum PriceError: LocalizedError {
     }
 }
 
-// Stateless network layer for live asset valuation. Every method returns a
-// value already converted to KRW so the caller can store it straight into
-// `AssetEntry.amount`.
+// Stateless network layer for live asset valuation. `autoValue` 와 배당은 표기 통화
+// (Currency.current)로 바꾼 값을 돌려주므로 호출부는 그대로 `Asset.amount` 에 넣는다.
+// 시장이 주는 값(원 · 달러)에 환율을 곱하는 곳은 `inDisplay` 하나뿐이고, 환율을 못 받으면
+// 값을 내지 않고 실패한다 — 틀린 숫자를 보여 주느니 직접 입력으로 남긴다.
 enum PriceService {
 
     // 앱 내장 Finnhub 키(미국 주식). 설정에 사용자가 따로 키를 넣지 않아도
@@ -32,7 +33,7 @@ enum PriceService {
     static let defaultFinnhubKey = "d8lbq1pr01qtamgtumogd8lbq1pr01qtamgtump0"
 
     // Unified dispatch used by the asset editor: given a holding's definition,
-    // returns its current value (KRW) and the per-unit price (KRW).
+    // returns its current value and the per-unit price, both in the display currency.
     static func autoValue(assetClass: AssetClass,
                           symbol: String,
                           name: String,
@@ -45,19 +46,17 @@ enum PriceService {
                           dataGoKey: String) async throws -> (amount: Double, unit: Double) {
         switch assetClass {
         case .crypto:
-            let unit = try await cryptoUnitKRW(symbol: symbol)
+            let unit = try await inDisplay(cryptoUnitKRW(symbol: symbol), from: "KRW")
             return (unit * quantity, unit)
         case .stocks, .fund:
             // 주식·ETF: 미국=Finnhub, 국내=Yahoo(키 불필요).
-            if currency == "USD" {
-                let unit = try await usStockUnitKRW(symbol: symbol, finnhubKey: finnhubKey)
-                return (unit * quantity, unit)
-            } else {
-                let unit = try await yahooKRStock(code: symbol).price
-                return (unit * quantity, unit)
-            }
+            let unit = currency == "USD"
+                ? try await inDisplay(usStockUnitUSD(symbol: symbol, finnhubKey: finnhubKey), from: "USD")
+                : try await inDisplay(yahooKRStock(code: symbol).price, from: "KRW")
+            return (unit * quantity, unit)
         case .realEstate:
-            let value = try await apartmentKRW(lawdCd: symbol, aptName: name, date: date, serviceKey: dataGoKey)
+            let value = try await inDisplay(
+                apartmentKRW(lawdCd: symbol, aptName: name, date: date, serviceKey: dataGoKey), from: "KRW")
             return (value, value)
         default:
             throw PriceError.message(String(localized: "이 자산 종류는 자동 시세를 지원하지 않습니다"))
@@ -94,16 +93,29 @@ enum PriceService {
         return price
     }
 
-    // MARK: - 환율 (open.er-api.com, 인증 불필요) USD→KRW
-    static func usdToKrw() async throws -> Double {
+    // MARK: - 환율 (open.er-api.com, 인증 불필요)
+
+    /// 시장이 준 값(`from` 통화)을 표기 통화로. 같은 통화면 그대로 — 네트워크를 타지 않는다.
+    /// 환율표에 두 통화 중 하나라도 없으면 실패한다(어림값을 내지 않는다).
+    static func inDisplay(_ value: Double, from: String) async throws -> Double {
+        let to = Currency.current.code
+        guard from != to else { return value }
+        let rates = try await FXStore.shared.usdRates()
+        guard let f = rates[from], let t = rates[to], f > 0, t > 0 else {
+            throw PriceError.message(String(localized: "환율을 가져오지 못했습니다"))
+        }
+        return value * t / f
+    }
+
+    /// 1달러가 각 통화로 얼마인가. 통화 쌍은 이 표 하나로 구한다(to ÷ from).
+    fileprivate static func fetchUSDRates() async throws -> [String: Double] {
         guard let url = URL(string: "https://open.er-api.com/v6/latest/USD") else { throw PriceError.badURL }
         let result = try await json(url)
         guard let obj = result as? [String: Any],
-              let rates = obj["rates"] as? [String: Any],
-              let krw = rates["KRW"] as? Double else {
+              let rates = obj["rates"] as? [String: Any] else {
             throw PriceError.message(String(localized: "환율을 가져오지 못했습니다"))
         }
-        return krw
+        return rates.compactMapValues { ($0 as? NSNumber)?.doubleValue }
     }
 
     // MARK: - 국내 주식 (Yahoo Finance, 키 불필요) → (KRW 단가, 종목명)
@@ -223,17 +235,19 @@ enum PriceService {
         return divs.values.compactMap { ($0 as? [String: Any])?["amount"] as? Double }.reduce(0, +)
     }
 
-    // 주식·ETF의 예상 연간 주당 배당을 KRW로. 미국은 환율 환산, 국내는 .KS/.KQ.
-    static func annualDividendKRWPerShare(assetClass: AssetClass, symbol: String, currency: String) async throws -> Double {
+    // 주식·ETF의 예상 연간 주당 배당을 표기 통화로. 미국은 달러, 국내(.KS/.KQ)는 원에서 바꾼다.
+    static func annualDividendPerShare(assetClass: AssetClass, symbol: String, currency: String) async throws -> Double {
         let sym = symbol.trimmingCharacters(in: .whitespaces)
         guard !sym.isEmpty, assetClass == .stocks || assetClass == .fund else { return 0 }
         if currency == "USD" {
             let d = try await yahooAnnualDividend(yahooSymbol: sym.uppercased())
-            return d > 0 ? d * (try await usdToKrw()) : 0
+            return d > 0 ? try await inDisplay(d, from: "USD") : 0
         } else {
             let code = krCode(sym)
             for suffix in [".KS", ".KQ"] {
-                if let d = try? await yahooAnnualDividend(yahooSymbol: code + suffix), d > 0 { return d }
+                if let d = try? await yahooAnnualDividend(yahooSymbol: code + suffix), d > 0 {
+                    return try await inDisplay(d, from: "KRW")
+                }
             }
             return 0
         }
@@ -247,8 +261,8 @@ enum PriceService {
         return (meta?["longName"] as? String) ?? (meta?["shortName"] as? String) ?? ""
     }
 
-    // MARK: - 미국 주식 (Finnhub, 키 필요) → KRW per share
-    static func usStockUnitKRW(symbol: String, finnhubKey: String) async throws -> Double {
+    // MARK: - 미국 주식 (Finnhub, 키 필요) → USD per share
+    static func usStockUnitUSD(symbol: String, finnhubKey: String) async throws -> Double {
         // 사용자가 키를 따로 넣지 않으면 앱 내장 기본 키를 쓴다.
         let key = finnhubKey.isEmpty ? defaultFinnhubKey : finnhubKey
         guard !key.isEmpty else { throw PriceError.missingKey(String(localized: "Finnhub(미국주식)")) }
@@ -262,8 +276,7 @@ enum PriceService {
               let usd = obj["c"] as? Double, usd > 0 else {
             throw PriceError.message(String(localized: "'\(sym)' 시세를 찾을 수 없습니다"))
         }
-        let fx = try await usdToKrw()
-        return usd * fx
+        return usd
     }
 
     // MARK: - 국내 주식 (한국투자증권 KIS, 키 필요) → KRW per share
@@ -374,6 +387,19 @@ enum PriceService {
             .trimmingCharacters(in: .whitespaces)
         guard let manWon = Double(amtStr) else { return nil }
         return manWon * 10_000   // 거래금액 단위: 만원
+    }
+}
+
+// 환율표를 잠깐 기억한다 — 종목마다 다시 받지 않게(갱신 한 번에 수십 번 부른다).
+actor FXStore {
+    static let shared = FXStore()
+    private var cached: (rates: [String: Double], at: Date)?
+
+    func usdRates() async throws -> [String: Double] {
+        if let c = cached, Date().timeIntervalSince(c.at) < 600 { return c.rates }
+        let rates = try await PriceService.fetchUSDRates()
+        cached = (rates, Date())
+        return rates
     }
 }
 

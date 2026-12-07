@@ -232,10 +232,10 @@ struct QuarterlyReportView: View {
                     .foregroundStyle(m >= 0 ? Theme.positive : Theme.negative)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text("순자산 \(Fmt.krw(r.startNetWorth))원 → \(Fmt.krw(r.endNetWorth))원")
+            Text("순자산 \(Fmt.money(r.startNetWorth)) → \(Fmt.money(r.endNetWorth))")
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
-            Text("\(r.change >= 0 ? "▲" : "▼") \(Fmt.krw(abs(r.change)))원")
+            Text("\(r.change >= 0 ? "▲" : "▼") \(Fmt.money(abs(r.change)))")
                 .font(.system(.title3, design: .rounded, weight: .bold))
                 .foregroundStyle(r.change >= 0 ? Theme.rise : Theme.fall)
         }
@@ -292,7 +292,7 @@ struct QuarterlyReportView: View {
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
         } trailing: {
-            Text("\(value >= 0 ? "▲" : "▼") \(Fmt.krw(abs(value)))원")
+            Text("\(value >= 0 ? "▲" : "▼") \(Fmt.money(abs(value)))")
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(value >= 0 ? Theme.rise : Theme.fall)
         }

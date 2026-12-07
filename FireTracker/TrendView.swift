@@ -303,7 +303,7 @@ struct TrendView: View {
                     Text(shownIdx == count - 1 ? "현재 순자산" : "\(periodLabelFull(s.date)) 순자산")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
-                    Text("\(s.netWorth < 0 ? "−" : "")\(Fmt.krw(abs(s.netWorth)))원")
+                    Text("\(s.netWorth < 0 ? "−" : "")\(Fmt.money(abs(s.netWorth)))")
                         .font(.system(.title2, design: .rounded, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
@@ -339,7 +339,7 @@ struct TrendView: View {
                     .cornerRadius(3)
                     // 차트 읽기: 순번 대신 기간 이름과 원 단위 금액.
                     .accessibilityLabel(periodLabelFull(item.point.date))
-                    .accessibilityValue("자산 \(Fmt.krw(item.point.grossAssets))원")
+                    .accessibilityValue("자산 \(Fmt.money(item.point.grossAssets))")
                     BarMark(
                         x: .value("기간", item.idx),
                         yStart: .value("기준", 0.0),
@@ -349,7 +349,7 @@ struct TrendView: View {
                     .foregroundStyle(Theme.textSecond.opacity(0.3))
                     .cornerRadius(3)
                     .accessibilityLabel(periodLabelFull(item.point.date))
-                    .accessibilityValue("부채 \(Fmt.krw(item.point.debt))원")
+                    .accessibilityValue("부채 \(Fmt.money(item.point.debt))")
                 }
                 RuleMark(y: .value("0", 0.0))
                     .foregroundStyle(Theme.hairline)
@@ -362,7 +362,7 @@ struct TrendView: View {
                     .interpolationMethod(.catmullRom)
                     .lineStyle(StrokeStyle(lineWidth: 2.5))
                     .accessibilityLabel(periodLabelFull(item.point.date))
-                    .accessibilityValue("순자산 \((item.point.netWorth < 0 ? "−" : "") + Fmt.krw(abs(item.point.netWorth)))원")
+                    .accessibilityValue("순자산 \((item.point.netWorth < 0 ? "−" : "") + Fmt.money(abs(item.point.netWorth)))")
                     PointMark(
                         x: .value("기간", item.idx),
                         y: .value("순자산", item.point.netWorth)
@@ -553,7 +553,7 @@ struct TrendView: View {
 
     // 주식 시세처럼 ▲빨강/▼파랑 — 표시값이 오르면 ▲, 내리면 ▼.
     private func arrowText(_ change: Double) -> Text {
-        Text("\(change > 0 ? "▲" : "▼") \(Fmt.krw(abs(change)))")
+        Text("\(change > 0 ? "▲" : "▼") \(Fmt.short(abs(change)))")
             .foregroundStyle(change > 0 ? Theme.rise : Theme.fall)
     }
 
@@ -597,7 +597,7 @@ struct TrendView: View {
                             arrowText(it.net)
                                 .font(.system(.caption2, design: .rounded).weight(.semibold))
                                 .lineLimit(1)
-                            Text("\(it.current < 0 ? "−" : "")\(Fmt.krw(abs(it.current)))원")
+                            Text("\(it.current < 0 ? "−" : "")\(Fmt.money(abs(it.current)))")
                                 .font(.system(.caption, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                                 .frame(minWidth: 76, alignment: .trailing)
@@ -621,13 +621,13 @@ struct TrendView: View {
     // 자산·부채·변화를 이어붙인 한 줄 요약 — 조각별 Text로 두면 금액이 길 때
     // 각 조각이 제멋대로 줄바꿈돼 못나 보인다. 한 Text로 잇고 넘치면 축소.
     private func headerSummaryLine(_ s: TrendPoint, prev: TrendPoint?) -> Text {
-        var t = Text("자산 \(Fmt.krw(s.grossAssets))")
-        if s.debt > 0 { t = t + Text(" · 부채 −\(Fmt.krw(s.debt))") }
+        var t = Text("자산 \(Fmt.short(s.grossAssets))")
+        if s.debt > 0 { t = t + Text(" · 부채 −\(Fmt.short(s.debt))") }
         if let prev {
             let d = s.netWorth - prev.netWorth
             if abs(d) >= 1 {
                 t = t + Text(" · ")
-                    + Text("\(d > 0 ? "▲" : "▼") \(Fmt.krw(abs(d)))")
+                    + Text("\(d > 0 ? "▲" : "▼") \(Fmt.short(abs(d)))")
                         .fontWeight(.semibold)
                         .foregroundStyle(d > 0 ? Theme.rise : Theme.fall)
             }
@@ -636,11 +636,11 @@ struct TrendView: View {
     }
 
     private func thisMonthSummaryLine(_ s: TrendPoint) -> Text {
-        var t = Text("순자산 \(s.netWorth < 0 ? "−" : "")\(Fmt.krw(abs(s.netWorth)))")
+        var t = Text("순자산 \(s.netWorth < 0 ? "−" : "")\(Fmt.short(abs(s.netWorth)))")
             .foregroundStyle(Theme.accentText)
-        t = t + Text("  자산 \(Fmt.krw(s.grossAssets))").foregroundStyle(Theme.positive)
+        t = t + Text("  자산 \(Fmt.short(s.grossAssets))").foregroundStyle(Theme.positive)
         if s.debt > 0 {
-            t = t + Text("  부채 −\(Fmt.krw(s.debt))").foregroundStyle(Theme.textSecond)
+            t = t + Text("  부채 −\(Fmt.short(s.debt))").foregroundStyle(Theme.textSecond)
         }
         return t
     }
@@ -708,7 +708,7 @@ struct TrendView: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text("\(periodLabelFull(s.date))")
                             .font(.caption2).foregroundStyle(Theme.textSecond)
-                        Text("월 \(Fmt.krw(s.monthlyPassiveIncome))원")
+                        Text("월 \(Fmt.money(s.monthlyPassiveIncome))")
                             .font(.system(.subheadline, design: .rounded).weight(.bold))
                             .foregroundStyle(Theme.positive)
                             .contentTransition(.numericText())
@@ -770,7 +770,7 @@ struct TrendView: View {
             AxisGridLine().foregroundStyle(Theme.hairline)
             AxisValueLabel {
                 if let v = value.as(Double.self) {
-                    Text("\(Fmt.krw(v))원").font(.caption2).foregroundStyle(Theme.textSecond)
+                    Text(Fmt.money(v)).font(.caption2).foregroundStyle(Theme.textSecond)
                 }
             }
         }
@@ -832,7 +832,7 @@ struct TrendView: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(periodLabelFull(s.date))
                             .font(.caption2).foregroundStyle(Theme.textSecond)
-                        Text("순자산 \(Fmt.krw(s.netWorth))원")
+                        Text("순자산 \(Fmt.money(s.netWorth))")
                             .font(.system(.subheadline, design: .rounded).weight(.bold))
                             .foregroundStyle(Theme.accentText)
                             .lineLimit(1)
@@ -853,7 +853,7 @@ struct TrendView: View {
                                 HStack(spacing: 4) {
                                     Circle().fill(Color(hexCode: item.0.colorHex)).frame(width: 7, height: 7)
                                     Text(item.0.label).font(.caption2).foregroundStyle(Theme.textSecond)
-                                    Text("\(Fmt.krw(item.1))원").font(.caption2.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                                    Text(Fmt.money(item.1)).font(.caption2.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                                 }
                                 .padding(.horizontal, 8).padding(.vertical, 5)
                                 .background(Theme.surfaceHigh)

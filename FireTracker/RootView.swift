@@ -51,10 +51,15 @@ struct RootView: View {
         return h.finalize()
     }
 
+    /// 설정의 표기 통화. 설정이 아직 없으면(첫 프레임) 지난번 통화 그대로.
+    private var currency: Currency { settingsList.first?.currency ?? Currency.current }
+
     var body: some View {
         // 금액 표기 모드를 전역 포매터에 반영. 이 값을 읽으므로 토글이 바뀌면
         // RootView가 다시 그려지고, 그 안에서 만들어진 모든 탭도 새 표기로 갱신된다.
         let _ = (Fmt.numbersOnly = amountNumbersOnly)
+        // 표기 통화도 같다 — 설정(iCloud 로 내려온 것 포함)이 원본이고 포매터는 그것을 따른다.
+        let _ = (Currency.current = currency)
         AppLockGate {
             VStack(spacing: 0) {
             if showDemoBanner {
@@ -76,7 +81,7 @@ struct RootView: View {
             // 아이폰 듀오를 펴면 왼쪽(세로면 아래)에 이 탭, 오른쪽(위)에 대시보드가 선다.
             // 접혀 있거나 보통 아이폰이면 `FoldTab` 은 이 탭만 그린다. 지금 화면 그대로.
             FoldTab { AssetsView() }
-                .tabItem { Label("자산", systemImage: "wonsign.circle.fill") }
+                .tabItem { Label("자산", systemImage: currency.coinIcon + ".fill") }
                 .tag(1)
 
             FoldTab { TrendView() }
@@ -91,6 +96,8 @@ struct RootView: View {
                 .tabItem { Label("설정", systemImage: "gearshape.fill") }
                 .tag(4)
         }
+        // 통화가 바뀌면 모든 탭을 새로 그린다 — 금액 글은 뷰의 입력이 아니라 전역 포매터에서 나오므로.
+        .id(currency.code)
         .tint(Theme.accentText)
         // 펴면 시스템 탭바 대신 고르는 쪽 판 바닥에 막대가 선다. 대시보드는 늘 오른쪽 판에 있다.
         // 맥은 접히지 않으니 창 위 탭 그대로.
@@ -130,6 +137,13 @@ struct RootView: View {
                 )
                 updateUsageMetrics()
                 publishSummary()
+            }
+        }
+        // 통화를 바꿨다 — 기억해 둔 시세는 옛 통화의 값이라 지우고, 자동 시세 종목을 새 통화로 다시 받는다.
+        .onChange(of: currency.code) { _, _ in
+            SellWatch.forgetPrices(assets)
+            Task {
+                await refresher.refresh(assets: assets, settings: settingsList.first ?? FireSettings(), context: context)
             }
         }
         // 목표가 바뀌어도 위젯·알림 문구를 새 숫자로.
@@ -507,7 +521,7 @@ extension FoldTab where Choose == EmptyView {
     /// 펼쳤을 때 고르는 쪽 판 바닥에 서는 칸. 대시보드(0)는 늘 오른쪽 판에 있으므로 빠진다.
     @MainActor static var items: [FoldTabBar<Int>.Item] {
         [
-            .init(value: AppRouter.Tab.assets, title: String(localized: "자산"), symbol: "wonsign.circle.fill"),
+            .init(value: AppRouter.Tab.assets, title: String(localized: "자산"), symbol: Currency.current.coinIcon + ".fill"),
             .init(value: AppRouter.Tab.journey, title: String(localized: "여정"), symbol: "chart.xyaxis.line"),
             .init(value: AppRouter.Tab.calc, title: String(localized: "계산"), symbol: "plus.forwardslash.minus"),
             .init(value: AppRouter.Tab.settings, title: String(localized: "설정"), symbol: "gearshape.fill"),

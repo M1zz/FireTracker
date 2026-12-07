@@ -19,7 +19,7 @@ struct TimeSimSection: View {
 
     // 구매력 탭(WageSimSection)에 적어 둔 월급 기록 — 여기서 그대로 읽어 쓴다.
     @AppStorage("sim.wage.entries")      private var wageEntriesJSON = ""
-    @AppStorage("sim.wage.country")      private var wageCountry = "KR"
+    @AppStorage("sim.wage.country")      private var wageCountry = CPIData.homeCode
 
     // 시급
     @AppStorage("sim.time.netMonthly")   private var netMonthly = ""
@@ -86,7 +86,8 @@ struct TimeSimSection: View {
     // 구매력 탭 기록 중 가장 최근 해의 월급. 그쪽은 나라별 통화라
     // 원화 계산과 섞이지 않게 한국 기록일 때만 가져온다.
     private var latestWageRecord: (year: Int, monthly: Double)? {
-        guard wageCountry == "KR" else { return nil }
+        // 같은 돈일 때만 가져온다 — 다른 나라 통화의 월급을 그대로 섞지 않는다.
+        guard CPIData.country(wageCountry).currencyCode == Currency.current.code else { return nil }
         guard let data = wageEntriesJSON.data(using: .utf8),
               let list = try? JSONDecoder().decode([WageRecord].self, from: data),
               let last = list.filter({ $0.monthly > 0 }).max(by: { $0.year < $1.year })
@@ -240,12 +241,14 @@ struct TimeSimSection: View {
                                      set: { netMonthly = String(Int($0.rounded())) })
         let marginal = Binding<Double>(get: { marginalWage },
                                        set: { marginalText = String(Int($0.rounded())) })
+        let c = Currency.current
         return [
-            SimLever(id: String(localized: "세후 월소득"), value: income, range: SimLever.fit(0...20_000_000, income.wrappedValue),
-                     step: 100_000, text: String(localized: "월 \(tvWon(monthlyIncome))"), unit: 10_000, unitLabel: String(localized: "만원")),
+            SimLever(id: String(localized: "세후 월소득"), value: income, range: SimLever.fit(c.sized(0...20_000_000), income.wrappedValue),
+                     step: c.sized(100_000), text: String(localized: "월 \(tvWon(monthlyIncome))"),
+                     unit: SimLever.moneyUnit.size, unitLabel: SimLever.moneyUnit.label),
             .count(String(localized: "주 투입시간"), $weeklyHours, 10...100, prefix: String(localized: "주 "), suffix: String(localized: "시간")),
-            SimLever(id: String(localized: "한계 시급"), value: marginal, range: SimLever.fit(0...300_000, marginal.wrappedValue),
-                     step: 1_000, text: tvWon(marginalWage), unitLabel: String(localized: "원")),
+            SimLever(id: String(localized: "한계 시급"), value: marginal, range: SimLever.fit(c.sized(0...300_000), marginal.wrappedValue),
+                     step: c.sized(1_000), text: tvWon(marginalWage), unitLabel: Fmt.unit),
             .percent(String(localized: "자산수익률 r"), $returnPct, 0...15, step: 0.5),
             .percent(String(localized: "시급성장률 g"), $growthPct, 0...30, step: 0.5),
             .percent(String(localized: "성장 둔화"), $decayPct, 0...30, step: 1, prefix: "", suffix: String(localized: "%/년")),
@@ -268,7 +271,7 @@ struct TimeSimSection: View {
         if let r = latestWageRecord {
             return String(localized: "구매력 탭에 적어 둔 \(r.year)년 월급 \(tvWon(r.monthly))을 쓰고 있어요. 근로시간만 넣으면 시급이 나와요.")
         }
-        if wageCountry != "KR" {
+        if wageCountry != "KR", Currency.current.isKRW {
             let c = CPIData.country(wageCountry)
             return String(localized: "구매력 탭 기록이 \(c.flag) \(c.name) 통화라 원화 계산과 섞이지 않게 가져오지 않았어요. 여기 직접 적어 주세요.")
         }
@@ -331,8 +334,8 @@ struct TimeSimSection: View {
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
-            tvRow(String(localized: "번 시급"), $earnWageText, suffix: String(localized: "원"), money: true,
-                  placeholder: Fmt.won(marginalWage))
+            tvRow(String(localized: "번 시급"), $earnWageText, suffix: Fmt.unit, money: true,
+                  placeholder: Fmt.full(marginalWage))
 
             Divider().overlay(Theme.hairline)
 
@@ -400,7 +403,7 @@ struct TimeSimSection: View {
                     .multilineTextAlignment(.trailing)
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
-                Text("원 →")
+                Text("\(Fmt.unit) →")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
                 TextField("0", text: hoursBinding(idx).asciiNumber)
@@ -452,14 +455,18 @@ struct TimeSimSection: View {
         }
     }
 
-    private static let presets: [(name: String, cost: Double, hours: Double, cycle: Cycle)] = [
-        (String(localized: "가사도우미"), 100_000, 4, .weekly),
-        (String(localized: "배달·밀키트"), 15_000, 1, .daily),
-        (String(localized: "택시"), 12_000, 0.5, .daily),
-        (String(localized: "세탁 서비스"), 30_000, 2, .weekly),
-        (String(localized: "식기세척기·로봇청소기"), 50_000, 10, .monthly),
-        (String(localized: "직접 입력"), 0, 0, .monthly),
-    ]
+    // 금액은 원화 크기로 적고 표기 통화의 크기로 바꿔 낸다(10만원 → 100달러).
+    private static var presets: [(name: String, cost: Double, hours: Double, cycle: Cycle)] {
+        let c = Currency.current
+        return [
+            (String(localized: "가사도우미"), c.sized(100_000), 4, .weekly),
+            (String(localized: "배달·밀키트"), c.sized(15_000), 1, .daily),
+            (String(localized: "택시"), c.sized(12_000), 0.5, .daily),
+            (String(localized: "세탁 서비스"), c.sized(30_000), 2, .weekly),
+            (String(localized: "식기세척기·로봇청소기"), c.sized(50_000), 10, .monthly),
+            (String(localized: "직접 입력"), 0, 0, .monthly),
+        ]
+    }
 
     // 네 가지 하루 — 밀도만 보면 놓치는 것을 순증이 잡아낸다.
     private var scenarioChips: some View {
@@ -486,22 +493,25 @@ struct TimeSimSection: View {
         }
     }
 
-    private static let scenarios: [(label: String, earn: Double, buys: () -> [TimeBuy])] = [
+    private static var scenarios: [(label: String, earn: Double, buys: () -> [TimeBuy])] {
+        let c = Currency.current
+        return [
         // 24시간을 전부 팔았지만 산 시간은 없다 → 밀도 1.0, 순증 0.
-        (String(localized: "A 24시간 다 판 날"), 10_000, { [] }),
+        (String(localized: "A 24시간 다 판 날"), c.sized(10_000), { [] }),
         // 번 만큼 그대로 되샀다 → 밀도 2.0이지만 순증은 0. 두께는 빌려온 것.
-        (String(localized: "B 번 만큼 되산 날"), 10_000, {
-            [TimeBuy(name: String(localized: "산 시간"), cost: 240_000, hours: 24, cycle: .daily)]
+        (String(localized: "B 번 만큼 되산 날"), c.sized(10_000), {
+            [TimeBuy(name: String(localized: "산 시간"), cost: c.sized(240_000), hours: 24, cycle: .daily)]
         }),
         // 내 시급보다 훨씬 싸게 샀다 → 순증 +4.1시간.
-        (String(localized: "C 싸게 산 날"), 100_000, {
-            [TimeBuy(name: String(localized: "산 시간"), cost: 90_000, hours: 5, cycle: .daily)]
+        (String(localized: "C 싸게 산 날"), c.sized(100_000), {
+            [TimeBuy(name: String(localized: "산 시간"), cost: c.sized(90_000), hours: 5, cycle: .daily)]
         }),
         // 내 시급보다 비싼 시간을 샀다 → 밀도는 올라도 순증 −3.2시간.
-        (String(localized: "D 비싸게 산 날"), 15_000, {
-            [TimeBuy(name: String(localized: "산 시간"), cost: 70_000, hours: 1.5, cycle: .daily)]
+        (String(localized: "D 비싸게 산 날"), c.sized(15_000), {
+            [TimeBuy(name: String(localized: "산 시간"), cost: c.sized(70_000), hours: 1.5, cycle: .daily)]
         }),
-    ]
+        ]
+    }
 
     private var densityResult: some View {
         let gain = netGain
@@ -599,7 +609,7 @@ struct TimeSimSection: View {
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .top, spacing: 10) {
-                tvStat(String(localized: "FIRE 시급"), tvWon(fireWage), sub: String(localized: "자산 \(Fmt.krw(netWorth))원 기준"),
+                tvStat(String(localized: "FIRE 시급"), tvWon(fireWage), sub: String(localized: "자산 \(Fmt.money(netWorth)) 기준"),
                        tint: Theme.positive)
                 tvStat(String(localized: "월 자산수익"), tvWon(monthlyAssetIncome), sub: String(localized: "연 \(Fmt.percent(annualReturn)) 가정"))
                 tvStat(String(localized: "살 수 있는 시간"), hoursFromAssets > 0 ? String(localized: "월 \(tvHours(hoursFromAssets))") : "—",
@@ -908,7 +918,7 @@ struct TimeSimSection: View {
             }
             // 큰 금액은 콤마만으론 안 읽혀서 한글 단위를 아래에 붙인다.
             if money, !Fmt.numbersOnly, let v = Double(text.wrappedValue), v > 0 {
-                Text("= \(Fmt.krw(v))원")
+                Text("= \(Fmt.money(v))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
             }
@@ -975,9 +985,9 @@ private func tvNum(_ s: String, _ fallback: Double = 0) -> Double {
 // 시급은 만원 단위로 자르면 18,462원이 '1만원'이 돼 버린다.
 // 100만원 미만은 원 단위로 정확히, 그 위는 앱 표기(억·만)를 따른다.
 private func tvWon(_ v: Double) -> String {
-    guard v.isFinite else { return String(localized: "0원") }
-    if abs(v) < 1_000_000 { return String(localized: "\(Int(v.rounded()).formatted())원") }
-    return Fmt.wonKo(v)
+    guard v.isFinite else { return Fmt.moneyFull(0) }
+    if abs(Currency.current.wonSized(v)) < 1_000_000 { return Fmt.moneyFull(v) }
+    return Fmt.money(v)
 }
 
 // 3.17 → "3.2시간", 24 → "24시간".

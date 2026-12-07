@@ -65,7 +65,8 @@ enum ProTier: Int, CaseIterable, Comparable, Identifiable {
         return self == .pro ? base + [ProAccess.upgradeID, ProAccess.graduateID] : base
     }
 
-    var features: [ProFeature] { ProFeature.allCases.filter { $0.tier == self } }
+    /// 이 칸이 여는 기능 — 지금 통화에서 쓸 수 있는 것만(가려진 기능을 팔지 않는다).
+    var features: [ProFeature] { ProFeature.allCases.filter { $0.tier == self && $0.isOffered } }
 
     private var slug: String { self == .plus ? "plus" : "pro" }
 }
@@ -102,6 +103,14 @@ enum ProFeature: String, CaseIterable, Identifiable, LeeoProFeature {
     case screenshotImport = "assets.screenshotImport"
 
     var id: String { rawValue }
+
+    /// 한국 제도 · 국내 증권사를 전제로 한 기능은 원화를 고른 사람에게만 있다(Currency.koreanRules).
+    var isOffered: Bool {
+        switch self {
+        case .futurePreview, .valueRuler, .screenshotImport: return Currency.koreanRules
+        default: return true
+        }
+    }
 
     /// 이 기능을 여는 가장 낮은 칸.
     var tier: ProTier {

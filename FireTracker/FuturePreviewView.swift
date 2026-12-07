@@ -271,7 +271,7 @@ struct FuturePreviewView: View {
             Text(c.quitAge <= c.currentAge ? LocalizedStringKey("오늘 회사를 그만둔다면") : LocalizedStringKey("회사를 그만두는 날"))
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
-            Text("그날 굴릴 수 있는 돈 \(Fmt.krw(c.investableAt(age: c.quitAge)))원 (오늘 돈 기준)")
+            Text("그날 굴릴 수 있는 돈 \(Fmt.money(c.investableAt(age: c.quitAge))) (오늘 돈 기준)")
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
             realQuitNote(c)
@@ -319,7 +319,7 @@ struct FuturePreviewView: View {
         } label: {
             VStack(alignment: .leading, spacing: 12) {
                 cardTitle("매달 나가는 돈", trailing: true)
-                Text("\(Fmt.krw(c.monthlySpend + costs.monthlyFixed))원")
+                Text(Fmt.money(c.monthlySpend + costs.monthlyFixed))
                     .font(.system(.title, design: .rounded, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                 lineItem(String(localized: "생활비"), c.monthlySpend)
@@ -397,7 +397,7 @@ struct FuturePreviewView: View {
                     }
                 }
                 if saved > 0 {
-                    Text("필요할 때 연금부터 한꺼번에 꺼내는 것보다 세금이 \(Fmt.krw(saved))원 줄어요.")
+                    Text("필요할 때 연금부터 한꺼번에 꺼내는 것보다 세금이 \(Fmt.money(saved)) 줄어요.")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.positive)
                         .fixedSize(horizontal: false, vertical: true)
@@ -460,10 +460,10 @@ struct FuturePreviewView: View {
     private func unemploymentCard(_ costs: PostQuitCosts) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             cardTitle("실업급여", trailing: false)
-            Text("\(Fmt.krw(costs.unemploymentTotal))원")
+            Text(Fmt.money(costs.unemploymentTotal))
                 .font(.system(.title2, design: .rounded, weight: .bold))
                 .foregroundStyle(Theme.positive)
-            Text("하루 \(Fmt.won(costs.unemploymentDaily))원 × \(costs.unemploymentDays)일. 비자발적 퇴사일 때만 받을 수 있어요.")
+            Text("하루 \(Fmt.moneyFull(costs.unemploymentDaily)) × \(costs.unemploymentDays)일. 비자발적 퇴사일 때만 받을 수 있어요.")
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
@@ -502,7 +502,7 @@ struct FuturePreviewView: View {
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
         } trailing: {
-            Text("\(Fmt.krw(value))원")
+            Text(Fmt.money(value))
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
         }
@@ -552,7 +552,7 @@ struct SurvivalChart: View {
             AxisMarks(position: .leading) { v in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let d = v.as(Double.self) { Text(Fmt.krw(d)).font(.body) }
+                    if let d = v.as(Double.self) { Text(Fmt.short(d)).font(.body) }
                 }
             }
         }
@@ -580,22 +580,22 @@ struct FutureMoneyRow: View {
                 .font(.body)
                 .foregroundStyle(Theme.textPrimary)
             HStack {
-                TextField(placeholder > 0 ? Fmt.won(placeholder) : "0",
+                TextField(placeholder > 0 ? Fmt.full(placeholder) : "0",
                           value: $value, format: .number.grouping(.automatic))
                     .keyboardType(.numberPad)
                     .font(.system(.body, design: .rounded).weight(.semibold))
-                    .fixedSize()   // '원' 이 금액 바로 옆에 붙게
-                Text("원")
+                    .fixedSize()   // 단위가 금액 바로 옆에 붙게
+                Text(Fmt.unit)
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 Spacer(minLength: 0)
             }
             if value > 0 {
-                Text("= \(Fmt.krw(value))원")
+                Text("= \(Fmt.money(value))")
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else if placeholder > 0 {
-                Text("비워 두면 자산에서 추정한 \(Fmt.krw(placeholder))원을 써요")
+                Text("비워 두면 자산에서 추정한 \(Fmt.money(placeholder))을 써요")
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
@@ -738,7 +738,7 @@ struct PostQuitCostView: View {
             } header: {
                 Text("건강보험료 (한 달, 장기요양 포함)")
             } footer: {
-                Text("지역가입자 = 소득 \(Fmt.krw(costs.regional.incomeMonthly))원 × 7.19% + 재산 \(Int(costs.regional.propertyScore))점 × 211.5원. 임의계속가입은 퇴사 후 첫 지역 고지서 납부기한에서 2개월 안에 신청해야 해요.")
+                Text("지역가입자 = 소득 \(Fmt.money(costs.regional.incomeMonthly)) × 7.19% + 재산 \(Int(costs.regional.propertyScore))점 × 211.5원. 임의계속가입은 퇴사 후 첫 지역 고지서 납부기한에서 2개월 안에 신청해야 해요.")
                     .font(.body)
             }
 
@@ -776,7 +776,7 @@ struct PostQuitCostView: View {
                 .tint(Theme.accent)
                 if model.profile.voluntaryPension {
                     FutureMoneyRow(label: "기준소득월액", value: $model.profile.voluntaryBaseIncome)
-                    Text("한 달 \(Fmt.krw(costs.voluntaryPensionMonthly))원 (\(Fmt.year(c.quitYear))년 보험료율 기준)")
+                    Text("한 달 \(Fmt.money(costs.voluntaryPensionMonthly)) (\(Fmt.year(c.quitYear))년 보험료율 기준)")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -799,7 +799,7 @@ struct PostQuitCostView: View {
                     FutureMoneyRow(label: "퇴사 전 3개월 평균임금 (하루)", value: $model.profile.averageDailyWage,
                                    placeholder: eff.averageDailyWage)
                     Text(costs.unemploymentTotal > 0
-                         ? LocalizedStringKey("하루 \(Fmt.won(costs.unemploymentDaily))원 × \(costs.unemploymentDays)일 = \(Fmt.krw(costs.unemploymentTotal))원")
+                         ? LocalizedStringKey("하루 \(Fmt.moneyFull(costs.unemploymentDaily)) × \(costs.unemploymentDays)일 = \(Fmt.money(costs.unemploymentTotal))")
                          : LocalizedStringKey("고용보험 가입 기간이 180일 이상이어야 받을 수 있어요."))
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
@@ -827,7 +827,7 @@ struct PostQuitCostView: View {
                     .foregroundStyle(Theme.positive)
             }
             Spacer()
-            Text("\(Fmt.krw(value))원")
+            Text(Fmt.money(value))
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(best ? Theme.positive : Theme.textPrimary)
         }
@@ -866,7 +866,7 @@ struct SurvivalDetailView: View {
                     Text("어떻게 계산했나")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    Text("지금 굴릴 수 있는 돈 \(Fmt.krw(c.investable))원에서 시작해, 퇴사 전엔 해마다 \(Fmt.krw(c.monthlySavings * 12))원을 모으고, 퇴사 후엔 해마다 \(Fmt.krw(c.annualSpendAfterQuit))원을 써요. 해마다 수익률이 평균 \(Fmt.trimNumber(model.profile.realReturnPct))%, 출렁임 \(Fmt.trimNumber(model.profile.volatilityPct))%로 무작위로 정해지는 2,000가지 인생을 돌려, 끝까지 돈이 남은 비율을 셌어요.")
+                    Text("지금 굴릴 수 있는 돈 \(Fmt.money(c.investable))에서 시작해, 퇴사 전엔 해마다 \(Fmt.money(c.monthlySavings * 12))을 모으고, 퇴사 후엔 해마다 \(Fmt.money(c.annualSpendAfterQuit))을 써요. 해마다 수익률이 평균 \(Fmt.trimNumber(model.profile.realReturnPct))%, 출렁임 \(Fmt.trimNumber(model.profile.volatilityPct))%로 무작위로 정해지는 2,000가지 인생을 돌려, 끝까지 돈이 남은 비율을 셌어요.")
                         .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
@@ -946,12 +946,12 @@ struct WithdrawalDetailView: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
-                Text("\(Fmt.krw(plan.totalTax))원")
+                Text(Fmt.money(plan.totalTax))
                     .font(.system(.body, design: .rounded).weight(.bold))
                     .foregroundStyle(highlight ? Theme.positive : Theme.textPrimary)
             }
             Text(plan.depletionAge.map { String(localized: "\($0)세에 돈이 바닥나요") }
-                 ?? String(localized: "끝까지 버텨요 · 남는 돈 \(Fmt.krw(plan.years.last?.remaining ?? 0))원"))
+                 ?? String(localized: "끝까지 버텨요 · 남는 돈 \(Fmt.money(plan.years.last?.remaining ?? 0))"))
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
@@ -999,7 +999,7 @@ struct WithdrawalChart: View {
             AxisMarks(position: .leading) { v in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let d = v.as(Double.self) { Text(Fmt.krw(d)).font(.body) }
+                    if let d = v.as(Double.self) { Text(Fmt.short(d)).font(.body) }
                 }
             }
         }
@@ -1059,7 +1059,7 @@ struct ScenarioCompareView: View {
                                     .font(.system(.title3, design: .rounded, weight: .bold))
                                     .foregroundStyle(survivalColor(r.success))
                             }
-                            Text("\(r.quitAge)세 퇴사 · 그때 \(Fmt.krw(r.assetsAtQuit))원")
+                            Text("\(r.quitAge)세 퇴사 · 그때 \(Fmt.money(r.assetsAtQuit))")
                                 .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                             if let bad = r.badDepletion {

@@ -21,6 +21,8 @@ struct CPICountry: Identifiable, Hashable {
     let values: [Double]      // 2020년 = 100
 
     var id: String { code }
+    /// 그 나라의 통화(KR → KRW). 표기 통화와 같은 돈인지 견줄 때 쓴다.
+    var currencyCode: String? { Locale(identifier: "en_\(code)").currency?.identifier }
     var lastYear: Int { firstYear + values.count - 1 }
 
     // 표 밖의 연도는 가장 가까운 끝값으로 클램프한다(아직 확정 안 난 올해 포함).
@@ -38,7 +40,7 @@ struct CPICountry: Identifiable, Hashable {
 
     // 그 나라 통화로 금액 표기. 한국은 앱 공통 표기(억/만원)를 그대로 쓴다.
     func money(_ value: Double) -> String {
-        if code == "KR" { return Fmt.wonKo(value) }
+        if code == "KR" { return Fmt.money(value, in: .krw) }
         guard value.isFinite else { return symbol }
         let n = Int(value.rounded()).formatted()
         return symbolLeading ? "\(symbol)\(n)" : "\(n)\(symbol)"
@@ -46,6 +48,11 @@ struct CPICountry: Identifiable, Hashable {
 }
 
 enum CPIData {
+    /// 구매력 계산이 처음 고르는 나라 — 표기 통화를 쓰는 나라(원화 → 한국). 표에 없으면 한국.
+    static var homeCode: String {
+        all.first { $0.currencyCode == Currency.current.code }?.code ?? "KR"
+    }
+
     static let baseYear = 2020
     static let sourceUpdated = "2026-07-13"
 

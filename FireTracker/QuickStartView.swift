@@ -9,8 +9,9 @@
 //  숫자가 내 것이 아니었다. 앱 이름이 약속하는 답을 먼저 주고, 자세히 적는 건 그다음.
 //
 //  질문은 두 장으로 나눠 묻는다 — 나(생활비 · 나이) → 돈(순자산 · 매달 모으는 돈) → 답.
-//  첫 실행 온보딩도 이 화면 그대로다(`firstRun`): 앞에 "내 퇴사일은 언제일까?" 한 장이 붙고,
-//  닫기 대신 건너뛰기가 서고, 답이 나오면 그 숫자가 곧 내 첫 데이터다(RootView 가 띄운다).
+//  첫 실행 온보딩도 이 화면 그대로다(`firstRun`): 앞에 "내 퇴사일은 언제일까?" 한 장과
+//  통화를 고르는 한 장이 붙고(돈을 묻기 전에 단위부터), 닫기 대신 건너뛰기가 서고,
+//  답이 나오면 그 숫자가 곧 내 첫 데이터다(RootView 가 띄운다).
 //
 
 import SwiftUI
@@ -29,6 +30,8 @@ struct QuickStartView: View {
     @AppStorage(Onboarding.seenKey) private var hasSeenOnboarding = false
 
     @State private var step: Step
+    /// 첫 실행에서 고르는 표기 통화 — 기기 지역의 통화를 미리 골라 둔다.
+    @State private var currency = Currency.ofDevice
     @State private var monthlyLiving = ""
     @State private var age = ""
     @State private var retireAge = ""
@@ -37,7 +40,7 @@ struct QuickStartView: View {
     @State private var result: FireOutlook?
     @State private var reminderOn = MonthlyReminder.isEnabled
 
-    private enum Step: Int { case intro, me, money }
+    private enum Step: Int { case intro, currency, me, money }
 
     init(firstRun: Bool = false) {
         self.firstRun = firstRun
@@ -59,6 +62,7 @@ struct QuickStartView: View {
                 } else {
                     switch step {
                     case .intro: intro
+                    case .currency: currencyForm
                     case .me: meForm
                     case .money: moneyForm
                     }
@@ -122,7 +126,7 @@ struct QuickStartView: View {
                     .foregroundStyle(Theme.textSecond)
                     .multilineTextAlignment(.center)
 
-                primaryButton("시작하기") { go(.me) }
+                primaryButton("시작하기") { go(.currency) }
                     .padding(.top, 16)
             }
             .frame(maxWidth: 480)
@@ -132,15 +136,46 @@ struct QuickStartView: View {
         .scrollIndicators(.hidden)
     }
 
+    // MARK: 통화 (첫 실행에만) — 돈을 묻기 전에 단위부터
+
+    private var currencyForm: some View {
+        Form {
+            header("어떤 통화로 볼까요?", at: .currency,
+                   note: "금액을 적고 볼 때 쓰는 단위예요. 설정에서 언제든 바꿀 수 있어요.")
+
+            Section {
+                Picker(selection: $currency) {
+                    ForEach(Currency.all) { c in
+                        Text(verbatim: c.label).tag(c)
+                    }
+                } label: {
+                    Text("통화")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                .tint(Theme.accentText)
+            }
+
+            Section {
+                primaryButton("다음") {
+                    settings.use(currency)
+                    go(.me)
+                }
+                .listRowBackground(Color.clear)
+            }
+        }
+        .scrollContentBackground(.hidden)
+    }
+
     // MARK: 질문 — 나
 
     private var meForm: some View {
         Form {
-            header("언제 그만둘 수 있을까요?", step: 1,
+            header("언제 그만둘 수 있을까요?", at: .me,
                    note: firstRun ? nil : "대략적인 숫자면 충분해요. 나중에 언제든 고칠 수 있어요.")
 
             Section {
-                moneyField(String(localized: "은퇴 후 한 달 생활비"), hint: "3,000,000", text: $monthlyLiving)
+                moneyField(String(localized: "은퇴 후 한 달 생활비"), hint: 3_000_000, text: $monthlyLiving)
             } footer: {
                 Text("일을 그만둔 뒤 매달 쓰고 싶은 돈이에요. 지금 생활비를 떠올리면 쉬워요.")
             }
@@ -154,6 +189,13 @@ struct QuickStartView: View {
                 primaryButton("다음") { go(.money) }
                     .disabled(!canSubmit)
                     .listRowBackground(Color.clear)
+                if firstRun {
+                    Button("이전") { go(.currency) }
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textSecond)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
+                }
             }
         }
         .scrollContentBackground(.hidden)
@@ -164,13 +206,13 @@ struct QuickStartView: View {
 
     private var moneyForm: some View {
         Form {
-            header("얼마나 모으고 있나요?", step: 2)
+            header("얼마나 모으고 있나요?", at: .money)
 
             Section {
                 if asksNetWorth {
-                    moneyField(String(localized: "지금 순자산 (대략)"), hint: "50,000,000", text: $netWorth)
+                    moneyField(String(localized: "지금 순자산 (대략)"), hint: 50_000_000, text: $netWorth)
                 }
-                moneyField(String(localized: "매달 모으는 돈"), hint: "1,500,000", text: $monthlySaving)
+                moneyField(String(localized: "매달 모으는 돈"), hint: 1_500_000, text: $monthlySaving)
             } footer: {
                 Text(asksNetWorth
                      ? "순자산은 예금·주식·집 같은 자산에서 빚을 뺀 금액이에요. 매달 모으는 돈은 월급에서 생활비를 쓰고 남는 돈이에요."
@@ -192,11 +234,13 @@ struct QuickStartView: View {
         .keyboardDismissable()
     }
 
-    /// 질문 장의 머리 — 제목과 두 장 중 몇째인지 보이는 막대.
-    private func header(_ title: LocalizedStringKey, step: Int, note: LocalizedStringKey? = nil) -> some View {
-        Section {
+    /// 질문 장의 머리 — 제목과 몇 장 중 몇째인지 보이는 막대. 첫 실행은 통화까지 세 장, 그 밖은 두 장.
+    private func header(_ title: LocalizedStringKey, at step: Step, note: LocalizedStringKey? = nil) -> some View {
+        let first: Step = firstRun ? .currency : .me
+        return Section {
             VStack(alignment: .leading, spacing: 10) {
-                ProgressView(value: Double(step), total: 2)
+                ProgressView(value: Double(step.rawValue - first.rawValue + 1),
+                             total: Double(Step.money.rawValue - first.rawValue + 1))
                     .tint(Theme.accentText)
                 Text(title)
                     .font(.title3.weight(.bold))
@@ -264,9 +308,9 @@ struct QuickStartView: View {
                 .padding(.top, 12)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    row(String(localized: "목표 금액"), String(localized: "\(Fmt.krw(o.fireNumber))원"))
-                    row(String(localized: "지금 순자산"), String(localized: "\(Fmt.krw(o.netWorth))원"))
-                    row(String(localized: "매달 모으는 돈"), String(localized: "\(Fmt.krw(o.monthlySavings))원"))
+                    row(String(localized: "목표 금액"), Fmt.money(o.fireNumber))
+                    row(String(localized: "지금 순자산"), Fmt.money(o.netWorth))
+                    row(String(localized: "매달 모으는 돈"), Fmt.money(o.monthlySavings))
                     Text("목표 금액은 한 해 생활비를 \(Fmt.percent(settingsList.first?.safeWithdrawalRate ?? 0.04, fraction: 1))로 나눈 값이에요(해마다 이만큼 꺼내 써도 원금이 오래 버티는 수준). 모은 돈은 연 \(Fmt.percent(o.annualReturn, fraction: 0))로 불어난다고 가정했어요. 여정 탭 ‘내 목표’에서 바꿀 수 있어요.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
@@ -354,14 +398,16 @@ struct QuickStartView: View {
         if s.plannedMonthlySavings > 0 { monthlySaving = String(Int(s.plannedMonthlySavings)) }
     }
 
+    /// 설정 한 벌 — 아직 없으면 만든다.
+    private var settings: FireSettings {
+        if let existing = settingsList.first { return existing }
+        let made = FireSettings()
+        context.insert(made)
+        return made
+    }
+
     private func submit() {
-        let settings: FireSettings
-        if let existing = settingsList.first {
-            settings = existing
-        } else {
-            settings = FireSettings()
-            context.insert(settings)
-        }
+        let settings = settings
         settings.targetAnnualExpense = (Double(monthlyLiving) ?? 0) * 12
         settings.currentAge = Int(age) ?? 0
         let target = Int(retireAge) ?? 0
@@ -389,6 +435,11 @@ struct QuickStartView: View {
     }
 
     private func skip() {
+        // 통화 장까지 가지 않고 건너뛰어도 기기 지역의 통화로 시작한다 — 원화가 아닌 나라에서 '원'으로 열리지 않게.
+        if firstRun, let s = settingsList.first, !s.goalConfigured, s.currency != currency {
+            s.use(currency)
+            try? context.save()
+        }
         if !hasSeenOnboarding {
             hasSeenOnboarding = true
             AppUsage.log(.onboardingSkipped)
@@ -396,7 +447,8 @@ struct QuickStartView: View {
         dismiss()
     }
 
-    private func moneyField(_ title: String, hint: String, text: Binding<String>) -> some View {
+    /// 힌트는 원화 크기로 받아 표기 통화의 크기로 보인다(300만원 → 3,000달러).
+    private func moneyField(_ title: String, hint: Double, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title)
@@ -404,17 +456,18 @@ struct QuickStartView: View {
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
                 if let v = Double(text.wrappedValue), v > 0 {
-                    Text("= \(Fmt.wonKo(v))")
+                    Text("= \(Fmt.money(v))")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
             HStack(spacing: 6) {
-                TextField(hint, text: text.commaGrouped)
+                TextField(Fmt.full(Currency.current.sized(hint)), text: text.commaGrouped)
+                    .accessibilityLabel(title)
                     .keyboardType(.numberPad)
                     .font(.system(.body, design: .rounded))
-                    .fixedSize()   // '원' 이 금액 바로 옆에 붙게
-                Text("원").foregroundStyle(Theme.textSecond)
+                    .fixedSize()   // 단위가 금액 바로 옆에 붙게
+                Text(Fmt.unit).foregroundStyle(Theme.textSecond)
                 Spacer(minLength: 0)
             }
             .inputBox()

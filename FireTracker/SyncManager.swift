@@ -109,7 +109,7 @@ enum SyncManager {
         if s.targetRetireAge > 0 { n += 1 }
         if s.monthlyTakeHome > 0 { n += 2 }
         if s.plannedMonthlyExpense > 0 || s.plannedNetSavings != 0 { n += 1 }
-        if s.targetAnnualExpense != 36_000_000 { n += 2 }
+        if s.targetAnnualExpense != s.untouchedAnnualExpense { n += 2 }
         if !s.kisAppKey.isEmpty || !s.dataGoKey.isEmpty { n += 1 }
         return n
     }

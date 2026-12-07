@@ -85,7 +85,7 @@ extension FireSettings {
     /// 이때 대시보드는 9억 목표를 '내 목표'처럼 보여 주지 않고 정하라고 권한다.
     var goalConfigured: Bool {
         UserDefaults.standard.bool(forKey: "goalConfigured")
-            || targetAnnualExpense != 36_000_000
+            || targetAnnualExpense != untouchedAnnualExpense
             || safeWithdrawalRate != 0.04
             || currentAge > 0
             || plannedMonthlySavings != 0
@@ -93,6 +93,25 @@ extension FireSettings {
 
     static func markGoalConfigured() {
         UserDefaults.standard.set(true, forKey: "goalConfigured")
+    }
+}
+
+// MARK: - 표기 통화
+
+extension FireSettings {
+    var currency: Currency { Currency.named(currencyCode) }
+
+    /// 아무도 손대지 않은 기본 생활비 — 지금 통화의 크기로.
+    var untouchedAnnualExpense: Double { currency.sized(Self.defaultAnnualExpense) }
+
+    /// 표기 통화를 고른다. 적어 둔 금액은 환산하지 않는다 — 단위만 바뀐다.
+    /// 아직 손대지 않은 기본 생활비만 새 통화의 크기로 맞춘다(3,600만원 → 36,000달러).
+    func use(_ c: Currency) {
+        if targetAnnualExpense == untouchedAnnualExpense {
+            targetAnnualExpense = c.sized(Self.defaultAnnualExpense)
+        }
+        currencyCode = c.code
+        Currency.current = c
     }
 }
 
@@ -415,6 +434,17 @@ enum SellWatch {
         a.reentryQtyAtSignal = 0
     }
 
+    /// 표기 통화가 바뀌었다 — 기억해 둔 시세 · 고점 · 저점은 옛 통화의 값이라 지운다.
+    /// 다음 시세부터 새 통화로 다시 잡는다. 직접 정한 목표가는 사용자의 숫자라 그대로 둔다.
+    static func forgetPrices(_ assets: [Asset]) {
+        for a in assets {
+            a.unitPriceKRW = 0
+            a.peakUnitPrice = 0
+            a.stopAlertedPeak = 0
+            resetReentry(a)
+        }
+    }
+
     /// 새 시세를 넣은 뒤 부른다. 저점을 갱신하고, 다음 몫을 살 값에 닿았으면 알린다.
     static func evaluateReentry(_ a: Asset) {
         guard isReentryWatched(a), a.unitPriceKRW > 0 else { return }
@@ -439,10 +469,10 @@ enum SellWatch {
         let body: String
         if a.reentryStage == 1 {
             let rise = Fmt.number((((price / a.troughUnitPrice) - 1) * 1000).rounded() / 10)
-            body = String(localized: "판 뒤 저점 \(Fmt.krw(a.troughUnitPrice))원에서 \(rise)% 올랐어요(지금 \(Fmt.krw(price))원). 정해 둔 대로 3분의 1을 사 주세요.")
+            body = String(localized: "판 뒤 저점 \(Fmt.money(a.troughUnitPrice))에서 \(rise)% 올랐어요(지금 \(Fmt.money(price))). 정해 둔 대로 3분의 1을 사 주세요.")
         } else {
             let rise = Fmt.number((((price / a.reentryBasePrice) - 1) * 1000).rounded() / 10)
-            body = String(localized: "1차 신호 \(Fmt.krw(a.reentryBasePrice))원보다 \(rise)% 더 올랐어요(지금 \(Fmt.krw(price))원). 정해 둔 대로 3분의 1을 더 사 주세요.")
+            body = String(localized: "1차 신호 \(Fmt.money(a.reentryBasePrice))보다 \(rise)% 더 올랐어요(지금 \(Fmt.money(price))). 정해 둔 대로 3분의 1을 더 사 주세요.")
         }
         notify(a, id: "buy\(n)", title: String(localized: "\(a.name) — 다시 살 때예요(\(n)/3)"), body: body,
                lockedBody: String(localized: "정해 둔 매수 원칙에 닿았어요. 앱에서 확인해 주세요."))
@@ -468,12 +498,12 @@ enum SellWatch {
                 : price >= avg ? String(localized: "\(a.name) — 익절할 때예요")
                 : String(localized: "\(a.name) — 손절할 때예요")
             notify(a, id: "stop", title: title,
-                   body: String(localized: "고점 \(Fmt.krw(a.peakUnitPrice))원에서 \(Fmt.trimNumber(a.trailingStopPct))% 넘게 빠졌어요(지금 \(Fmt.krw(price))원). 정해 둔 원칙대로 팔아 주세요."))
+                   body: String(localized: "고점 \(Fmt.money(a.peakUnitPrice))에서 \(Fmt.trimNumber(a.trailingStopPct))% 넘게 빠졌어요(지금 \(Fmt.money(price))). 정해 둔 원칙대로 팔아 주세요."))
         }
         if a.sellTargetPrice > 0, price >= a.sellTargetPrice, a.targetAlertedFor != a.sellTargetPrice {
             a.targetAlertedFor = a.sellTargetPrice
             notify(a, id: "target", title: String(localized: "\(a.name) — 목표가에 닿았어요"),
-                   body: String(localized: "살 때 정한 \(Fmt.krw(a.sellTargetPrice))원에 닿았어요(지금 \(Fmt.krw(price))원). 팔기로 한 가격이에요."))
+                   body: String(localized: "살 때 정한 \(Fmt.money(a.sellTargetPrice))에 닿았어요(지금 \(Fmt.money(price))). 팔기로 한 가격이에요."))
         }
     }
 

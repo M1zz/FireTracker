@@ -396,7 +396,7 @@ struct RulerSimSection: View {
         )
         let step = max(10_000, pow(10, floor(log10(max(sliderMax, 1)))) / 100)
         return SimLever(id: label, value: b, range: SimLever.fit(0...sliderMax, b.wrappedValue), step: step,
-                        text: Fmt.wonKo(b.wrappedValue), unit: 10_000, unitLabel: String(localized: "만원"))
+                        text: Fmt.money(b.wrappedValue), unit: 10_000, unitLabel: String(localized: "만원"))
     }
 
     private func update(_ change: (inout Item) -> Void) {
@@ -604,7 +604,7 @@ struct RulerSimSection: View {
                 .multilineTextAlignment(.trailing)
                 .font(.system(.subheadline, design: .rounded).weight(.semibold))
                 .accessibilityLabel(label)
-            Text("원")
+            Text(Fmt.unit)
                 .font(.caption)
                 .foregroundStyle(Theme.textSecond)
         }

@@ -127,12 +127,13 @@ enum Fmt {
         (Bundle.main.preferredLocalizations.first ?? "ko").hasPrefix("ko")
     }
 
-    // Formats a KRW amount into 억/만원 readable Korean string.
-    static func krw(_ value: Double) -> String {
+    // 단위 없는 수 — 읽기 쉬운 짧은 꼴. 한국어는 억/만, 다른 말은 그 나라의 큰 수 표기.
+    // 금액으로 보일 때는 money(_:) 를 쓴다. 이건 차트 눈금처럼 단위를 따로 말하는 자리용.
+    static func short(_ value: Double) -> String {
         // Int(NaN/Inf) traps — never let a bad number crash the money formatter.
         guard value.isFinite else { return "0" }
         // 숫자만 모드 — 콤마 구분 정수로.
-        if numbersOnly { return won(value) }
+        if numbersOnly { return full(value) }
         guard isKorean else {
             if abs(value) < 10_000 { return Int(value.rounded()).formatted() }
             return value.formatted(.number.notation(.compactName).precision(.significantDigits(1...4)))
@@ -158,20 +159,34 @@ enum Fmt {
         }
     }
 
-    // Full KRW amount with thousands separators, e.g. 36,000,000.
-    static func won(_ value: Double) -> String {
+    // 단위 없는 수 — 모든 자리. 36,000,000.
+    static func full(_ value: Double) -> String {
         guard value.isFinite else { return "0" }
         return Int(value.rounded()).formatted()
     }
 
-    // 금액 + '원'. 표기 모드를 따른다(억/만 또는 숫자). 예) "3,600만원" 또는 "36,000,000원".
-    static func wonKo(_ value: Double) -> String {
-        String(localized: "\(krw(value))원")
+    // 금액 — 앱의 모든 금액 글이 여기서 나온다. 표기 통화와 표기 모드를 따른다.
+    // 원화: "3,600만원" · "36,000,000원"(다른 말은 번역된 won). 그 밖: "$36K" · "$36,000".
+    // `in:` 은 표기 통화가 아닌 돈을 적을 때만 준다(구매력 계산의 '한국 월급'처럼).
+    static func money(_ value: Double, in currency: Currency = .current) -> String {
+        withUnit(short(value), currency, negative: value < 0) { short(-value) }
     }
 
-    // 금액 + '원'. wonKo와 동일하게 표기 모드를 따른다.
-    static func krwBoth(_ value: Double) -> String {
-        String(localized: "\(krw(value))원")
+    // 금액 — 표기 모드와 상관없이 모든 자리. "36,000,000원" · "$36,000".
+    static func moneyFull(_ value: Double) -> String {
+        withUnit(full(value), .current, negative: value < 0) { full(-value) }
+    }
+
+    private static func withUnit(_ number: String, _ c: Currency, negative: Bool,
+                                 magnitude: () -> String) -> String {
+        if c.isKRW { return String(localized: "\(number)원") }
+        // 기호 뒤에 음수 부호가 끼지 않게("$-5K") 부호는 밖에 둔다.
+        return negative ? "-" + c.frame(magnitude()) : c.frame(number)
+    }
+
+    // 금액 칸 옆에 붙는 단위 — "원" · "$".
+    static var unit: String {
+        Currency.current.isKRW ? String(localized: "원") : Currency.current.symbol
     }
 
     static func percent(_ value: Double, fraction: Int = 1) -> String {

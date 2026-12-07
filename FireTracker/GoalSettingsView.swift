@@ -97,7 +97,7 @@ struct GoalSettingsView: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
-                Text("\(Fmt.krw(target))원")
+                Text(Fmt.money(target))
                     .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.accentText)
             }
@@ -153,7 +153,7 @@ struct GoalSettingsView: View {
                 AdaptiveRow {
                     Text("월 저축")
                 } trailing: {
-                    Text("\(Fmt.krw(income - expense))원")
+                    Text(Fmt.money(income - expense))
                         .font(.system(.body, design: .rounded).weight(.semibold))
                         .foregroundStyle(income - expense >= 0 ? Theme.positive : Theme.negative)
                 }
@@ -175,7 +175,7 @@ struct GoalSettingsView: View {
                 AdaptiveRow {
                     Text("월 목표")
                 } trailing: {
-                    Text("\(Fmt.krw(v / 12))원")
+                    Text(Fmt.money(v / 12))
                         .font(.system(.body, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
@@ -249,7 +249,7 @@ private func goalMoneyRow(title: String, placeholder: String,
             .multilineTextAlignment(.trailing)
             .font(.system(.body, design: .rounded))
             .frame(maxWidth: 150)
-        Text("원").foregroundStyle(Theme.textSecond)
+        Text(Fmt.unit).foregroundStyle(Theme.textSecond)
     }
 }
 
@@ -280,7 +280,7 @@ private func goalMoneyField(title: String, hint: String, text: Binding<String>) 
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
             if let v = Double(text.wrappedValue), v > 0 {
-                Text("= \(Fmt.wonKo(v))")
+                Text("= \(Fmt.money(v))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
             }
@@ -289,8 +289,8 @@ private func goalMoneyField(title: String, hint: String, text: Binding<String>) 
             TextField(hint, text: text.commaGrouped)
                 .keyboardType(.numberPad)
                 .font(.system(.body, design: .rounded))
-                .fixedSize()   // '원' 이 금액 바로 옆에 붙게
-            Text("원").foregroundStyle(Theme.textSecond)
+                .fixedSize()   // 단위가 금액 바로 옆에 붙게
+            Text(Fmt.unit).foregroundStyle(Theme.textSecond)
             Spacer(minLength: 0)
             Image(systemName: "pencil")
                 .font(.caption)

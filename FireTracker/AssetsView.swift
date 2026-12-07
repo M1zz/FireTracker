@@ -319,17 +319,20 @@ struct AssetsView: View {
                 Button { startNewAsset() } label: {
                     Label("직접 추가", systemImage: "square.and.pencil")
                 }
-                Button {
-                    if pro.access.allows(ProFeature.screenshotImport.rawValue) {
-                        showingImport = true
-                    } else {
-                        AppUsage.log(.paywallShown)
-                        paywallFeature = .screenshotImport
+                // 국내 증권사의 캡처 · 표 · 계좌를 읽는 기능이라 원화일 때만(금액을 원 · 달러로만 읽는다).
+                if Currency.koreanRules {
+                    Button {
+                        if pro.access.allows(ProFeature.screenshotImport.rawValue) {
+                            showingImport = true
+                        } else {
+                            AppUsage.log(.paywallShown)
+                            paywallFeature = .screenshotImport
+                        }
+                    } label: {
+                        Label("가져오기·맞추기",
+                              systemImage: pro.access.allows(ProFeature.screenshotImport.rawValue)
+                                  ? "text.viewfinder" : "lock.fill")
                     }
-                } label: {
-                    Label("가져오기·맞추기",
-                          systemImage: pro.access.allows(ProFeature.screenshotImport.rawValue)
-                              ? "text.viewfinder" : "lock.fill")
                 }
             } label: {
                 Image(systemName: "plus").topActionChip()
@@ -344,7 +347,7 @@ struct AssetsView: View {
             Text("쓸 수 있는 돈 (유동)")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecond)
-            Text("\(Fmt.krw(liquidTotal))원")
+            Text(Fmt.money(liquidTotal))
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(Theme.positive)
             Text("지금 바로 현금화해 쓸 수 있는 자산(현금·주식·코인 등)이에요. 실거주 부동산·전세보증금·연금처럼 묶인 돈과 부채는 빠집니다.")
@@ -356,14 +359,14 @@ struct AssetsView: View {
             if lockedTotal > 0 {
                 HStack(spacing: 10) {
                     legendDot(String(localized: "유동"), Theme.positive)
-                    legendDot(String(localized: "묶임 \(Fmt.krw(lockedTotal))원"), Theme.textSecond.opacity(0.5))
+                    legendDot(String(localized: "묶임 \(Fmt.money(lockedTotal))"), Theme.textSecond.opacity(0.5))
                 }
                 .font(.caption2)
             }
 
             Button { showingBreakdown = true } label: {
                 HStack(spacing: 4) {
-                    Text("순자산 \(Fmt.krw(total))원")
+                    Text("순자산 \(Fmt.money(total))")
                         .font(.caption)
                     Image(systemName: "chevron.forward").font(.caption2)
                     Spacer()
@@ -379,12 +382,12 @@ struct AssetsView: View {
                 HStack(spacing: 0) {
                     if totalDebtCost > 0 {
                         flowStat(title: String(localized: "부채가 가져가는 돈"),
-                                 value: String(localized: "−\(Fmt.krw(totalDebtCost))원"),
+                                 value: String(localized: "−\(Fmt.money(totalDebtCost))"),
                                  tint: Theme.negative)
                     }
                     if totalGain != 0 {
                         flowStat(title: String(localized: "총 평가 차익"),
-                                 value: String(localized: "\(totalGain >= 0 ? "+" : "-")\(Fmt.krw(abs(totalGain)))원"),
+                                 value: String(localized: "\(totalGain >= 0 ? "+" : "-")\(Fmt.money(abs(totalGain)))"),
                                  tint: totalGain >= 0 ? Theme.positive : Theme.negative)
                     }
                 }
@@ -420,7 +423,7 @@ struct AssetsView: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
-                Text("월 +\(Fmt.krw(monthlyIncome))원")
+                Text("월 +\(Fmt.money(monthlyIncome))")
                     .font(.system(.subheadline, design: .rounded).weight(.bold))
                     .foregroundStyle(Theme.positive)
             }
@@ -430,7 +433,7 @@ struct AssetsView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(incomeByKind, id: \.kind) { g in
-                            Text("\(g.kind) 월 \(Fmt.krw(g.monthly))원")
+                            Text("\(g.kind) 월 \(Fmt.money(g.monthly))")
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
@@ -458,14 +461,14 @@ struct AssetsView: View {
                             .font(.caption2)
                             .foregroundStyle(Theme.textSecond)
                     } trailing: {
-                        Text("월 \(Fmt.krw(line.monthly))원")
+                        Text("월 \(Fmt.money(line.monthly))")
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.positive)
                     }
                 }
             }
 
-            Text("연 합계 \(Fmt.krw(monthlyIncome * 12))원 (배당·이자·월세·연금·스테이킹 등)")
+            Text("연 합계 \(Fmt.money(monthlyIncome * 12)) (배당·이자·월세·연금·스테이킹 등)")
                 .font(.caption2)
                 .foregroundStyle(Theme.textSecond)
         }
@@ -681,7 +684,7 @@ struct AssetsView: View {
 
             if hasDebt {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(Fmt.krw(effectiveMode == .gross ? grossAssets : total))원")
+                    Text(Fmt.money(effectiveMode == .gross ? grossAssets : total))
                         .font(.system(.title2, design: .rounded, weight: .bold))
                         .foregroundStyle(effectiveMode == .gross ? Theme.textPrimary : Theme.accentText)
 
@@ -720,7 +723,7 @@ struct AssetsView: View {
                 .cornerRadius(4)
                 .opacity(selSlice == nil || selSlice?.assetClass == item.assetClass ? 1 : 0.3)
                 .accessibilityLabel(item.assetClass.label)
-                .accessibilityValue("\(Fmt.krw(item.amount))원")
+                .accessibilityValue(Fmt.money(item.amount))
             }
             .dataAxisLeftToRight()
             .chartAngleSelection(value: $selectedSlice)
@@ -734,7 +737,7 @@ struct AssetsView: View {
                         Text(selSlice?.assetClass.label ?? String(localized: "전체"))
                             .font(.caption2)
                             .foregroundStyle(Theme.textSecond)
-                        Text("\(Fmt.krw(selSlice?.amount ?? sum))원")
+                        Text(Fmt.money(selSlice?.amount ?? sum))
                             .font(.system(.subheadline, design: .rounded).weight(.bold))
                             .foregroundStyle(selSlice.map { Color(hexCode: $0.assetClass.colorHex) } ?? Theme.textPrimary)
                             .lineLimit(1)
@@ -783,7 +786,7 @@ struct AssetsView: View {
                         .fixedSize(horizontal: !stacked, vertical: true)
                 }
                 let figures = HStack(spacing: 10) {
-                    Text("\(isDebt ? "-" : "")\(Fmt.krw(item.amount))원")
+                    Text("\(isDebt ? "-" : "")\(Fmt.money(item.amount))")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(isDebt ? Theme.negative : Theme.textSecond)
                     if stacked { Spacer(minLength: 4) }
@@ -922,7 +925,7 @@ struct AssetsView: View {
                     let unit = asset.assetClass == .crypto ? String(localized: "개") : String(localized: "shares.unit", defaultValue: "주")
                     let avg = asset.averagePrice
                     Text(avg > 0
-                         ? "\(Fmt.number(asset.quantity))\(unit) · 평단 \(Fmt.krw(avg))원"
+                         ? "\(Fmt.number(asset.quantity))\(unit) · 평단 \(Fmt.money(avg))"
                          : "\(Fmt.number(asset.quantity))\(unit)")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
@@ -930,7 +933,7 @@ struct AssetsView: View {
                 }
                 // 세부 종목 한 줄 요약 — 예) 삼성전자 1,000만 · 애플 2,000만
                 if !asset.detailList.isEmpty {
-                    Text(asset.sortedDetails.map { "\($0.name) \(Fmt.krw($0.amount))" }
+                    Text(asset.sortedDetails.map { "\($0.name) \(Fmt.short($0.amount))" }
                         .joined(separator: " · "))
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
@@ -939,7 +942,7 @@ struct AssetsView: View {
                 // 전세 보증금 구성 — 오른쪽 금액 열에 붙이면 이름·부제목이
                 // 다 잘리므로, 왼쪽 전체 폭에서 축약 표기(억/만)로 보여준다.
                 if asset.depositReceived > 0 {
-                    Text("현금 \(Fmt.wonKo(asset.depositCash)) + 지분 \(Fmt.wonKo(asset.equityValue))")
+                    Text("현금 \(Fmt.money(asset.depositCash)) + 지분 \(Fmt.money(asset.equityValue))")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
@@ -949,7 +952,7 @@ struct AssetsView: View {
 
             // 오른쪽엔 합계 한 줄만 — 억 단위 금액도 이름을 누르지 않게,
             // 넘치면 살짝 줄여서 한 줄에 맞춘다.
-            Text("\(Fmt.krw(asset.netValue))원")
+            Text(Fmt.money(asset.netValue))
                 .font(.system(.subheadline, design: .rounded).weight(.semibold))
                 .foregroundStyle(asset.netValue < 0 ? Theme.negative : Theme.textPrimary)
                 .lineLimit(1)
@@ -985,12 +988,12 @@ struct AssetsView: View {
 
     @ViewBuilder private func rowFlows(_ asset: Asset) -> some View {
         if asset.effectiveMonthlyIncome > 0 {
-            Text("월 \(Fmt.wonKo(asset.effectiveMonthlyIncome))")
+            Text("월 \(Fmt.money(asset.effectiveMonthlyIncome))")
                 .foregroundStyle(Theme.positive)
                 .fixedSize()
         }
         if asset.monthlyDebtCost > 0 {
-            Text("월 −\(Fmt.wonKo(asset.monthlyDebtCost))")
+            Text("월 −\(Fmt.money(asset.monthlyDebtCost))")
                 .foregroundStyle(Theme.negative)
                 .fixedSize()
         }
@@ -1114,7 +1117,7 @@ struct AssetsView: View {
                     .background(Theme.surfaceHigh)
                     .clipShape(Capsule())
                 Spacer()
-                Text("\(subtotal < 0 ? "−" : "")\(Fmt.krw(abs(subtotal)))원")
+                Text("\(subtotal < 0 ? "−" : "")\(Fmt.money(abs(subtotal)))")
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
                     .foregroundStyle(subtotal < 0 ? Theme.negative : Theme.textPrimary)
                     .lineLimit(1)
@@ -1175,7 +1178,7 @@ struct CategoryPickerSheet: View {
                                 Spacer()
                                 let t = subtotal(for: ac)
                                 if t != 0 {
-                                    Text("\(t < 0 ? "−" : "")\(Fmt.krw(abs(t)))원")
+                                    Text("\(t < 0 ? "−" : "")\(Fmt.money(abs(t)))")
                                         .font(.system(.subheadline, design: .rounded))
                                         .foregroundStyle(t < 0 ? Theme.negative : Theme.textSecond)
                                 }
@@ -1372,7 +1375,7 @@ struct AssetEditor: View {
                                 .foregroundStyle(Color(hexCode: assetClass.colorHex))
                             Spacer()
                             if let t = classTotal, t != 0 {
-                                Text("현재 \(Fmt.krw(t))원")
+                                Text("현재 \(Fmt.money(t))")
                                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
                                     .foregroundStyle(Theme.textPrimary)
                             }
@@ -1464,7 +1467,7 @@ struct AssetEditor: View {
                         AdaptiveRow {
                             Text("현재 평가액")
                         } trailing: {
-                            Text("\(Fmt.krw(Double(amount) ?? 0))원")
+                            Text(Fmt.money(Double(amount) ?? 0))
                                 .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.accentText)
                         }
@@ -1474,14 +1477,14 @@ struct AssetEditor: View {
                                 .foregroundStyle(failed ? Theme.negative : Theme.textSecond)
                         }
                     } else {
-                        TextField(isDebt ? "남은 대출 잔액 (원)" : "금액 (원)", text: $amount.commaGrouped)
+                        TextField(isDebt ? "남은 대출 잔액 (\(Fmt.unit))" : "금액 (\(Fmt.unit))", text: $amount.commaGrouped)
                             .keyboardType(.numberPad)
                         // 타이핑 대신 좌우 스와이프로 금액을 조절 — 5,000만 → 2,500만
                         // 같은 굵직한 변경을 몇 번 미는 걸로 끝낸다.
                         AmountScrubber(value: $amount)
                         if let v = Double(amount), v > 0 {
-                            Text(isDebt ? "순자산에서 −\(Fmt.krwBoth(v)) 차감됩니다."
-                                        : "= \(Fmt.krwBoth(v))")
+                            Text(isDebt ? "순자산에서 −\(Fmt.money(v)) 차감됩니다."
+                                        : "= \(Fmt.money(v))")
                                 .font(.caption)
                                 .foregroundStyle(isDebt ? Theme.negative : Theme.textSecond)
                         }
@@ -1584,7 +1587,7 @@ struct AssetEditor: View {
         let qty = Double(quantity) ?? 0
         let unit = unitPriceKRW > 0 ? unitPriceKRW : (qty > 0 ? (Double(amount) ?? 0) / qty : 0)
         guard unit > 0,
-              let perShare = try? await PriceService.annualDividendKRWPerShare(
+              let perShare = try? await PriceService.annualDividendPerShare(
                 assetClass: assetClass, symbol: symbol, currency: currency),
               perShare > 0 else { return }
         let yieldPct = perShare / unit * 100
@@ -1670,7 +1673,7 @@ struct AssetEditor: View {
     // 부채가 매달 가져가는 돈 (이자/상환). 월 직접 입력 또는 연 이자율 × 잔액.
     private var debtInterestSection: some View {
         Section {
-            TextField("월 이자/상환액 (원)", text: $monthlyIncome.commaGrouped)
+            TextField("월 이자/상환액 (\(Fmt.unit))", text: $monthlyIncome.commaGrouped)
                 .keyboardType(.numberPad)
             TextField("또는 연 이자율 (%)", text: $annualYieldPct.asciiNumber)
                 .keyboardType(.decimalPad)
@@ -1678,11 +1681,11 @@ struct AssetEditor: View {
                 AdaptiveRow {
                     Text("매달 빠져나가는 돈")
                 } trailing: {
-                    Text("−\(Fmt.krw(previewMonthlyIncome))원")
+                    Text("−\(Fmt.money(previewMonthlyIncome))")
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.negative)
                 }
-                Text("연 −\(Fmt.wonKo(previewMonthlyIncome * 12))")
+                Text("연 −\(Fmt.money(previewMonthlyIncome * 12))")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
             }
@@ -1710,7 +1713,7 @@ struct AssetEditor: View {
     private var costBasisRows: some View {
         Section {
             if !hasTrades {
-                TextField("투자 원금 (산 가격, 원)", text: $costBasis.commaGrouped)
+                TextField("투자 원금 (산 가격, \(Fmt.unit))", text: $costBasis.commaGrouped)
                     .keyboardType(.numberPad)
                 MoneyReadout(amount: costBasis)
             } else if !ledgerShown {
@@ -1718,7 +1721,7 @@ struct AssetEditor: View {
                 HStack {
                     Text("투자 원금")
                     Spacer()
-                    Text("\(Fmt.krw(Double(costBasis) ?? 0))원")
+                    Text(Fmt.money(Double(costBasis) ?? 0))
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.textSecond)
                     Image(systemName: "lock.fill")
@@ -1731,7 +1734,7 @@ struct AssetEditor: View {
                 AdaptiveRow {
                     Text("평가 손익")
                 } trailing: {
-                    Text("\(g >= 0 ? "+" : "-")\(Fmt.krw(abs(g)))원 (\(g >= 0 ? "+" : "-")\(Fmt.percent(abs(g / cb), fraction: 1)))")
+                    Text("\(g >= 0 ? "+" : "-")\(Fmt.money(abs(g))) (\(g >= 0 ? "+" : "-")\(Fmt.percent(abs(g / cb), fraction: 1)))")
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(g >= 0 ? Theme.positive : Theme.negative)
                 }
@@ -1759,13 +1762,13 @@ struct AssetEditor: View {
 
     private var sellRuleSection: some View {
         Section {
-            TextField("이 가격이 되면 판다 (1\(buyUnitLabel)당, 원)", text: $sellTarget.commaGrouped)
+            TextField("이 가격이 되면 판다 (1\(buyUnitLabel)당, \(Fmt.unit))", text: $sellTarget.commaGrouped)
                 .keyboardType(.numberPad)
             if let t = Double(sellTarget), t > 0 {
                 let avg = avgBuyPrice
                 let cur = unitPriceKRW
                 Text([avg > 0 ? String(localized: "평단보다 \(t >= avg ? "+" : "−")\(Fmt.percent(abs(t / avg - 1), fraction: 1))") : nil,
-                      cur > 0 ? String(localized: "지금 \(Fmt.krw(cur))원") : nil]
+                      cur > 0 ? String(localized: "지금 \(Fmt.money(cur))") : nil]
                         .compactMap { $0 }.joined(separator: " · "))
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
@@ -1779,7 +1782,7 @@ struct AssetEditor: View {
                 AdaptiveRow {
                     Text("지금까지 고점")
                 } trailing: {
-                    Text("\(Fmt.krw(a.peakUnitPrice))원 · \(Fmt.krw(a.peakUnitPrice * (1 - stopPct / 100)))원 아래면 알림")
+                    Text("\(Fmt.money(a.peakUnitPrice)) · \(Fmt.money(a.peakUnitPrice * (1 - stopPct / 100))) 아래면 알림")
                         .font(.system(.footnote, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.textSecond)
                 }
@@ -1853,7 +1856,7 @@ struct AssetEditor: View {
                     Text("지금 보유")
                     Spacer()
                     Text(l.quantity > 0
-                         ? "\(Fmt.number(l.quantity))\(buyUnitLabel) · 평단 \(Fmt.krw(l.avgPrice))원"
+                         ? "\(Fmt.number(l.quantity))\(buyUnitLabel) · 평단 \(Fmt.money(l.avgPrice))"
                          : "없음 (전량 매도)")
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.accentText)
@@ -1861,7 +1864,7 @@ struct AssetEditor: View {
                 AdaptiveRow {
                     Text("투자 원금")
                 } trailing: {
-                    Text("\(Fmt.krw(l.costBasis))원")
+                    Text(Fmt.money(l.costBasis))
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -1869,7 +1872,7 @@ struct AssetEditor: View {
                     AdaptiveRow {
                         Text("실현 손익")
                     } trailing: {
-                        Text("\(l.realized >= 0 ? "+" : "−")\(Fmt.krw(abs(l.realized)))원")
+                        Text("\(l.realized >= 0 ? "+" : "−")\(Fmt.money(abs(l.realized)))")
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .foregroundStyle(l.realized >= 0 ? Theme.positive : Theme.negative)
                     }
@@ -1935,7 +1938,7 @@ struct AssetEditor: View {
             Text("매매 내역")
         } footer: {
             if hasTrades {
-                Text(currency == "USD"
+                Text(currency == "USD" && Currency.current.isKRW
                      ? "금액은 원화 환산으로 넣으세요. 보유 수량·투자 원금·평단은 이 내역에서 자동으로 계산됩니다(평균단가법)."
                      : "보유 수량·투자 원금·평단은 이 내역에서 자동으로 계산됩니다(평균단가법). 평가액은 시세나 위 ‘평가액’ 칸을 따릅니다.")
                     .font(.caption)
@@ -1953,13 +1956,13 @@ struct AssetEditor: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Text(row.quantity > 0
-                     ? "\(row.kind.label) \(Fmt.number(row.quantity))\(buyUnitLabel) · \(buyUnitLabel)당 \(Fmt.krw(row.unitPrice))원"
+                     ? "\(row.kind.label) \(Fmt.number(row.quantity))\(buyUnitLabel) · \(buyUnitLabel)당 \(Fmt.money(row.unitPrice))"
                      : "\(row.kind.label) · 금액만 기록")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer()
-            Text("\(row.kind == .buy ? "+" : "−")\(Fmt.krw(row.amount))원")
+            Text("\(row.kind == .buy ? "+" : "−")\(Fmt.money(row.amount))")
                 .font(.system(.subheadline, design: .rounded).weight(.semibold))
                 .foregroundStyle(row.kind == .buy ? Theme.rise : Theme.fall)
         }
@@ -1976,18 +1979,18 @@ struct AssetEditor: View {
             DatePicker("날짜", selection: $tradeDate, displayedComponents: .date)
             TextField("수량 (\(buyUnitLabel))", text: $tradeQty.asciiNumber)
                 .keyboardType(.decimalPad)
-            TextField("\(buyUnitLabel)당 단가 (원)", text: $tradePrice.commaGrouped)
+            TextField("\(buyUnitLabel)당 단가 (\(Fmt.unit))", text: $tradePrice.commaGrouped)
                 .keyboardType(.numberPad)
             // 수량·단가를 모르면 금액만 남겨도 된다(원금은 맞고 평단만 안 나옴).
             if (Double(tradeQty) ?? 0) <= 0 || (Double(tradePrice) ?? 0) <= 0 {
-                TextField("또는 거래 금액만 (원)", text: $tradeAmountText.commaGrouped)
+                TextField("또는 거래 금액만 (\(Fmt.unit))", text: $tradeAmountText.commaGrouped)
                     .keyboardType(.numberPad)
             }
             if tradeAmount > 0 {
                 AdaptiveRow {
                     Text("\(tradeKind.label) 금액")
                 } trailing: {
-                    Text("\(Fmt.krw(tradeAmount))원")
+                    Text(Fmt.money(tradeAmount))
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -2028,7 +2031,7 @@ struct AssetEditor: View {
     }
     private var openingSummary: String {
         let qty = openingQuantity > 0 ? "\(Fmt.number(openingQuantity))\(buyUnitLabel) · " : ""
-        return String(localized: "\(qty)\(Fmt.krw(openingCost))원으로 시작한 걸로 남겨요 (날짜·금액은 나중에 고칠 수 있어요)")
+        return String(localized: "\(qty)\(Fmt.money(openingCost))으로 시작한 걸로 남겨요 (날짜·금액은 나중에 고칠 수 있어요)")
     }
 
     private func seedOpeningTrade() {
@@ -2148,12 +2151,12 @@ struct AssetEditor: View {
     // 소득 유형에 맞춘 입력 칸 이름.
     private var incomeAmountLabel: String {
         switch incomeKind {
-        case .rent:     return String(localized: "월세 (원)")
-        case .pension:  return String(localized: "월 연금 수령액 (원)")
-        case .interest: return String(localized: "월 이자 (원)")
-        case .dividend: return String(localized: "월 배당 (원)")
-        case .staking:  return String(localized: "월 스테이킹 보상 (원)")
-        default:        return String(localized: "월 소득 (원)")
+        case .rent:     return String(localized: "월세 (\(Fmt.unit))")
+        case .pension:  return String(localized: "월 연금 수령액 (\(Fmt.unit))")
+        case .interest: return String(localized: "월 이자 (\(Fmt.unit))")
+        case .dividend: return String(localized: "월 배당 (\(Fmt.unit))")
+        case .staking:  return String(localized: "월 스테이킹 보상 (\(Fmt.unit))")
+        default:        return String(localized: "월 소득 (\(Fmt.unit))")
         }
     }
 
@@ -2183,7 +2186,7 @@ struct AssetEditor: View {
                     AdaptiveRow {
                         Text("예상 현금흐름")
                     } trailing: {
-                        Text("월 \(Fmt.krw(previewMonthlyIncome))원 · 연 \(Fmt.krw(previewMonthlyIncome * 12))원")
+                        Text("월 \(Fmt.money(previewMonthlyIncome)) · 연 \(Fmt.money(previewMonthlyIncome * 12))")
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.positive)
                     }
@@ -2217,7 +2220,7 @@ struct AssetEditor: View {
                         .multilineTextAlignment(.trailing)
                         .font(.system(.body, design: .rounded))
                         .frame(maxWidth: 130)
-                    Text("원").foregroundStyle(Theme.textSecond)
+                    Text(Fmt.unit).foregroundStyle(Theme.textSecond)
                 }
             }
             .onDelete { detailDrafts.remove(atOffsets: $0) }
@@ -2242,13 +2245,13 @@ struct AssetEditor: View {
 
             if !detailDrafts.isEmpty {
                 HStack {
-                    Text("할당 \(Fmt.krw(detailAllocated))원")
+                    Text("할당 \(Fmt.money(detailAllocated))")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
                     Spacer()
                     Text(detailRemaining >= 0
-                         ? "남음 \(Fmt.krw(detailRemaining))원"
-                         : "초과 \(Fmt.krw(-detailRemaining))원")
+                         ? "남음 \(Fmt.money(detailRemaining))"
+                         : "초과 \(Fmt.money(-detailRemaining))")
                         .font(.system(.caption, design: .rounded).weight(.semibold))
                         .foregroundStyle(detailRemaining >= 0 ? Theme.positive : Theme.negative)
                 }
@@ -2257,7 +2260,7 @@ struct AssetEditor: View {
             Text("세부 종목 (선택)")
         } footer: {
             if detailDrafts.isEmpty {
-                Text("평가액을 종목별로 쪼개 관리할 수 있어요. 예) 주식 3,000만원 → 삼성전자 1,000만 + 애플 2,000만.")
+                Text("평가액을 종목별로 쪼개 관리할 수 있어요. 예) 주식 \(Fmt.money(Currency.current.sized(30_000_000))) → 삼성전자 \(Fmt.short(Currency.current.sized(10_000_000))) + 애플 \(Fmt.short(Currency.current.sized(20_000_000))).")
                     .font(.caption)
             } else if detailRemaining < 0 {
                 Text("종목 합계가 평가액보다 커요. 평가액을 올리거나 종목 금액을 줄여주세요.")
@@ -2283,13 +2286,13 @@ struct AssetEditor: View {
     // 전세를 주고 받은 보증금 → 보유 현금(유동) + 부동산 지분(묶임)으로 분리 인식.
     private var depositSection: some View {
         Section {
-            TextField("전세 보증금 (받은 금액, 원)", text: $depositReceived.commaGrouped)
+            TextField("전세 보증금 (받은 금액, \(Fmt.unit))", text: $depositReceived.commaGrouped)
                 .keyboardType(.numberPad)
             if let dep = Double(depositReceived), dep > 0 {
                 let value = Double(amount) ?? 0
                 let cash = min(dep, value)
                 let equity = value - cash
-                Text("= \(Fmt.krwBoth(dep))")
+                Text("= \(Fmt.money(dep))")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
 
@@ -2309,7 +2312,7 @@ struct AssetEditor: View {
                 AdaptiveRow {
                     Text("총자산 기여")
                 } trailing: {
-                    Text("\(Fmt.krw(value))원")
+                    Text(Fmt.money(value))
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
@@ -2329,7 +2332,7 @@ struct AssetEditor: View {
             Label(title, systemImage: symbol)
                 .font(.subheadline)
             Spacer()
-            Text("\(Fmt.krw(value))원")
+            Text(Fmt.money(value))
                 .font(.system(.subheadline, design: .rounded).weight(.semibold))
                 .foregroundStyle(tint)
         }
@@ -2501,13 +2504,13 @@ struct AssetEditor: View {
             if assetClass == .realEstate {
                 status = String(localized: "최근 실거래가 반영됨")
             } else {
-                status = String(localized: "단가 \(Fmt.krw(result.unit))원 × \(quantity.isEmpty ? "0" : quantity)")
+                status = String(localized: "단가 \(Fmt.money(result.unit)) × \(quantity.isEmpty ? "0" : quantity)")
             }
             // 주식·ETF면 예상 배당을 '배당률'로 저장 — 평가액 기준으로 자동 계산되고
             // 평가액이 바뀌어도 따라간다. 사용자가 배당을 직접 안 넣었을 때만.
             if (assetClass == .stocks || assetClass == .fund), result.unit > 0,
                (Double(monthlyIncome) ?? 0) == 0 {
-                if let perShare = try? await PriceService.annualDividendKRWPerShare(
+                if let perShare = try? await PriceService.annualDividendPerShare(
                         assetClass: assetClass, symbol: symbol, currency: currency),
                    perShare > 0 {
                     let yieldPct = perShare / result.unit * 100
@@ -2631,9 +2634,15 @@ struct AssetEditor: View {
 struct AmountScrubber: View {
     @Binding var value: String   // 콤마 없는 숫자 문자열 (예: "50000000")
 
-    private static let units: [(label: String, step: Double)] = [
-        (String(localized: "1만"), 10_000), (String(localized: "10만"), 100_000), (String(localized: "100만"), 1_000_000), (String(localized: "1000만"), 10_000_000)
-    ]
+    // 원화는 1만 · 10만 · 100만 · 1000만. 다른 통화는 같은 걸음을 그 통화의 크기로(달러면 10 · 100 · 1천 · 1만).
+    private static var units: [(label: String, step: Double)] {
+        let won: [(String, Double)] = [
+            (String(localized: "1만"), 10_000), (String(localized: "10만"), 100_000),
+            (String(localized: "100만"), 1_000_000), (String(localized: "1000만"), 10_000_000),
+        ]
+        let c = Currency.current
+        return c.isKRW ? won : won.map { (Fmt.short(c.sized($0.1)), c.sized($0.1)) }
+    }
     // 사용자가 단위를 고르기 전엔 값 크기에 맞는 단위를 자동 선택.
     @State private var unitIndex: Int?
     // 룰러 상태 — 눈금의 시각적 오프셋과 드래그 증분·스텝 누적.
@@ -2645,7 +2654,7 @@ struct AmountScrubber: View {
     private var numeric: Double { Double(value) ?? 0 }
 
     private var autoUnitIndex: Int {
-        switch numeric {
+        switch Currency.current.wonSized(numeric) {
         case ..<1_000_000:    return 0   // 100만 미만 → 1만
         case ..<30_000_000:   return 1   // 3천만 미만 → 10만
         case ..<300_000_000:  return 2   // 3억 미만 → 100만
@@ -2751,7 +2760,7 @@ struct AmountScrubber: View {
         // VoiceOver 는 위아래로 쓸어 한 단위씩 조절한다.
         .accessibilityElement()
         .accessibilityLabel("금액 조절")
-        .accessibilityValue("\(Fmt.krw(numeric))원")
+        .accessibilityValue(Fmt.money(numeric))
         .accessibilityHint("단위: \(Self.units[currentUnitIndex].label)")
         .accessibilityAdjustableAction { direction in
             switch direction {
@@ -2788,7 +2797,7 @@ struct ParsedHolding: Identifiable {
     var isUS = false
     var quantity: Double? = nil
     var cost: Double? = nil
-    // 금액이 달러다 — 화면에 내기 전에 원으로 바꾼다(HoldingsFile.toKRW).
+    // 금액이 달러다 — 화면에 내기 전에 표기 통화로 바꾼다(HoldingsFile.toDisplay).
     var inUSD = false
 
     var amount: Double { Double(amountText) ?? 0 }
@@ -3180,7 +3189,7 @@ struct ScreenshotImportView: View {
     /// 어느 길로 왔든 같은 검토 화면으로 — 달러는 원으로 바꾸고, 이미 읽은 줄 뒤에 붙인다.
     private func ingest(_ new: [ParsedHolding]) async {
         loadError = nil
-        rows = HoldingsOCR.merge([rows, await HoldingsFile.toKRW(new)])
+        rows = HoldingsOCR.merge([rows, await HoldingsFile.toDisplay(new)])
         didProcess = true
         await lookup(rows)
     }
@@ -3272,7 +3281,7 @@ struct ScreenshotImportView: View {
                                         .foregroundStyle(soldKeys.contains(a.key) ? Theme.negative : Theme.textSecond)
                                     Text(a.name).foregroundStyle(Theme.textPrimary)
                                     Spacer()
-                                    Text("\(Fmt.krw(a.amount))원")
+                                    Text(Fmt.money(a.amount))
                                         .font(.system(.footnote, design: .rounded))
                                         .foregroundStyle(Theme.textSecond)
                                 }
@@ -3329,7 +3338,7 @@ struct ScreenshotImportView: View {
                         .keyboardType(.numberPad)
                         .font(.system(.subheadline, design: .rounded))
                         .fixedSize()
-                    Text("원").foregroundStyle(Theme.textSecond)
+                    Text(Fmt.unit).foregroundStyle(Theme.textSecond)
                     Spacer(minLength: 0)
                 }
                 if let q = r.quantity {
@@ -3337,13 +3346,13 @@ struct ScreenshotImportView: View {
                     let unit = String(localized: "shares.unit", defaultValue: "주")
                     let avg = (r.cost ?? 0) / q
                     Text(avg > 0
-                         ? "\(Fmt.number(q))\(unit) · 평단 \(Fmt.krw(avg))원"
+                         ? "\(Fmt.number(q))\(unit) · 평단 \(Fmt.money(avg))"
                          : "\(Fmt.number(q))\(unit)")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
                 }
                 if let g = r.gain, let p = r.gainPct {
-                    Text("손익 \(g >= 0 ? "+" : "−")\(Fmt.krw(abs(g)))원 (\(Fmt.trimNumber(p))%)")
+                    Text("손익 \(g >= 0 ? "+" : "−")\(Fmt.money(abs(g))) (\(Fmt.trimNumber(p))%)")
                         .font(.caption)
                         .foregroundStyle(g >= 0 ? Theme.positive : Theme.negative)
                 }
@@ -3375,9 +3384,9 @@ struct ScreenshotImportView: View {
                         setMatch(r, to: a)
                     } label: {
                         if match?.key == a.key {
-                            Label("\(a.name) · \(Fmt.krw(a.amount))원", systemImage: "checkmark")
+                            Label("\(a.name) · \(Fmt.money(a.amount))", systemImage: "checkmark")
                         } else {
-                            Text("\(a.name) · \(Fmt.krw(a.amount))원")
+                            Text("\(a.name) · \(Fmt.money(a.amount))")
                         }
                     }
                 }
@@ -3385,7 +3394,7 @@ struct ScreenshotImportView: View {
         } label: {
             HStack(spacing: 4) {
                 if let match {
-                    Text("‘\(match.name)’ 갱신 · \(Fmt.krw(match.amount)) → \(Fmt.krw(r.amount))원")
+                    Text("‘\(match.name)’ 갱신 · \(Fmt.short(match.amount)) → \(Fmt.money(r.amount))")
                         .foregroundStyle(Theme.textSecond)
                 } else {
                     Text("새 종목으로 추가")
@@ -3625,7 +3634,7 @@ struct MoneyReadout: View {
     var body: some View {
         let v = Double(amount.filter { $0.isNumber }) ?? 0
         if v > 0 {
-            Text("= \(Fmt.krw(v))원")
+            Text("= \(Fmt.money(v))")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecond)
         }
@@ -3652,12 +3661,12 @@ struct NetWorthBreakdownView: View {
                         Text("순자산").font(.headline)
                         Spacer()
                         VStack(alignment: .trailing, spacing: 1) {
-                            Text("\(Fmt.krw(netWorth))원")
+                            Text(Fmt.money(netWorth))
                                 .font(.system(.title3, design: .rounded, weight: .bold))
                                 .foregroundStyle(netWorth >= 0 ? Theme.accentText : Theme.negative)
                         }
                     }
-                    Text("순자산 = 총자산(\(Fmt.krw(grossAssets))원) − 부채(\(Fmt.krw(debtTotal))원)")
+                    Text("순자산 = 총자산(\(Fmt.money(grossAssets))) − 부채(\(Fmt.money(debtTotal)))")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
                 }
@@ -3710,7 +3719,7 @@ struct NetWorthBreakdownView: View {
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer()
-            Text("\(sign)\(Fmt.krw(abs(value)))원")
+            Text("\(sign)\(Fmt.money(abs(value)))")
                 .font(.system(.subheadline, design: .rounded).weight(.semibold))
                 .foregroundStyle(tint)
         }
@@ -3720,7 +3729,7 @@ struct NetWorthBreakdownView: View {
         AdaptiveRow {
             Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
         } trailing: {
-            Text("\(sign)\(Fmt.krw(value))원")
+            Text("\(sign)\(Fmt.money(value))")
                 .font(.system(.subheadline, design: .rounded).weight(.bold))
                 .foregroundStyle(tint)
         }
@@ -3791,7 +3800,7 @@ struct SellSignalRow: View {
             } trailing: {
                 HStack(spacing: 6) {
                     SellSignalChip(status: status)
-                    Text("\(Fmt.krw(status.price))원")
+                    Text(Fmt.money(status.price))
                         .font(.system(.caption, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                         .monospacedDigit()
@@ -3813,18 +3822,18 @@ struct SellSignalRow: View {
             let dd = Fmt.number((status.drawdown * 1000).rounded() / 10)
             switch status.signal {
             case .stopHit:
-                parts.append(String(localized: "고점 \(Fmt.krw(status.peak))원에서 \(dd)% 빠져 기준(−\(Fmt.number(asset.trailingStopPct))%)을 넘었어요. 정한 대로 파세요"))
+                parts.append(String(localized: "고점 \(Fmt.money(status.peak))에서 \(dd)% 빠져 기준(−\(Fmt.number(asset.trailingStopPct))%)을 넘었어요. 정한 대로 파세요"))
             default:
                 let room = Fmt.number(((status.roomToFloor ?? 0) * 1000).rounded() / 10)
-                parts.append(String(localized: "고점 대비 −\(dd)% · \(room)% 더 빠지면 팔 때(\(Fmt.krw(floor))원)"))
+                parts.append(String(localized: "고점 대비 −\(dd)% · \(room)% 더 빠지면 팔 때(\(Fmt.money(floor)))"))
             }
         }
         if let target = status.target {
             if status.signal == .targetHit {
-                parts.append(String(localized: "살 때 정한 목표가 \(Fmt.krw(target))원에 닿았어요"))
+                parts.append(String(localized: "살 때 정한 목표가 \(Fmt.money(target))에 닿았어요"))
             } else {
                 let up = Fmt.number(((status.toTarget ?? 0) * 1000).rounded() / 10)
-                parts.append(String(localized: "목표가 \(Fmt.krw(target))원까지 +\(up)%"))
+                parts.append(String(localized: "목표가 \(Fmt.money(target))까지 +\(up)%"))
             }
         }
         return parts.joined(separator: " · ")
@@ -4014,7 +4023,7 @@ struct SellActionRow: View {
     }
 
     private var holding: String {
-        let price = String(localized: "지금 \(Fmt.krw(status.price))원")
+        let price = String(localized: "지금 \(Fmt.money(status.price))")
         guard asset.quantity > 0 else { return price }
         let unit = asset.assetClass == .crypto ? String(localized: "개") : String(localized: "shares.unit", defaultValue: "주")
         return String(localized: "보유 \(Fmt.trimNumber(asset.quantity))\(unit) · \(price)")
@@ -4169,7 +4178,7 @@ struct ReentryProgressText: View {
     private var text: String {
         let s = status
         if let n = s.buyNow {
-            return String(localized: "지금 \(Fmt.krw(s.price))원 · \(String(n))/3 몫을 살 때예요")
+            return String(localized: "지금 \(Fmt.money(s.price)) · \(String(n))/3 몫을 살 때예요")
         }
         guard let next = s.nextTranche, let np = s.nextPrice else {
             return String(localized: "세 번 다 샀어요. 이제 파는 원칙이 지켜요")
@@ -4177,9 +4186,9 @@ struct ReentryProgressText: View {
         let up = Fmt.number(((s.toNext ?? 0) * 1000).rounded() / 10)
         if s.stage == 0 {
             let rise = Fmt.number((s.riseFromTrough * 1000).rounded() / 10)
-            return String(localized: "판 뒤 저점 \(Fmt.krw(s.trough))원에서 +\(rise)% · \(up)% 더 오르면(\(Fmt.krw(np))원) 1/3 살 때")
+            return String(localized: "판 뒤 저점 \(Fmt.money(s.trough))에서 +\(rise)% · \(up)% 더 오르면(\(Fmt.money(np))) 1/3 살 때")
         }
-        return String(localized: "1차 신호 \(Fmt.krw(s.base))원 · \(up)% 더 오르면(\(Fmt.krw(np))원) \(String(next))/3 살 때")
+        return String(localized: "1차 신호 \(Fmt.money(s.base)) · \(up)% 더 오르면(\(Fmt.money(np))) \(String(next))/3 살 때")
     }
 }
 

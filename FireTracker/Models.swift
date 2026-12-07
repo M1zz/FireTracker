@@ -722,7 +722,7 @@ enum FireGoalType: String, Codable, CaseIterable, Identifiable {
 // Singleton-style settings driving the FIRE projection math.
 @Model
 final class FireSettings {
-    // Target annual expense in retirement (KRW).
+    // Target annual expense in retirement.
     var targetAnnualExpense: Double = 36_000_000
     // Safe withdrawal rate, e.g. 0.04 = 4% rule.
     var safeWithdrawalRate: Double = 0.04
@@ -730,6 +730,9 @@ final class FireSettings {
     var expectedAnnualReturn: Double = 0.05
     // Currency display unit divisor: 10_000 means amounts shown in 만원.
     var displayUnit: Double = 10_000
+    // 표기 통화(ISO 코드) — 적어 둔 모든 금액의 단위. 바꿔도 금액은 환산하지 않는다(Currency.swift).
+    // 이 칸이 생기기 전부터 쓰던 사람은 기본값 그대로 원화다.
+    var currencyCode: String = "KRW"
 
     // --- Projection (올해 말 예측) ---
     // After-tax monthly take-home (세후 월급).
@@ -781,7 +784,10 @@ final class FireSettings {
     // 공공데이터포털 서비스키(Decoding) — 국토부 아파트 실거래가.
     var dataGoKey: String = ""
 
-    init(targetAnnualExpense: Double = 36_000_000,
+    /// 손대지 않은 기본 생활비(월 300만 원) — 원화 크기. 다른 통화는 `untouchedAnnualExpense`.
+    static let defaultAnnualExpense = 36_000_000.0
+
+    init(targetAnnualExpense: Double = FireSettings.defaultAnnualExpense,
          safeWithdrawalRate: Double = 0.04,
          expectedAnnualReturn: Double = 0.05,
          displayUnit: Double = 10_000,

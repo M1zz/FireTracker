@@ -81,7 +81,7 @@ final class RefreshManager: ObservableObject {
                asset.monthlyIncome == 0 {
                 if unit <= 0, asset.quantity > 0 { unit = asset.amount / asset.quantity }
                 if unit > 0,
-                   let perShare = try? await PriceService.annualDividendKRWPerShare(
+                   let perShare = try? await PriceService.annualDividendPerShare(
                        assetClass: asset.assetClass, symbol: asset.symbol, currency: asset.currency),
                    perShare > 0 {
                     yields.append((asset, (perShare / unit * 1000).rounded() / 10))   // 소수 한 자리

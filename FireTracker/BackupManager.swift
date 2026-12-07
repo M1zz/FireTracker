@@ -43,6 +43,8 @@ struct BackupData: Codable {
         var kisAppKey: String
         var kisAppSecret: String
         var dataGoKey: String
+        /// 표기 통화. 이 칸이 없던 때의 백업은 nil — 원화로 읽는다.
+        var currencyCode: String?
     }
 
     struct AssetDTO: Codable {
@@ -232,6 +234,7 @@ enum BackupManager {
             settings.fireGoalTypeRaw = s.fireGoalTypeRaw
             settings.currentAge = s.currentAge
             settings.targetRetireAge = s.targetRetireAge
+            settings.currencyCode = Currency.named(s.currencyCode).code
             settings.finnhubKey = s.finnhubKey.isEmpty ? (currentKeys?.finnhub ?? "") : s.finnhubKey
             settings.kisAppKey = s.kisAppKey.isEmpty ? (currentKeys?.kisKey ?? "") : s.kisAppKey
             settings.kisAppSecret = s.kisAppSecret.isEmpty ? (currentKeys?.kisSecret ?? "") : s.kisAppSecret
@@ -447,7 +450,8 @@ enum BackupManager {
               finnhubKey: includeKeys ? s.finnhubKey : "",
               kisAppKey: includeKeys ? s.kisAppKey : "",
               kisAppSecret: includeKeys ? s.kisAppSecret : "",
-              dataGoKey: includeKeys ? s.dataGoKey : "")
+              dataGoKey: includeKeys ? s.dataGoKey : "",
+              currencyCode: s.currencyCode)
     }
 
     private static func assetDTO(_ a: Asset) -> BackupData.AssetDTO {

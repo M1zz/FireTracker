@@ -331,7 +331,7 @@ struct SimLever: Identifiable {
     var range: ClosedRange<Double> = 0...1
     var step: Double = 1
     var text: String = ""        // 큰 글씨로 보이는 지금 값
-    var unit: Double = 1         // 직접 입력 단위(금액은 만원)
+    var unit: Double = 1         // 직접 입력 단위(원화 금액은 만원)
     var unitLabel: String = ""
     var options: [SimOption] = []
 
@@ -340,13 +340,20 @@ struct SimLever: Identifiable {
         min(r.lowerBound, v)...max(r.upperBound, v)
     }
 
-    // 문자열로 저장된 금액 칸(원) — 직접 입력은 만원 단위.
+    /// 금액을 직접 입력할 때의 단위 — 원화는 만원, 그 밖은 그 통화 1단위.
+    static var moneyUnit: (size: Double, label: String) {
+        Currency.current.isKRW ? (10_000, String(localized: "만원")) : (1, Currency.current.symbol)
+    }
+
+    // 문자열로 저장된 금액 칸. 범위와 걸음은 원화 크기로 받아 표기 통화의 크기로 바꾼다.
     static func money(_ label: String, _ text: Binding<String>, _ range: ClosedRange<Double>,
                       step: Double, prefix: String = "") -> SimLever {
         let b = Binding<Double>(get: { Double(text.wrappedValue) ?? 0 },
                                 set: { text.wrappedValue = String(Int($0.rounded())) })
-        return SimLever(id: label, value: b, range: fit(range, b.wrappedValue), step: step,
-                        text: String(localized: "\(prefix)\(Fmt.krw(b.wrappedValue))원"), unit: 10_000, unitLabel: String(localized: "만원"))
+        let c = Currency.current
+        return SimLever(id: label, value: b, range: fit(c.sized(range), b.wrappedValue), step: c.sized(step),
+                        text: String(localized: "\(prefix)\(Fmt.money(b.wrappedValue))"),
+                        unit: moneyUnit.size, unitLabel: moneyUnit.label)
     }
 
     // 문자열로 저장된 % 칸 — 소수 한 자리까지.
@@ -659,7 +666,7 @@ private struct LifecycleSimSection: View {
     @AppStorage("sim.life.retireAge")    private var retireAge = ""
     @AppStorage("sim.life.endAge")       private var endAge = "90"
     @AppStorage("sim.life.startAsset")   private var startAsset = ""
-    @AppStorage("sim.life.grossSalary")  private var grossSalary = "50000000"
+    @AppStorage("sim.life.grossSalary")  private var grossSalary = Currency.current.digits(50_000_000)
     @AppStorage("sim.life.raisePct")     private var raisePct = "3"
     @AppStorage("sim.life.monthlyLiving") private var monthlyLiving = ""
     @AppStorage("sim.life.retireMonthly") private var retireMonthly = ""
@@ -697,8 +704,8 @@ private struct LifecycleSimSection: View {
         if currentAge.isEmpty   { currentAge = settings.currentAge > 0 ? String(settings.currentAge) : "30" }
         if retireAge.isEmpty    { retireAge = settings.targetRetireAge > 0 ? String(settings.targetRetireAge) : "60" }
         if startAsset.isEmpty   { startAsset = startAssetValue > 0 ? String(Int(startAssetValue)) : "0" }
-        if monthlyLiving.isEmpty { monthlyLiving = settings.plannedMonthlyExpense > 0 ? String(Int(settings.plannedMonthlyExpense)) : "2500000" }
-        if retireMonthly.isEmpty { retireMonthly = settings.incomeGoalMonthly > 0 ? String(Int(settings.incomeGoalMonthly)) : "3000000" }
+        if monthlyLiving.isEmpty { monthlyLiving = settings.plannedMonthlyExpense > 0 ? String(Int(settings.plannedMonthlyExpense)) : Currency.current.digits(2_500_000) }
+        if retireMonthly.isEmpty { retireMonthly = settings.incomeGoalMonthly > 0 ? String(Int(settings.incomeGoalMonthly)) : Currency.current.digits(3_000_000) }
         if returnPct.isEmpty    { returnPct = settings.expectedAnnualReturn > 0 ? Fmt.trimNumber(settings.expectedAnnualReturn * 100) : "4" }
         if passiveMonthly.isEmpty { passiveMonthly = passiveIncomeValue > 0 ? String(Int(passiveIncomeValue)) : "0" }
     }
@@ -712,8 +719,9 @@ private struct LifecycleSimSection: View {
 
     // 세전 연봉 → 세후 근사 (사회보험료 + 누진세 실효율 구간 근사).
     private func netAnnual(_ gross: Double) -> Double {
+        // 구간은 원화 크기다 — 다른 통화의 연봉은 같은 크기로 견준다.
         let rate: Double
-        switch gross {
+        switch Currency.current.wonSized(gross) {
         case ..<30_000_000:  rate = 0.90
         case ..<50_000_000:  rate = 0.86
         case ..<80_000_000:  rate = 0.82
@@ -730,7 +738,7 @@ private struct LifecycleSimSection: View {
     private func scaledReturn(base r: Double, asset: Double) -> Double {
         guard scaleReturns else { return r }
         let bump: Double
-        switch asset {
+        switch Currency.current.wonSized(asset) {
         case ..<300_000_000:    bump = 0       // 3억 미만
         case ..<1_000_000_000:  bump = 0.005   // 3~10억  +0.5%p
         case ..<5_000_000_000:  bump = 0.010   // 10~50억 +1.0%p
@@ -886,9 +894,9 @@ private struct LifecycleSimSection: View {
         if let dep = result.depletionAge {
             reason = String(localized: "은퇴 후 \(dep)세에 자산이 바닥나요. 은퇴 후 월 생활비를 줄이거나, 은퇴를 늦추거나, 수익률·저축을 높여보세요.")
         } else if comfy {
-            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.krw(want))원을 써도 \(a.end)세에 \(Fmt.krw(result.end))원이 남아요.")
+            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))을 써도 \(a.end)세에 \(Fmt.money(result.end))이 남아요.")
         } else {
-            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.krw(want))원으로 \(a.end)세까지 버틸 수 있어요.")
+            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))으로 \(a.end)세까지 버틸 수 있어요.")
         }
         return (feasible, comfy, headline, reason)
     }
@@ -896,8 +904,8 @@ private struct LifecycleSimSection: View {
     /// 저장 목록에 남길 조건 요약.
     private var conditionSummary: String {
         let a = ages
-        return String(localized: "\(a.cur)세 → \(a.retire)세 은퇴 · 시작 \(Fmt.krw(Double(startAsset) ?? 0))원 · ")
-            + String(localized: "연봉 \(Fmt.krw(Double(grossSalary) ?? 0))원 · 수익률 \(returnPct)% · 희망 월 \(Fmt.krw(Double(retireMonthly) ?? 0))원")
+        return String(localized: "\(a.cur)세 → \(a.retire)세 은퇴 · 시작 \(Fmt.money(Double(startAsset) ?? 0)) · ")
+            + String(localized: "연봉 \(Fmt.money(Double(grossSalary) ?? 0)) · 수익률 \(returnPct)% · 희망 월 \(Fmt.money(Double(retireMonthly) ?? 0))")
     }
 
     var body: some View {
@@ -947,11 +955,11 @@ private struct LifecycleSimSection: View {
             : "exclamationmark.triangle.fill"
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
-                simStat(String(localized: "은퇴(\(a.retire)세) 자산"), String(localized: "\(Fmt.krw(result.peak))원"), tint: .blue)
+                simStat(String(localized: "은퇴(\(a.retire)세) 자산"), Fmt.money(result.peak), tint: .blue)
                 if let dep = result.depletionAge {
                     simStat(String(localized: "자산 고갈"), String(localized: "\(dep)세"), tint: Theme.negative)
                 } else {
-                    simStat(String(localized: "\(a.end)세 잔액"), String(localized: "\(Fmt.krw(result.end))원"), tint: .orange)
+                    simStat(String(localized: "\(a.end)세 잔액"), Fmt.money(result.end), tint: .orange)
                 }
             }
 
@@ -1016,7 +1024,7 @@ private struct LifecycleSimSection: View {
                         .foregroundStyle(Theme.textPrimary.opacity(0.35))
                         .annotation(position: .top, spacing: 2,
                                     overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
-                            Text("\(age)세 · \(Fmt.krw(p.value))원")
+                            Text("\(age)세 · \(Fmt.money(p.value))")
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                                 .padding(.horizontal, 8)
@@ -1252,11 +1260,11 @@ private struct LifecycleSimSection: View {
                                _ b: Baseline) -> some View {
         let endText: (Double, Int?) -> String = { end, dep in
             if let dep { return String(localized: "\(dep)세 고갈") }
-            return String(localized: "\(Fmt.krw(end))원 남음")
+            return String(localized: "\(Fmt.money(end)) 남음")
         }
         let better = (r.depletionAge ?? 999, r.end) >= (b.depletionAge ?? 999, b.end)
         return VStack(alignment: .leading, spacing: 3) {
-            Text("은퇴 때 \(Fmt.krw(b.peak))원 → \(Fmt.krw(r.peak))원")
+            Text("은퇴 때 \(Fmt.money(b.peak)) → \(Fmt.money(r.peak))")
             Text("\(ages.end)세에 \(endText(b.end, b.depletionAge)) → \(endText(r.end, r.depletionAge))")
                 .foregroundStyle(better ? Theme.positive : Theme.negative)
         }
@@ -1349,7 +1357,7 @@ private struct LifecycleSimSection: View {
 // MARK: - 주담대 상환 시뮬레이션
 
 private struct MortgageSimSection: View {
-    @AppStorage("sim.mtg.principal") private var principal = "300000000"
+    @AppStorage("sim.mtg.principal") private var principal = Currency.current.digits(300_000_000)
     @AppStorage("sim.mtg.ratePct")   private var ratePct = "4.2"
     @AppStorage("sim.mtg.years")     private var years = "30"
     @AppStorage("sim.mtg.method")    private var method: RepayMethod = .equalPayment
@@ -1390,12 +1398,13 @@ private struct MortgageSimSection: View {
         }
         // 종류별 일반적인 조건(2026 기준 근사) — 선택 시 입력칸에 시드된다.
         var defaults: (principal: String, rate: String, years: String, method: RepayMethod) {
+            let c = Currency.current
             switch self {
-            case .mortgage: return ("300000000", "4.2", "30", .equalPayment)
-            case .jeonse:   return ("150000000", "3.8", "2",  .bullet)
-            case .credit:   return ("50000000",  "5.5", "5",  .equalPayment)
-            case .car:      return ("30000000",  "5.2", "5",  .equalPayment)
-            case .minus:    return ("30000000",  "6.0", "1",  .bullet)
+            case .mortgage: return (c.digits(300_000_000), "4.2", "30", .equalPayment)
+            case .jeonse:   return (c.digits(150_000_000), "3.8", "2",  .bullet)
+            case .credit:   return (c.digits(50_000_000),  "5.5", "5",  .equalPayment)
+            case .car:      return (c.digits(30_000_000),  "5.2", "5",  .equalPayment)
+            case .minus:    return (c.digits(30_000_000),  "6.0", "1",  .bullet)
             }
         }
     }
@@ -1467,18 +1476,18 @@ private struct MortgageSimSection: View {
         }
         let monthlyText: String = {
             if method == .equalPrincipal, let f = sched.first, let l = sched.last {
-                return String(localized: "\(Fmt.krw(f.payment)) → \(Fmt.krw(l.payment))원")
+                return String(localized: "\(Fmt.short(f.payment)) → \(Fmt.money(l.payment))")
             }
-            return String(localized: "\(Fmt.krw(sched.first?.payment ?? 0))원")
+            return Fmt.money(sched.first?.payment ?? 0)
         }()
 
         return VStack(alignment: .leading, spacing: 10) {
-            SimResultHeader(title: String(localized: "총 이자 \(Fmt.krw(totalInterest))원 · 원금의 \(Fmt.percent(p > 0 ? totalInterest / p : 0, fraction: 0))"),
+            SimResultHeader(title: String(localized: "총 이자 \(Fmt.money(totalInterest)) · 원금의 \(Fmt.percent(p > 0 ? totalInterest / p : 0, fraction: 0))"),
                             icon: "banknote", tint: Theme.negative) { showInfo = true }
 
             HStack(alignment: .top, spacing: 12) {
                 simStat(method == .bullet ? String(localized: "월 이자") : String(localized: "월 상환액"), monthlyText)
-                simStat(String(localized: "총 상환액"), String(localized: "\(Fmt.krw(totalPaid))원"))
+                simStat(String(localized: "총 상환액"), Fmt.money(totalPaid))
             }
 
             // 남은 원금이 줄어드는 동안 낸 이자가 얼마나 쌓이는지 — 같은 눈금 위에.
@@ -1505,7 +1514,7 @@ private struct MortgageSimSection: View {
                     AxisGridLine().foregroundStyle(Theme.hairline)
                     AxisValueLabel {
                         if let v = value.as(Double.self) {
-                            Text(Fmt.krw(v)).font(.caption2).foregroundStyle(Theme.textSecond)
+                            Text(Fmt.short(v)).font(.caption2).foregroundStyle(Theme.textSecond)
                         }
                     }
                 }
@@ -1546,15 +1555,15 @@ private struct MortgageSimSection: View {
                         title: debtAdded ? String(localized: "부채로 추가됨") : String(localized: "이 대출을 자산에 부채로 추가"),
                         done: debtAdded,
                         confirmTitle: String(localized: "이 대출을 부채로 추가할까요?"),
-                        confirmMessage: String(localized: "남은 대출 잔액 \(Fmt.krw(p))원과 연 이자율 \(ratePct)%가 자산 탭에 ‘부채’로 등록됩니다."),
+                        confirmMessage: String(localized: "남은 대출 잔액 \(Fmt.money(p))과 연 이자율 \(ratePct)%가 자산 탭에 ‘부채’로 등록됩니다."),
                         isPresented: $showAddConfirm,
                         action: addAsDebt
                     )
 
                     CalcSaveRow(
                         kind: .loan,
-                        headline: String(localized: "총 이자 \(Fmt.krw(totalInterest))원 · 총 상환 \(Fmt.krw(totalPaid))원"),
-                        detail: String(localized: "\(String(localized: String.LocalizationValue(loanKind.rawValue))) · 원금 \(Fmt.krw(p))원 · 연 \(ratePct)% · \(years)년 · \(String(localized: String.LocalizationValue(method.rawValue)))")
+                        headline: String(localized: "총 이자 \(Fmt.money(totalInterest)) · 총 상환 \(Fmt.money(totalPaid))"),
+                        detail: String(localized: "\(String(localized: String.LocalizationValue(loanKind.rawValue))) · 원금 \(Fmt.money(p)) · 연 \(ratePct)% · \(years)년 · \(String(localized: String.LocalizationValue(method.rawValue)))")
                     )
                 }
                 simDisclaimer
@@ -1623,12 +1632,14 @@ private struct MortgageSimSection: View {
 
 private struct SavingsSimSection: View {
     @AppStorage("sim.sav.kind")      private var kind: SavingKind = .deposit
-    @AppStorage("sim.sav.principal") private var principal = "10000000"
-    @AppStorage("sim.sav.monthly")   private var monthly = "500000"
+    @AppStorage("sim.sav.principal") private var principal = Currency.current.digits(10_000_000)
+    @AppStorage("sim.sav.monthly")   private var monthly = Currency.current.digits(500_000)
     @AppStorage("sim.sav.months")    private var months = "12"
     @AppStorage("sim.sav.ratePct")   private var ratePct = "3.5"
     @AppStorage("sim.sav.compound")  private var compound: CompoundKind = .simple
-    @AppStorage("sim.sav.taxed")     private var taxed = true
+    @AppStorage("sim.sav.taxed")     private var taxOn = true
+    // 이자소득세 15.4%는 한국 세율이다 — 원화일 때만 고를 수 있고, 그 밖에서는 세금을 빼지 않는다.
+    private var taxed: Bool { taxOn && Currency.koreanRules }
     @AppStorage("sim.sav.goal")      private var goal = ""
 
     @Environment(\.modelContext) private var context
@@ -1746,18 +1757,18 @@ private struct SavingsSimSection: View {
         let reached = goalValue > 0 && maturity >= goalValue
         let headline: String = {
             if goalValue > 0 {
-                return reached ? String(localized: "만기 \(Fmt.krw(maturity))원 · 목표 달성")
-                               : String(localized: "만기 \(Fmt.krw(maturity))원 · 목표의 \(Fmt.percent(min(maturity / goalValue, 1), fraction: 0))")
+                return reached ? String(localized: "만기 \(Fmt.money(maturity)) · 목표 달성")
+                               : String(localized: "만기 \(Fmt.money(maturity)) · 목표의 \(Fmt.percent(min(maturity / goalValue, 1), fraction: 0))")
             }
-            return String(localized: "만기에 \(Fmt.krw(maturity))원을 받아요")
+            return String(localized: "만기에 \(Fmt.money(maturity))을 받아요")
         }()
         VStack(alignment: .leading, spacing: 10) {
             SimResultHeader(title: headline, icon: reached ? "checkmark.seal.fill" : "banknote",
                             tint: Theme.positive) { showInfo = true }
 
             HStack(alignment: .top, spacing: 12) {
-                simStat(String(localized: "원금"), String(localized: "\(Fmt.krw(r.principal))원"))
-                simStat(taxed ? String(localized: "세후 이자") : String(localized: "이자"), String(localized: "+\(Fmt.krw(afterTax))원"), tint: Theme.positive)
+                simStat(String(localized: "원금"), Fmt.money(r.principal))
+                simStat(taxed ? String(localized: "세후 이자") : String(localized: "이자"), String(localized: "+\(Fmt.money(afterTax))"), tint: Theme.positive)
             }
 
             // 목표까지 모이는 흐름 — 월별 누적 잔액 곡선 + 목표선.
@@ -1768,7 +1779,7 @@ private struct SavingsSimSection: View {
                 EmptyView()
             } footer: {
                 if goalValue > 0, maturity < goalValue {
-                    Text("목표까지 \(Fmt.krw(goalValue - maturity))원 부족해요. 기간·납입액·이자율을 올려보세요.")
+                    Text("목표까지 \(Fmt.money(goalValue - maturity)) 부족해요. 기간·납입액·이자율을 올려보세요.")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                 }
@@ -1782,12 +1793,12 @@ private struct SavingsSimSection: View {
         .sheet(isPresented: $showInfo) {
             SimSheet(title: String(localized: "해석·저장")) {
                 SimInfoCard(title: String(localized: "만기 수령액")) {
-                    Text("\(Fmt.krw(maturity))원")
+                    Text(Fmt.money(maturity))
                         .font(.system(.title2, design: .rounded, weight: .bold))
                         .foregroundStyle(Theme.positive)
                     // 한글 단위 모드에서만 전체 숫자를 보조로. ('숫자만' 모드면 위와 중복이라 생략)
                     if !Fmt.numbersOnly {
-                        Text("= \(Fmt.won(maturity))원")
+                        Text("= \(Fmt.moneyFull(maturity))")
                             .font(.caption)
                             .foregroundStyle(Theme.textSecond)
                     }
@@ -1804,14 +1815,14 @@ private struct SavingsSimSection: View {
                     }
                     .frame(height: 8)
                     HStack(alignment: .top, spacing: 12) {
-                        simStat(String(localized: "원금"), String(localized: "\(Fmt.krw(r.principal))원"))
-                        simStat(String(localized: "세전 이자"), String(localized: "\(Fmt.krw(r.interest))원"), tint: Theme.positive)
+                        simStat(String(localized: "원금"), Fmt.money(r.principal))
+                        simStat(String(localized: "세전 이자"), Fmt.money(r.interest), tint: Theme.positive)
                     }
                     HStack(spacing: 0) {
                         if taxed {
-                            simStat(String(localized: "세금(15.4%)"), String(localized: "−\(Fmt.krw(tax))원"), tint: Theme.negative)
+                            simStat(String(localized: "세금(15.4%)"), String(localized: "−\(Fmt.money(tax))"), tint: Theme.negative)
                         }
-                        simStat(String(localized: "세후 이자"), String(localized: "\(Fmt.krw(afterTax))원"), tint: Theme.positive)
+                        simStat(String(localized: "세후 이자"), Fmt.money(afterTax), tint: Theme.positive)
                     }
                     if kind == .parking {
                         Text("파킹·CMA는 매일 이자가 붙어 월 복리로 근사해서 계산해요.")
@@ -1830,7 +1841,7 @@ private struct SavingsSimSection: View {
                         title: cashAdded ? String(localized: "현금·예금에 추가됨") : String(localized: "이 \(kind == .deposit ? String(localized: "예금") : String(localized: "잔액"))을 자산에 추가"),
                         done: cashAdded,
                         confirmTitle: String(localized: "자산에 추가할까요?"),
-                        confirmMessage: String(localized: "\(kind == .deposit ? String(localized: "원금") : String(localized: "잔액")) \(Fmt.krw(Double(principal) ?? 0))원이 ‘현금·예금’으로 등록되고, 연 \(ratePct)% 이자가 패시브 인컴에 반영됩니다."),
+                        confirmMessage: String(localized: "\(kind == .deposit ? String(localized: "원금") : String(localized: "잔액")) \(Fmt.money(Double(principal) ?? 0))이 ‘현금·예금’으로 등록되고, 연 \(ratePct)% 이자가 패시브 인컴에 반영됩니다."),
                         isPresented: $showAddConfirm,
                         action: addAsCash
                     )
@@ -1838,8 +1849,8 @@ private struct SavingsSimSection: View {
 
                 CalcSaveRow(
                     kind: .savings,
-                    headline: String(localized: "만기 \(Fmt.krw(maturity))원 · 세후 이자 \(Fmt.krw(afterTax))원"),
-                    detail: String(localized: "\(String(localized: String.LocalizationValue(kind.rawValue))) · \(kind == .installment ? String(localized: "월 \(Fmt.krw(Double(monthly) ?? 0))원") : String(localized: "원금 \(Fmt.krw(Double(principal) ?? 0))원")) · \(months)개월 · 연 \(ratePct)%\(taxed ? String(localized: " · 이자소득세 반영") : "")")
+                    headline: String(localized: "만기 \(Fmt.money(maturity)) · 세후 이자 \(Fmt.money(afterTax))"),
+                    detail: String(localized: "\(String(localized: String.LocalizationValue(kind.rawValue))) · \(kind == .installment ? String(localized: "월 \(Fmt.money(Double(monthly) ?? 0))") : String(localized: "원금 \(Fmt.money(Double(principal) ?? 0))")) · \(months)개월 · 연 \(ratePct)%\(taxed ? String(localized: " · 이자소득세 반영") : "")")
                 )
                 simDisclaimer
             }
@@ -1869,10 +1880,10 @@ private struct SavingsSimSection: View {
                 SimOption(id: c.rawValue, selected: compound == c) { compound = c }
             }))
         }
-        list.append(.choice(String(localized: "세금"), current: taxed ? String(localized: "이자과세 15.4%") : String(localized: "비과세"), [
-            SimOption(id: String(localized: "이자과세 15.4%"), selected: taxed) { taxed = true },
-            SimOption(id: String(localized: "비과세"), selected: !taxed) { taxed = false },
-        ]))
+        if Currency.koreanRules { list.append(.choice(String(localized: "세금"), current: taxed ? String(localized: "이자과세 15.4%") : String(localized: "비과세"), [
+            SimOption(id: String(localized: "이자과세 15.4%"), selected: taxed) { taxOn = true },
+            SimOption(id: String(localized: "비과세"), selected: !taxed) { taxOn = false },
+        ])) }
         list.append(.money(String(localized: "목표 금액"), $goal, 0...1_000_000_000, step: 1_000_000))
         return list
     }
@@ -1911,7 +1922,7 @@ private struct SavingsSimSection: View {
                     .foregroundStyle(Theme.accent.opacity(0.7))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 4]))
                     .annotation(position: .top, alignment: .leading) {
-                        Text("목표 \(Fmt.krw(goalValue))원")
+                        Text("목표 \(Fmt.money(goalValue))")
                             .font(.caption2)
                             .foregroundStyle(Theme.accentText)
                     }
@@ -1923,7 +1934,7 @@ private struct SavingsSimSection: View {
                 AxisGridLine().foregroundStyle(Theme.hairline)
                 AxisValueLabel {
                     if let v = value.as(Double.self) {
-                        Text("\(Fmt.krw(v))원").font(.caption2).foregroundStyle(Theme.textSecond)
+                        Text(Fmt.money(v)).font(.caption2).foregroundStyle(Theme.textSecond)
                     }
                 }
             }
@@ -2134,12 +2145,12 @@ private struct InvestForecastSection: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                SimResultHeader(title: String(localized: "\(years)년 뒤 \(Fmt.krw(last?.mid ?? 0))원 (중앙값)"),
+                SimResultHeader(title: String(localized: "\(years)년 뒤 \(Fmt.money(last?.mid ?? 0)) (중앙값)"),
                                 icon: "chart.line.uptrend.xyaxis", tint: Theme.accent) { showInfo = true }
 
                 HStack(alignment: .top, spacing: 12) {
-                    simStat(String(localized: "보수적 (하위 10%)"), String(localized: "\(Fmt.krw(last?.low ?? 0))원"))
-                    simStat(String(localized: "낙관적 (상위 10%)"), String(localized: "\(Fmt.krw(last?.high ?? 0))원"), tint: Theme.accent)
+                    simStat(String(localized: "보수적 (하위 10%)"), Fmt.money(last?.low ?? 0))
+                    simStat(String(localized: "낙관적 (상위 10%)"), Fmt.money(last?.high ?? 0), tint: Theme.accent)
                 }
 
                 forecastChart(band)
@@ -2159,15 +2170,15 @@ private struct InvestForecastSection: View {
             SimSheet(title: String(localized: "해석·저장")) {
                 SimInfoCard(title: String(localized: "\(years)년 뒤 내 자산은")) {
                     if let last {
-                        Text("\(Fmt.krw(last.mid))원")
+                        Text(Fmt.money(last.mid))
                             .font(.system(.title2, design: .rounded, weight: .bold))
                             .foregroundStyle(Theme.accentText)
-                        Text("보수적 \(Fmt.krw(last.low))원 ~ 낙관적 \(Fmt.krw(last.high))원")
+                        Text("보수적 \(Fmt.money(last.low)) ~ 낙관적 \(Fmt.money(last.high))")
                             .font(.caption)
                             .foregroundStyle(Theme.textSecond)
                     }
                     if let year1 = band.first(where: { $0.month >= 12 }) {
-                        simStat(String(localized: "1년 후 (중앙값)"), String(localized: "\(Fmt.krw(year1.mid))원"))
+                        simStat(String(localized: "1년 후 (중앙값)"), Fmt.money(year1.mid))
                     }
                     Text("지금 자산을 종류별로 나눠, 해마다 출렁이는 수익률로 200번 굴려 본 결과예요. 가운데 선은 중앙값, 음영은 하위 10% ~ 상위 10% 범위예요. 정확한 예언이 아니라 ‘이 정도 범위’ 감각용이에요.")
                         .font(.caption)
@@ -2187,8 +2198,8 @@ private struct InvestForecastSection: View {
                 if let tail = band.last {
                     CalcSaveRow(
                         kind: .invest,
-                        headline: String(localized: "\(yearsText)년 뒤 중앙값 \(Fmt.krw(tail.mid))원"),
-                        detail: String(localized: "보수 \(Fmt.krw(tail.low))원 ~ 낙관 \(Fmt.krw(tail.high))원 · 월 추가 \(Fmt.krw(Double(monthlyAdd) ?? 0))원 · 자산 \(asm.count)종")
+                        headline: String(localized: "\(yearsText)년 뒤 중앙값 \(Fmt.money(tail.mid))"),
+                        detail: String(localized: "보수 \(Fmt.money(tail.low)) ~ 낙관 \(Fmt.money(tail.high)) · 월 추가 \(Fmt.money(Double(monthlyAdd) ?? 0)) · 자산 \(asm.count)종")
                     )
                 }
                 simDisclaimer
@@ -2214,10 +2225,10 @@ private struct InvestForecastSection: View {
 
     private func aiPrompt(_ asm: [ClassAssumption], band: [BandPoint]) -> String {
         let comp = asm.map {
-            "\($0.assetClass.label) \(Fmt.krw($0.current))원(연 \(pct2($0.mu))%±\(pct2($0.sigma))%)"
+            "\($0.assetClass.label) \(Fmt.money($0.current))(연 \(pct2($0.mu))%±\(pct2($0.sigma))%)"
         }.joined(separator: ", ")
         let tail = band.last.map {
-            "\(years)년 뒤 중앙값 \(Fmt.krw($0.mid))원, 보수적 \(Fmt.krw($0.low))원 ~ 낙관적 \(Fmt.krw($0.high))원"
+            "\(years)년 뒤 중앙값 \(Fmt.money($0.mid)), 보수적 \(Fmt.money($0.low)) ~ 낙관적 \(Fmt.money($0.high))"
         } ?? ""
         return """
         다음은 한 개인 투자자의 자산 구성과 몬테카를로 예측 결과다.
@@ -2246,7 +2257,7 @@ private struct InvestForecastSection: View {
                 .foregroundStyle(Theme.hairline)
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 4]))
                 .annotation(position: .bottom, alignment: .trailing) {
-                    Text("지금 \(Fmt.krw(currentTotal))원")
+                    Text("지금 \(Fmt.money(currentTotal))")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                 }
@@ -2257,7 +2268,7 @@ private struct InvestForecastSection: View {
                 AxisGridLine().foregroundStyle(Theme.hairline)
                 AxisValueLabel {
                     if let v = value.as(Double.self) {
-                        Text("\(Fmt.krw(v))").font(.caption2).foregroundStyle(Theme.textSecond)
+                        Text("\(Fmt.short(v))").font(.caption2).foregroundStyle(Theme.textSecond)
                     }
                 }
             }
@@ -2301,7 +2312,7 @@ private struct InvestForecastSection: View {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text("\(Fmt.krw(a.current))원")
+                        Text(Fmt.money(a.current))
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                         Text("연 \(pct2(a.mu))% ± \(pct2(a.sigma))%")
@@ -2333,7 +2344,7 @@ private func yearLabel(_ year: Int) -> String { Fmt.year(year) }
 private struct WageSimSection: View {
     @AppStorage("sim.wage.entries") private var entriesJSON = ""
     @AppStorage("sim.wage.mode")    private var realMode: RealMode = .today
-    @AppStorage("sim.wage.country") private var countryCode = "KR"
+    @AppStorage("sim.wage.country") private var countryCode = CPIData.homeCode
 
     @State private var entries: [WageEntry] = []
     @State private var newYear = WageSimSection.thisYear
@@ -2434,7 +2445,7 @@ private struct WageSimSection: View {
                     simLegend(Theme.accent, String(localized: "실질 · \(realMode == .today ? String(localized: "\(yearLabel(baseYear))년") : String(localized: "2020년")) 물가 기준"))
                 }
             } else {
-                SimResultHeader(title: String(localized: "월급 기록으로 구매력 보기"), icon: "wonsign.circle",
+                SimResultHeader(title: String(localized: "월급 기록으로 구매력 보기"), icon: Currency.current.coinIcon,
                                 tint: Theme.textPrimary) { showInfo = true }
                 emptyState
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -3087,13 +3098,13 @@ private struct MoneyPowerSection: View {
     var body: some View {
         let month = perYear / 12
         VStack(alignment: .leading, spacing: 10) {
-            SimResultHeader(title: String(localized: "한 달에 \(Fmt.krw(month))원을 벌 수 있는 돈이에요"),
+            SimResultHeader(title: String(localized: "한 달에 \(Fmt.money(month))을 벌 수 있는 돈이에요"),
                             icon: "bolt.circle.fill", tint: Theme.positive) { showInfo = true }
 
             HStack(alignment: .top, spacing: 12) {
-                simStat(String(localized: "하루"), String(localized: "\(Fmt.krw(perYear / 365))원"), tint: Theme.positive)
-                simStat(String(localized: "한 주"), String(localized: "\(Fmt.krw(perYear / 52))원"), tint: Theme.positive)
-                simStat(String(localized: "한 해"), String(localized: "\(Fmt.krw(perYear))원"), tint: Theme.positive)
+                simStat(String(localized: "하루"), Fmt.money(perYear / 365), tint: Theme.positive)
+                simStat(String(localized: "한 주"), Fmt.money(perYear / 52), tint: Theme.positive)
+                simStat(String(localized: "한 해"), Fmt.money(perYear), tint: Theme.positive)
             }
 
             growthChart
@@ -3120,15 +3131,15 @@ private struct MoneyPowerSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 SimInfoCard(title: String(localized: "누가 이 돈을 빌려 간다면")) {
-                    Text("한 달에 \(Fmt.krw(month))원, 1년에 \(Fmt.krw(perYear))원보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요.")
+                    Text("한 달에 \(Fmt.money(month)), 1년에 \(Fmt.money(perYear))보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요.")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 CalcSaveRow(
                     kind: .power,
-                    headline: String(localized: "한 달에 \(Fmt.krw(month))원 · 한 해에 \(Fmt.krw(perYear))원"),
-                    detail: String(localized: "\(Fmt.krw(principal))원 · 연 \(ratePct)%")
+                    headline: String(localized: "한 달에 \(Fmt.money(month)) · 한 해에 \(Fmt.money(perYear))"),
+                    detail: String(localized: "\(Fmt.money(principal)) · 연 \(ratePct)%")
                 )
                 simDisclaimer
             }
@@ -3138,7 +3149,7 @@ private struct MoneyPowerSection: View {
     // 처음 열 때 내 순자산과 설정의 예상 수익률로 채운다.
     private func seed() {
         if amount.isEmpty {
-            amount = String(Int((netWorth > 0 ? netWorth : 10_000_000).rounded()))
+            amount = String(Int((netWorth > 0 ? netWorth : Currency.current.sized(10_000_000)).rounded()))
         }
         if ratePct.isEmpty {
             ratePct = Fmt.trimNumber((settings.expectedAnnualReturn * 1000).rounded() / 10)
@@ -3171,7 +3182,7 @@ private struct MoneyPowerSection: View {
                 PointMark(x: .value("년", last.year), y: .value("금액", last.value))
                     .foregroundStyle(Theme.positive)
                     .annotation(position: .top, alignment: .trailing) {
-                        Text("\(horizon)년 뒤 \(Fmt.krw(last.value))원")
+                        Text("\(horizon)년 뒤 \(Fmt.money(last.value))")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(Theme.positive)
                     }
@@ -3183,7 +3194,7 @@ private struct MoneyPowerSection: View {
                 AxisGridLine().foregroundStyle(Theme.hairline)
                 AxisValueLabel {
                     if let v = value.as(Double.self) {
-                        Text("\(Fmt.krw(v))원").font(.caption2).foregroundStyle(Theme.textSecond)
+                        Text(Fmt.money(v)).font(.caption2).foregroundStyle(Theme.textSecond)
                     }
                 }
             }

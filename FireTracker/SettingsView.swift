@@ -277,6 +277,16 @@ struct SettingsView: View {
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
     }
 
+    /// 표기 통화 — 설정(iCloud · 백업에 실리는 원본)에 적는다. 화면은 RootView 가 다시 그린다.
+    private var currencyChoice: Binding<String> {
+        Binding(get: { settings.currencyCode },
+                set: { code in
+                    guard let s = settingsList.first else { return }
+                    s.use(Currency.named(code))
+                    context.saveReporting(String(localized: "설정"))
+                })
+    }
+
     @ViewBuilder
     private var displaySection: some View {
         Section {
@@ -285,14 +295,34 @@ struct SettingsView: View {
                     Text("금액을 숫자로만 표시")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textPrimary)
-                    Text(amountNumbersOnly ? "예: 600,000,000원" : "예: 6억원 (억·만 단위)")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.textSecond)
+                    Group {
+                        if Currency.current.isKRW {
+                            Text(amountNumbersOnly ? "예: 600,000,000원" : "예: 6억원 (억·만 단위)")
+                        } else {
+                            Text(verbatim: Fmt.money(Currency.current.sized(600_000_000)))
+                        }
+                    }
+                    .font(.caption2)
+                    .foregroundStyle(Theme.textSecond)
                 }
             }
             .tint(Theme.accent)
+            Picker(selection: currencyChoice) {
+                ForEach(Currency.all) { c in
+                    Text(verbatim: c.label).tag(c.code)
+                }
+            } label: {
+                Text("통화")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            .tint(Theme.accentText)
+            // 데모의 통화를 바꿔도 데모를 끄면 사라진다 — 헷갈리지 않게 막아 둔다.
+            .disabled(demoActive)
         } header: {
             Text("표시")
+        } footer: {
+            Text("통화를 바꿔도 적어 둔 금액은 환산되지 않아요. 숫자는 그대로이고 단위만 바뀝니다. 시세 자동 종목만 새 통화로 다시 계산돼요.")
         }
     }
 

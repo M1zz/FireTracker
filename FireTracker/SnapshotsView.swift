@@ -59,7 +59,7 @@ struct SnapshotsView: View {
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer()
-            Text("\(Fmt.krw(s.netWorth))원")
+            Text(Fmt.money(s.netWorth))
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.accentText)
         }
@@ -115,12 +115,12 @@ struct SnapshotDetail: View {
                     AdaptiveRow {
                         Text("순자산")
                     } trailing: {
-                        Text("\(Fmt.krw(snapshot.netWorth))원")
+                        Text(Fmt.money(snapshot.netWorth))
                             .font(.system(.body, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.accentText)
                     }
                 }
-                Section("수입 / 지출 (원)") {
+                Section("수입 / 지출 (\(Fmt.unit))") {
                     TextField("월 수입", text: $income.asciiNumber).keyboardType(.numberPad)
                     TextField("월 지출", text: $expense.asciiNumber).keyboardType(.numberPad)
                 }
@@ -130,7 +130,7 @@ struct SnapshotDetail: View {
                     TextField("월 패시브 인컴", text: $passiveIncome.commaGrouped)
                         .keyboardType(.numberPad)
                 } header: {
-                    Text("패시브 인컴 (원)")
+                    Text("패시브 인컴 (\(Fmt.unit))")
                 } footer: {
                     Text("이 기록 시점의 월 배당·이자·월세 합계예요. 여정 탭 ‘패시브 인컴’ 차트의 점이 이 값입니다. 잘못 기록됐다면 고쳐서 저장하세요.")
                         .font(.caption)
@@ -150,7 +150,7 @@ struct SnapshotDetail: View {
                                     .foregroundStyle(Theme.textSecond)
                             }
                             Spacer()
-                            Text("\(Fmt.krw(entry.amount))원")
+                            Text(Fmt.money(entry.amount))
                                 .font(.subheadline.monospacedDigit())
                                 .foregroundStyle(Theme.textSecond)
                         }

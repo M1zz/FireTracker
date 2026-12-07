@@ -733,9 +733,6 @@ struct DashboardView: View {
         if !settings.goalConfigured {
             Button { showingQuickStart = true } label: {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("퇴사각")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.accentText)
                     Text("언제 그만둘 수 있을까요?")
                         .font(.title2.weight(.bold))
                         .foregroundStyle(Theme.textPrimary)
@@ -772,18 +769,13 @@ struct DashboardView: View {
     private var fireHeroContent: some View {
         let o = outlook
         return VStack(alignment: .leading, spacing: 10) {
-            AdaptiveRow {
-                Text("퇴사각")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.accentText)
-            } trailing: {
-                HStack(spacing: 2) {
-                    Text("내 목표")
-                    Image(systemName: "chevron.forward")
-                }
-                .font(.caption)
-                .foregroundStyle(Theme.accentText)
+            HStack(spacing: 2) {
+                Text("내 목표")
+                Image(systemName: "chevron.forward")
             }
+            .font(.caption)
+            .foregroundStyle(Theme.accentText)
+            .frame(maxWidth: .infinity, alignment: .trailing)
             if let date = o.date {
                 Text(o.years ?? 0 < 1.0 / 12.0 ? String(localized: "지금 그만둬도 돼요") : QuickStartView.monthText(date))
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))

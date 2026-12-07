@@ -186,9 +186,10 @@ enum Fmt {
         return negative ? "-" + c.frame(magnitude()) : c.frame(number)
     }
 
-    // 금액 칸 옆에 붙는 단위 — "원" · "$".
+    // 금액 칸 옆에 붙는 단위 — "원" · "USD".
+    // 기호($ · ¥)는 숫자 앞에 오는 글자라 칸 뒤에 두면 어색하다. 코드는 앞뒤 어디서나 읽힌다.
     static var unit: String {
-        Currency.current.isKRW ? String(localized: "원") : Currency.current.symbol
+        Currency.current.isKRW ? String(localized: "원") : Currency.current.code
     }
 
     static func percent(_ value: Double, fraction: Int = 1) -> String {

@@ -602,7 +602,7 @@ struct FutureMoneyRow: View {
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else if placeholder > 0 {
-                Text("비워 두면 자산에서 추정한 \(Fmt.money(placeholder))을 써요")
+                Text(String(localized: "비워 두면 자산에서 추정한 \(Fmt.money(placeholder))을 써요").josa)
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
@@ -875,7 +875,7 @@ struct SurvivalDetailView: View {
                     Text("어떻게 계산했나")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    Text("지금 굴릴 수 있는 돈 \(Fmt.money(c.investable))에서 시작해, 퇴사 전엔 해마다 \(Fmt.money(c.monthlySavings * 12))을 모으고, 퇴사 후엔 해마다 \(Fmt.money(c.annualSpendAfterQuit))을 써요. 해마다 수익률이 평균 \(Fmt.trimNumber(model.profile.realReturnPct))%, 출렁임 \(Fmt.trimNumber(model.profile.volatilityPct))%로 무작위로 정해지는 2,000가지 인생을 돌려, 끝까지 돈이 남은 비율을 셌어요.")
+                    Text(String(localized: "지금 굴릴 수 있는 돈 \(Fmt.money(c.investable))에서 시작해, 퇴사 전엔 해마다 \(Fmt.money(c.monthlySavings * 12))을 모으고, 퇴사 후엔 해마다 \(Fmt.money(c.annualSpendAfterQuit))을 써요. 해마다 수익률이 평균 \(Fmt.trimNumber(model.profile.realReturnPct))%, 출렁임 \(Fmt.trimNumber(model.profile.volatilityPct))%로 무작위로 정해지는 2,000가지 인생을 돌려, 끝까지 돈이 남은 비율을 셌어요.").josa)
                         .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)

@@ -2031,7 +2031,7 @@ struct AssetEditor: View {
     }
     private var openingSummary: String {
         let qty = openingQuantity > 0 ? "\(Fmt.number(openingQuantity))\(buyUnitLabel) · " : ""
-        return String(localized: "\(qty)\(Fmt.money(openingCost))으로 시작한 걸로 남겨요 (날짜·금액은 나중에 고칠 수 있어요)")
+        return String(localized: "\(qty)\(Fmt.money(openingCost))으로 시작한 걸로 남겨요 (날짜·금액은 나중에 고칠 수 있어요)").josa
     }
 
     private func seedOpeningTrade() {

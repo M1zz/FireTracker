@@ -898,9 +898,9 @@ private struct LifecycleSimSection: View {
         if let dep = result.depletionAge {
             reason = String(localized: "은퇴 후 \(dep)세에 자산이 바닥나요. 은퇴 후 월 생활비를 줄이거나, 은퇴를 늦추거나, 수익률·저축을 높여보세요.")
         } else if comfy {
-            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))을 써도 \(a.end)세에 \(Fmt.money(result.end))이 남아요.")
+            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))을 써도 \(a.end)세에 \(Fmt.money(result.end))이 남아요.").josa
         } else {
-            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))으로 \(a.end)세까지 버틸 수 있어요.")
+            reason = String(localized: "은퇴(\(a.retire)세) 후 월 \(Fmt.money(want))으로 \(a.end)세까지 버틸 수 있어요.").josa
         }
         return (feasible, comfy, headline, reason)
     }
@@ -1571,7 +1571,7 @@ private struct MortgageSimSection: View {
                         title: debtAdded ? String(localized: "부채로 추가됨") : String(localized: "이 대출을 자산에 부채로 추가"),
                         done: debtAdded,
                         confirmTitle: String(localized: "이 대출을 부채로 추가할까요?"),
-                        confirmMessage: String(localized: "남은 대출 잔액 \(Fmt.money(p))과 연 이자율 \(ratePct)%가 자산 탭에 ‘부채’로 등록됩니다."),
+                        confirmMessage: String(localized: "남은 대출 잔액 \(Fmt.money(p))과 연 이자율 \(ratePct)%가 자산 탭에 ‘부채’로 등록됩니다.").josa,
                         isPresented: $showAddConfirm,
                         action: addAsDebt
                     )
@@ -1776,7 +1776,7 @@ private struct SavingsSimSection: View {
                 return reached ? String(localized: "만기 \(Fmt.money(maturity)) · 목표 달성")
                                : String(localized: "만기 \(Fmt.money(maturity)) · 목표의 \(Fmt.percent(min(maturity / goalValue, 1), fraction: 0))")
             }
-            return String(localized: "만기에 \(Fmt.money(maturity))을 받아요")
+            return String(localized: "만기에 \(Fmt.money(maturity))을 받아요").josa
         }()
         VStack(alignment: .leading, spacing: 10) {
             SimResultHeader(title: headline, icon: reached ? "checkmark.seal.fill" : "banknote",
@@ -1857,7 +1857,7 @@ private struct SavingsSimSection: View {
                         title: cashAdded ? String(localized: "현금·예금에 추가됨") : String(localized: "이 \(kind == .deposit ? String(localized: "예금") : String(localized: "잔액"))을 자산에 추가"),
                         done: cashAdded,
                         confirmTitle: String(localized: "자산에 추가할까요?"),
-                        confirmMessage: String(localized: "\(kind == .deposit ? String(localized: "원금") : String(localized: "잔액")) \(Fmt.money(Double(principal) ?? 0))이 ‘현금·예금’으로 등록되고, 연 \(ratePct)% 이자가 패시브 인컴에 반영됩니다."),
+                        confirmMessage: String(localized: "\(kind == .deposit ? String(localized: "원금") : String(localized: "잔액")) \(Fmt.money(Double(principal) ?? 0))이 ‘현금·예금’으로 등록되고, 연 \(ratePct)% 이자가 패시브 인컴에 반영됩니다.").josa,
                         isPresented: $showAddConfirm,
                         action: addAsCash
                     )
@@ -3114,7 +3114,7 @@ private struct MoneyPowerSection: View {
     var body: some View {
         let month = perYear / 12
         VStack(alignment: .leading, spacing: 10) {
-            SimResultHeader(title: String(localized: "한 달에 \(Fmt.money(month))을 벌 수 있는 돈이에요"),
+            SimResultHeader(title: String(localized: "한 달에 \(Fmt.money(month))을 벌 수 있는 돈이에요").josa,
                             icon: "bolt.circle.fill", tint: Theme.positive) { showInfo = true }
 
             HStack(alignment: .top, spacing: 12) {

@@ -311,7 +311,7 @@ struct DashboardView: View {
         // 3) 패시브 인컴 — 있으면 좋은 신호 (선택의 영역).
         if monthlyPassiveIncome > 0 {
             out.append(.init(title: String(localized: "패시브 인컴"),
-                             detail: String(localized: "월 \(Fmt.money(monthlyPassiveIncome))이 들어와요"), level: .good, symbol: "dollarsign.arrow.circlepath"))
+                             detail: String(localized: "월 \(Fmt.money(monthlyPassiveIncome))이 들어와요").josa, level: .good, symbol: "dollarsign.arrow.circlepath"))
         } else {
             out.append(.init(title: String(localized: "패시브 인컴"),
                              detail: String(localized: "배당·월세·이자를 넣으면 들어오는 돈이 보여요"), level: .neutral, symbol: "dollarsign.circle"))
@@ -1142,7 +1142,7 @@ struct DashboardView: View {
                             .font(.caption)
                             .foregroundStyle(Theme.textSecond)
                     } else {
-                        Text("은퇴 후 월 생활비 \(Fmt.money(targetMonthlyExpense))을 모두 커버 · 월 \(Fmt.money(incomeSurplus)) 여유 🎉")
+                        Text(String(localized: "은퇴 후 월 생활비 \(Fmt.money(targetMonthlyExpense))을 모두 커버 · 월 \(Fmt.money(incomeSurplus)) 여유 🎉").josa)
                             .font(.caption)
                             .foregroundStyle(Theme.positive)
                     }
@@ -1197,7 +1197,7 @@ struct DashboardView: View {
                         .foregroundStyle(Theme.textSecond)
                 }
                 Spacer()
-                InfoPopoverButton(text: String(localized: "목표 패시브 인컴을 ‘지금 포트폴리오가 실제로 내는 수익률’로 나눠 필요한 자본을 계산해요. 같은 수익률을 유지한다고 가정한 값이라, 더 높은 배당·이자 전략을 쓰면 필요 자금은 줄어듭니다. 참고로 내 목표(한 해 생활비 ÷ 인출률) 기준 필요 자금은 \(Fmt.money(fireNumber))이에요."))
+                InfoPopoverButton(text: String(localized: "목표 패시브 인컴을 ‘지금 포트폴리오가 실제로 내는 수익률’로 나눠 필요한 자본을 계산해요. 같은 수익률을 유지한다고 가정한 값이라, 더 높은 배당·이자 전략을 쓰면 필요 자금은 줄어듭니다. 참고로 내 목표(한 해 생활비 ÷ 인출률) 기준 필요 자금은 \(Fmt.money(fireNumber))이에요.").josa)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -1230,7 +1230,7 @@ struct DashboardView: View {
                         .font(.caption)
                         .foregroundStyle(Theme.textSecond)
                     if fireNumber > 0 {
-                        Text("참고: 내 목표 기준 필요 자금은 \(Fmt.money(fireNumber))이에요.")
+                        Text(String(localized: "참고: 내 목표 기준 필요 자금은 \(Fmt.money(fireNumber))이에요.").josa)
                             .font(.caption)
                             .foregroundStyle(Theme.textSecond)
                     }
@@ -1589,7 +1589,7 @@ struct WhatIfView: View {
                 }
                 .inputBox()
                 if defaultAmount > 0 {
-                    Text("현재 총부채 \(Fmt.money(defaultAmount))이 기본값으로 들어가 있어요.")
+                    Text(String(localized: "현재 총부채 \(Fmt.money(defaultAmount))이 기본값으로 들어가 있어요.").josa)
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                 }

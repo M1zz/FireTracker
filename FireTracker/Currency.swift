@@ -106,3 +106,32 @@ struct Currency: Identifiable, Hashable {
     /// 원화 크기 문턱(세율 구간 등)에 견줄 때 — sized 의 거꾸로.
     func wonSized(_ amount: Double) -> Double { isKRW ? amount : amount * wonPerUnit }
 }
+
+// MARK: - 한국어 조사
+
+extension String {
+    /// 한국어 문장은 금액 뒤 조사를 "원"에 맞춰 적어 두었다("3,000원을"). 다른 통화를 고른 한국어 사용자에게는
+    /// 그 통화 이름의 끝소리에 맞게 바꾼다 — "$3,000을" → "$3,000를"(달러를), "¥3,000을"(엔을)은 그대로.
+    /// 원화이거나 한국어가 아니면 아무것도 하지 않는다.
+    var josa: String {
+        let c = Currency.current
+        guard !c.isKRW, Locale.current.language.languageCode?.identifier == "ko",
+              var name = Locale(identifier: "ko_KR").localizedString(forCurrencyCode: c.code) else { return self }
+        // "일본 엔화" · "중국 위안화" 는 금액 뒤에서 "엔" · "위안" 으로 읽는다.
+        if name.hasSuffix("화") { name.removeLast() }
+        guard let last = name.unicodeScalars.last, (0xAC00...0xD7A3).contains(last.value) else { return self }
+        let final = (last.value - 0xAC00) % 28      // 0 = 받침 없음, 8 = ㄹ
+        guard final == 0 || final == 8 else { return self }
+        let swaps: [(String, String)] = final == 0
+            ? [("이에요", "예요"), ("으로", "로"), ("을", "를"), ("이", "가"), ("은", "는"), ("과", "와")]
+            : [("으로", "로")]                       // ㄹ 받침: 루블로 · 헤알로
+        let symbol = c.symbol.isEmpty ? "[0-9]" : NSRegularExpression.escapedPattern(for: c.symbol)
+        var out = self
+        for (from, to) in swaps {
+            // 금액의 끝(숫자 · 만 · 억 · 조 · 천 · 기호) 바로 뒤, 낱말이 끝나는 자리의 조사만.
+            out = out.replacingOccurrences(of: "(?<=[0-9만억조천]|\(symbol))\(from)(?=[\\s,.]|$)",
+                                           with: to, options: .regularExpression)
+        }
+        return out
+    }
+}

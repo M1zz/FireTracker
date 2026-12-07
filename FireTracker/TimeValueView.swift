@@ -264,12 +264,12 @@ struct TimeSimSection: View {
     private var incomeSourceNote: String {
         if tvNum(netMonthly) > 0 {
             if let r = latestWageRecord {
-                return String(localized: "직접 적은 금액으로 계산해요. 구매력 탭 기록은 \(r.year)년 \(tvWon(r.monthly))이에요.")
+                return String(localized: "직접 적은 금액으로 계산해요. 구매력 탭 기록은 \(r.year)년 \(tvWon(r.monthly))이에요.").josa
             }
             return String(localized: "세전이 아니라 실제로 통장에 들어오는 금액으로 적어야 시급이 정직해져요.")
         }
         if let r = latestWageRecord {
-            return String(localized: "구매력 탭에 적어 둔 \(r.year)년 월급 \(tvWon(r.monthly))을 쓰고 있어요. 근로시간만 넣으면 시급이 나와요.")
+            return String(localized: "구매력 탭에 적어 둔 \(r.year)년 월급 \(tvWon(r.monthly))을 쓰고 있어요. 근로시간만 넣으면 시급이 나와요.").josa
         }
         if wageCountry != "KR", Currency.current.isKRW {
             let c = CPIData.country(wageCountry)
@@ -768,7 +768,7 @@ struct TimeSimSection: View {
                     Text("\(horizon)년 뒤 \(tvHours(usable))으로 돌아와요")
                         .font(.system(.title3, design: .rounded).weight(.bold))
                         .foregroundStyle(usable < 1 ? Theme.negative : Theme.positive)
-                    Text("\(tvWon(marginalWage))을 받아 연 \(Fmt.percent(annualReturn))로 굴리면 \(tvWon(marginalWage * pow(1 + annualReturn, Double(horizon))))이 되지만, 그때 시급은 \(tvWon(futureWage))이에요. 되사면 \(tvHours(back)), 체력 할인까지 넣으면 \(tvHours(usable))이에요.")
+                    Text(String(localized: "\(tvWon(marginalWage))을 받아 연 \(Fmt.percent(annualReturn))로 굴리면 \(tvWon(marginalWage * pow(1 + annualReturn, Double(horizon))))이 되지만, 그때 시급은 \(tvWon(futureWage))이에요. 되사면 \(tvHours(back)), 체력 할인까지 넣으면 \(tvHours(usable))이에요.").josa)
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)

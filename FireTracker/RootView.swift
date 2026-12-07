@@ -571,6 +571,7 @@ enum Onboarding {
 // `-shotSheet sell|future|mood|import|paywall|gift|takehome|lifeinfo` 를 더하면 그 화면을 시트로 바로 띄우고, `-shotScroll 0.5` 면
 // 스크롤 화면을 그 높이(0 위 ~ 1 아래)에서 연다(언어별 레이아웃 점검용).
 // `gift` 는 인앱 상품 심사 이미지용 — 선물 상품을 사는 화면.
+// `-shotCurrency USD` 면 데모 데이터를 그 통화로 넣는다(언어권마다 그 나라 통화 · 세금으로 찍을 때).
 enum ShotMode {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "shotMode") }
     static var sheet: String? { isOn ? UserDefaults.standard.string(forKey: "shotSheet") : nil }
@@ -582,6 +583,7 @@ enum ShotMode {
         guard isOn else { return }
         // 언어마다 데모 자산 이름이 그 언어로 들어가도록 매번 새로 넣는다.
         if demoActive { try? DemoData.disable(context: context) }
+        if let code = UserDefaults.standard.string(forKey: "shotCurrency") { Currency.current = Currency.named(code) }
         try? DemoData.enable(context: context)
         // 계산 탭 스크린샷은 질문 목록이 아니라 계산기를 찍는다.
         UserDefaults.standard.set(SimMode.allCases.map(\.metricKey).joined(separator: ","), forKey: CalcShelf.key)

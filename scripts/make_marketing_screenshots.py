@@ -3,6 +3,7 @@
 """App Store 마케팅 스크린샷: 원본 캡처 + 헤드라인 → HTML → 헤드리스 Chrome (appstore-assets 스킬).
 
 사용법: python3 scripts/make_marketing_screenshots.py [--pad] [언어 ...]   (없으면 전부)
+        --only=05 면 아이폰 그림 중 이름이 05 로 시작하는 장만 다시 만든다(다른 장의 바이트를 건드리지 않는다).
         --pad 면 iPad 13" 제출본(2064x2752, ipad-NN-….png)을 만든다. 원본은 capture_ipad_screenshots.sh.
         --mac 이면 맥 제출본(2880x1800, mac-NN-….png)을 만든다. 원본은 capture_mac_screenshots.sh.
 
@@ -24,6 +25,7 @@ STORE = {"ko": "ko", "en": "en", "en-GB": "en-GB", "ja": "ja", "zh-Hans": "zh-Ha
 
 # 파일 · 배치 · 언어별 (헤드라인, 보조 문장)
 # 원본은 데모 데이터(설정 ▸ 데모)로 찍고, 맨 위 '데모 데이터로 보는 중' 띠를 잘라 냈다(1320x2702).
+# iPad · 맥 그림(PAD_SHOTS · MAC_SHOTS)은 이 목록의 번호로 제목을 가져간다 — 앞 네 장의 순서를 바꾸지 않는다.
 SHOTS = [
     ("01-dashboard.png", "hero-bleed",  {"ko": ("퇴사까지 남은 거리,<br>숫자로 확인하세요", "목표 달성률과 지난주 대비 변화를 한눈에"), "en": ("See how far you are<br>from quitting, in numbers", "Goal progress and weekly change at a glance"), "en-GB": ("See how far you are<br>from quitting, in numbers", "Goal progress and weekly change at a glance"), "ja": ("退職までの距離を、<br>数字で確かめよう", "目標達成率と先週からの変化がひと目で"), "zh-Hans": ("距离辞职还有多远，<br>用数字确认", "目标达成率与周变化一目了然"), "zh-Hant": ("距離離職還有多遠，<br>用數字確認", "目標達成率與週變化一目瞭然"), "es": ("Mide con números<br>cuánto falta para dejarlo", "Progreso del objetivo y cambio semanal de un vistazo"), "de": ("Wie weit ist dein Ausstieg?<br>Prüf es mit Zahlen", "Zielfortschritt und Wochenänderung auf einen Blick"), "fr": ("Mesurez en chiffres<br>la distance jusqu’au départ", "Avancement et variation hebdomadaire d’un coup d’œil"), "it": ("Misura con i numeri<br>quanto manca all’uscita", "Avanzamento e variazione settimanale a colpo d’occhio"), "pt-BR": ("Meça em números<br>a distância até a saída", "Progresso da meta e variação semanal num relance"), "ru": ("Расстояние до ухода<br>— в цифрах", "Прогресс цели и изменения за неделю с первого взгляда"), "th": ("ระยะทางสู่วันออกจากงาน<br>ดูด้วยตัวเลข", "ความคืบหน้าเป้าหมายและการเปลี่ยนแปลงรายสัปดาห์"), "vi": ("Khoảng cách đến ngày nghỉ việc,<br>xem bằng con số", "Tiến độ mục tiêu và thay đổi theo tuần trong tầm mắt"), "cs": ("Vzdálenost k odchodu<br>změřte čísly", "Plnění cíle a týdenní změna na první pohled"), "da": ("Mål afstanden til dit stop<br>med tal", "Målfremdrift og ugens ændring med ét blik"), "el": ("Μετρήστε με αριθμούς<br>την απόσταση ως την αποχώρηση", "Πρόοδος στόχου και εβδομαδιαία αλλαγή με μια ματιά"), "fi": ("Mittaa lopetukseen<br>jäävä matka luvuilla", "Tavoitteen eteneminen ja viikon muutos yhdellä silmäyksellä"), "id": ("Ukur jarak menuju<br>tanggal berhenti dengan angka", "Progres target dan perubahan mingguan sekilas"), "nb": ("Mål avstanden til sluttdatoen<br>med tall", "Målfremdrift og ukens endring med ett blikk"), "nl": ("Meet met cijfers<br>hoe ver je stopdatum is", "Doelvoortgang en weekverschil in één oogopslag"), "pl": ("Zmierz liczbami<br>dystans do odejścia", "Postęp celu i zmiana tygodniowa jednym spojrzeniem"), "sv": ("Mät avståndet till slutdatumet<br>med siffror", "Målframsteg och veckans förändring med en blick"), "tr": ("Bırakmaya kalan mesafeyi<br>rakamlarla görün", "Hedef ilerlemesi ve haftalık değişim tek bakışta")}),
     ("02-assets.png",    "left-text",   {"ko": ("흩어진 자산을<br>한 곳에", "부동산, 주식, 연금, 대출까지 모아 봐요"), "en": ("All your assets<br>in one place", "Property, stocks, pensions and loans together"), "en-GB": ("All your assets<br>in one place", "Property, stocks, pensions and loans together"), "ja": ("散らばった資産を<br>1か所に", "不動産、株式、年金、ローンまでまとめて確認"), "zh-Hans": ("把分散的资产<br>放在一处", "房产、股票、养老金、贷款一并查看"), "zh-Hant": ("把分散的資產<br>放在一處", "房產、股票、退休金、貸款一併檢視"), "es": ("Tus activos dispersos,<br>en un solo lugar", "Inmuebles, acciones, pensiones y préstamos juntos"), "de": ("Dein verstreutes Vermögen<br>an einem Ort", "Immobilien, Aktien, Renten und Kredite zusammen"), "fr": ("Vos actifs dispersés,<br>au même endroit", "Immobilier, actions, retraites et prêts réunis"), "it": ("Il tuo patrimonio sparso,<br>in un posto solo", "Immobili, azioni, pensioni e prestiti insieme"), "pt-BR": ("Seus ativos espalhados,<br>num só lugar", "Imóveis, ações, previdência e empréstimos juntos"), "ru": ("Рассеянные активы<br>в одном месте", "Недвижимость, акции, пенсии и кредиты вместе"), "th": ("สินทรัพย์ที่กระจัดกระจาย<br>รวมไว้ที่เดียว", "อสังหาริมทรัพย์ หุ้น บำนาญ และเงินกู้"), "vi": ("Tài sản rải rác,<br>gom về một nơi", "Bất động sản, cổ phiếu, hưu trí và khoản vay"), "cs": ("Rozptýlený majetek<br>na jednom místě", "Nemovitosti, akcie, důchody i úvěry pohromadě"), "da": ("Dine spredte aktiver<br>samlet ét sted", "Ejendom, aktier, pension og lån sammen"), "el": ("Τα διάσπαρτα περιουσιακά<br>σε ένα σημείο", "Ακίνητα, μετοχές, συντάξεις και δάνεια μαζί"), "fi": ("Hajallaan olevat varat<br>yhteen paikkaan", "Kiinteistöt, osakkeet, eläkkeet ja lainat yhdessä"), "id": ("Aset yang tersebar,<br>dikumpulkan di satu tempat", "Properti, saham, pensiun, dan pinjaman bersama"), "nb": ("Spredte eiendeler<br>samlet på ett sted", "Eiendom, aksjer, pensjon og lån sammen"), "nl": ("Je verspreide bezittingen<br>op één plek", "Vastgoed, aandelen, pensioenen en leningen samen"), "pl": ("Rozproszone aktywa<br>w jednym miejscu", "Nieruchomości, akcje, emerytury i kredyty razem"), "sv": ("Dina utspridda tillgångar<br>på ett ställe", "Fastigheter, aktier, pension och lån samlat"), "tr": ("Dağınık varlıklarınız<br>tek yerde", "Gayrimenkul, hisse, emeklilik ve krediler birlikte")}),
@@ -31,11 +33,41 @@ SHOTS = [
     ("04-loan.png",      "dark",        {"ko": ("대출, 저축, 은퇴까지<br>계산해 봐요", "계산한 결과는 저장해 두고 다시 불러와요"), "en": ("From loans to savings<br>to retirement", "Save results and pick them up later"), "en-GB": ("From loans to savings<br>to retirement", "Save results and pick them up later"), "ja": ("ローンも貯蓄も<br>退職後も計算", "計算結果は保存して、いつでも呼び出せます"), "zh-Hans": ("贷款、储蓄、退休，<br>都能计算", "计算结果可保存，随时再次调出"), "zh-Hant": ("貸款、儲蓄、退休，<br>都能計算", "計算結果可儲存，隨時再次叫出"), "es": ("Préstamos, ahorro<br>y retiro, calculados", "Guarda los resultados y vuélvelos a cargar"), "de": ("Kredite, Sparen und<br>Ruhestand berechnen", "Speichere Ergebnisse und lade sie später wieder"), "fr": ("Prêts, épargne et<br>retraite calculés", "Enregistrez les résultats et rechargez-les plus tard"), "it": ("Prestiti, risparmio e<br>pensione calcolati", "Salva i risultati e ricaricali più tardi"), "pt-BR": ("Empréstimos, poupança<br>e aposentadoria", "Salve os resultados e recarregue depois"), "ru": ("Кредиты, накопления<br>и пенсия — в расчёт", "Сохраняйте результаты и загружайте позже"), "th": ("เงินกู้ เงินออม<br>และเกษียณ คำนวณได้", "บันทึกผลลัพธ์แล้วเรียกกลับมาใช้ภายหลัง"), "vi": ("Khoản vay, tiết kiệm<br>và nghỉ hưu", "Lưu kết quả để tải lại khi cần"), "cs": ("Úvěry, spoření<br>i odchod spočítáte", "Výsledky uložte a později znovu načtěte"), "da": ("Lån, opsparing og<br>pension beregnes", "Gem resultater og indlæs dem senere"), "el": ("Δάνεια, αποταμίευση<br>και σύνταξη υπολογισμένα", "Αποθηκεύστε τα αποτελέσματα και φορτώστε τα αργότερα"), "fi": ("Lainat, säästäminen<br>ja eläke laskettuna", "Tallenna tulokset ja lataa ne myöhemmin"), "id": ("Pinjaman, tabungan,<br>dan pensiun terhitung", "Simpan hasil dan muat kembali nanti"), "nb": ("Lån, sparing og<br>pensjon beregnes", "Lagre resultater og last dem inn senere"), "nl": ("Leningen, sparen<br>en pensioen berekend", "Bewaar resultaten en laad ze later weer"), "pl": ("Kredyty, oszczędzanie<br>i emerytura policzone", "Zapisz wyniki i wczytaj je później"), "sv": ("Lån, sparande och<br>pension uträknat", "Spara resultat och läs in dem senare"), "tr": ("Kredi, birikim ve<br>emeklilik hesaplanır", "Sonuçları kaydedin, sonra yeniden yükleyin")}),
 ]
 
+# 다섯째 장 — 세후 계산 근거. 언어마다 그 언어권의 통화 · 나라로 찍는다(scripts/capture_takehome_screenshots.sh).
+# 표가 가득한 화면이라 기울이지 않는다 — 기울이면 이름과 금액이 한 줄씩 어긋나 보인다.
+SHOTS.append(("05-takehome.png", "hero-bleed", {
+    "ko": ("내 통화로 보고<br>내 나라 세금으로 계산", "세후 연봉과 계산 근거를 한눈에 보여 줘요"),
+    "en": ("Your currency,<br>your country's taxes", "See your take-home pay and how it's worked out"),
+    "en-GB": ("Your currency,<br>your country's taxes", "See your take-home pay and how it's worked out"),
+    "ja": ("自分の通貨と<br>自国の税制で手取り計算", "手取り年収と計算の根拠がひと目でわかります"),
+    "zh-Hans": ("用你的货币，<br>按本国税制算税后", "税后年薪和计算依据一目了然"),
+    "zh-Hant": ("用你的貨幣，<br>依本國稅制算稅後", "稅後年薪和計算依據一目了然"),
+    "es": ("Tu moneda,<br>los impuestos de tu país", "Tu sueldo neto y cómo se calcula, de un vistazo"),
+    "de": ("Deine Währung,<br>Steuern deines Landes", "Dein Nettogehalt und wie es berechnet wird"),
+    "fr": ("Votre devise,<br>les impôts de votre pays", "Votre salaire net et le détail du calcul"),
+    "it": ("La tua valuta,<br>le tasse del tuo Paese", "Lo stipendio netto e come viene calcolato"),
+    "pt-BR": ("Sua moeda,<br>os impostos do seu país", "Seu salário líquido e como ele é calculado"),
+    "ru": ("Ваша валюта,<br>налоги вашей страны", "Зарплата после налогов и как она посчитана"),
+    "th": ("สกุลเงินของคุณ<br>ภาษีของประเทศคุณ", "ดูรายได้หลังหักภาษีพร้อมที่มาของตัวเลข"),
+    "vi": ("Tiền tệ của bạn,<br>thuế của nước bạn", "Xem lương sau thuế và cách tính"),
+    "cs": ("Vaše měna,<br>daně vaší země", "Čistá mzda i způsob výpočtu na první pohled"),
+    "da": ("Din valuta,<br>dit lands skat", "Se din løn efter skat, og hvordan den er beregnet"),
+    "el": ("Το νόμισμά σας,<br>οι φόροι της χώρας σας", "Ο καθαρός μισθός και πώς υπολογίζεται"),
+    "fi": ("Oma valuuttasi,<br>oman maasi verot", "Näet nettopalkkasi ja miten se on laskettu"),
+    "id": ("Mata uang Anda,<br>pajak negara Anda", "Lihat gaji bersih dan cara menghitungnya"),
+    "nb": ("Din valuta,<br>ditt lands skatt", "Se lønnen etter skatt og hvordan den er beregnet"),
+    "nl": ("Jouw valuta,<br>belasting van je land", "Je nettosalaris en hoe het is berekend"),
+    "pl": ("Twoja waluta,<br>podatki twojego kraju", "Pensja netto i sposób jej wyliczenia"),
+    "sv": ("Din valuta,<br>ditt lands skatter", "Se lönen efter skatt och hur den räknats ut"),
+    "tr": ("Kendi para biriminiz,<br>ülkenizin vergileri", "Net maaşınızı ve nasıl hesaplandığını görün"),
+}))
+
 # 아랍어 (한 줄이 너무 길어지면 파이썬 3.9 가 줄을 읽다 글자를 끊는다 — 따로 더한다)
 AR = [("كم بقي على استقالتك؟<br>اعرفه بالأرقام", "نسبة إنجاز الهدف وتغيّر الأسبوع في لمحة"),
       ("أصولك المتفرقة<br>في مكان واحد", "العقارات والأسهم والمعاشات والقروض معًا"),
       ("طريقك إلى الهدف<br>واضح أمامك", "أهداف كل فترة والادخار الذي تحتاجه"),
-      ("احسب القروض<br>والادخار والتقاعد", "احفظ النتائج وارجع إليها متى شئت")]
+      ("احسب القروض<br>والادخار والتقاعد", "احفظ النتائج وارجع إليها متى شئت"),
+      ("عملتك<br>وأنظمة بلدك", "راتبك الصافي وطريقة حسابه أمامك")]
 for (_, _, texts), ar in zip(SHOTS, AR):
     texts["ar"] = ar
 
@@ -177,13 +209,15 @@ def raw_for(lang, fname):
     return p if p.exists() else RAW / fname
 
 
-def main(langs):
+def main(langs, only=None):
     tmp = pathlib.Path(tempfile.mkdtemp())
     vals = dict(THEME, W=W, H=H)
     for lang in langs:
         out_dir = OUT / STORE[lang]
         out_dir.mkdir(parents=True, exist_ok=True)
         for fname, layout, texts in SHOTS:
+            if only and not fname.startswith(only):
+                continue
             h, s = texts[lang]
             src = raw_for(lang, fname)
             assert src.exists(), f"원본 없음: {src}"
@@ -272,4 +306,6 @@ if __name__ == "__main__":
         args.remove("--pad")
         main_pad(args or list(STORE))
     else:
-        main(args or list(STORE))
+        only = next((a.split("=", 1)[1] for a in args if a.startswith("--only=")), None)
+        args = [a for a in args if not a.startswith("--only=")]
+        main(args or list(STORE), only)

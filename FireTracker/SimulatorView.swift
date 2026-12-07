@@ -327,6 +327,7 @@ struct SimOption: Identifiable {
 // 조작 패널에서 바꿀 수 있는 값 하나. value 가 있으면 슬라이더, options 가 있으면 선택 칩.
 struct SimLever: Identifiable {
     let id: String               // 칩 라벨
+    var label: String? = nil     // 칩에 다른 이름을 보일 때(고른 칸은 id 로 기억한다)
     var value: Binding<Double>? = nil
     var range: ClosedRange<Double> = 0...1
     var step: Double = 1
@@ -334,6 +335,8 @@ struct SimLever: Identifiable {
     var unit: Double = 1         // 직접 입력 단위(원화 금액은 만원)
     var unitLabel: String = ""
     var options: [SimOption] = []
+
+    var name: String { label ?? id }
 
     // 지금 값이 기본 범위를 벗어나 있어도 슬라이더가 그 값을 품도록 넓힌다.
     static func fit(_ r: ClosedRange<Double>, _ v: Double) -> ClosedRange<Double> {
@@ -435,7 +438,7 @@ struct SimLeverPanel<Trailing: View, Footer: View>: View {
                         }
                         .tint(Theme.accent)
                         // 원시 숫자 대신 화면에 보이는 값(단위 포함)을 읽게 한다.
-                        .accessibilityLabel(Text(LocalizedStringKey(lv.id)))
+                        .accessibilityLabel(Text(LocalizedStringKey(lv.name)))
                         .accessibilityValue(lv.text)
                         stepButton("plus") { nudge(lv, v, 1) }
                     }
@@ -450,7 +453,7 @@ struct SimLeverPanel<Trailing: View, Footer: View>: View {
         .background(Theme.surfaceHigh.opacity(0.6))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .tapFeedback(.selection, trigger: current?.text ?? "")
-        .alert("\(current?.id ?? "") 직접 입력", isPresented: $typing) {
+        .alert("\(String(localized: String.LocalizationValue(current?.name ?? ""))) 직접 입력", isPresented: $typing) {
             TextField(current?.unitLabel ?? "", text: $draft.asciiNumber)
                 .keyboardType(.decimalPad)
             Button("취소", role: .cancel) {}
@@ -485,7 +488,7 @@ struct SimLeverPanel<Trailing: View, Footer: View>: View {
                             selection = l.id
                             withAnimation { proxy.scrollTo(l.id, anchor: .center) }
                         } label: {
-                            Text(LocalizedStringKey(l.id))
+                            Text(LocalizedStringKey(l.name))
                                 .font(.caption.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
@@ -1198,7 +1201,11 @@ private struct LifecycleSimSection: View {
         switch l {
         case .retireMonthly: return .money(l.rawValue, $retireMonthly, 500_000...15_000_000, step: 100_000, prefix: String(localized: "월 "))
         case .living:        return .money(l.rawValue, $monthlyLiving, 500_000...10_000_000, step: 100_000, prefix: String(localized: "월 "))
-        case .salary:        return .money(l.rawValue, $grossSalary, 10_000_000...300_000_000, step: 1_000_000, prefix: String(localized: "연 "))
+        case .salary:
+            // 세금을 계산하는지에 따라 이 칸이 세전인지 세후인지 이름으로 바로 알린다.
+            var lv = SimLever.money(l.rawValue, $grossSalary, 10_000_000...300_000_000, step: 1_000_000, prefix: String(localized: "연 "))
+            lv.label = TakeHome.country(saved: taxRegion) == nil ? "세후 연봉" : "세전 연봉"
+            return lv
         case .startAsset:    return .money(l.rawValue, $startAsset, 0...3_000_000_000, step: 10_000_000)
         case .passive:       return .money(l.rawValue, $passiveMonthly, 0...5_000_000, step: 50_000, prefix: String(localized: "월 "))
         case .pension:       return .money(l.rawValue, $retirePension, 0...5_000_000, step: 50_000, prefix: String(localized: "월 "))

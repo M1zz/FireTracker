@@ -264424,6 +264424,450 @@
           }
         }
       }
+    },
+    "주세는 넣지 않았어요. 실제 세후는 이보다 적어요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يشمل ضريبة الولاية أو المقاطعة. صافي دخلك الفعلي أقل."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nezahrnuje daň státu či provincie. Skutečný čistý příjem je nižší."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uden delstats- eller provinsskat. Din reelle løn efter skat er lavere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Steuern des Bundesstaats bzw. der Provinz. Dein tatsächliches Netto ist niedriger."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν περιλαμβάνεται ο πολιτειακός ή επαρχιακός φόρος. Το πραγματικό καθαρό είναι χαμηλότερο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State or provincial tax isn't included. Your real take-home is lower."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State or provincial tax isn't included. Your real take-home is lower."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No incluye el impuesto estatal o provincial. Tu neto real es menor."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osavaltion tai provinssin veroa ei ole mukana. Todellinen nettosi on pienempi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hors impôt de l’État ou de la province. Votre net réel est plus bas."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum termasuk pajak negara bagian atau provinsi. Gaji bersih sebenarnya lebih kecil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non include l’imposta statale o provinciale. Il netto reale è più basso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "州税は含まれていません。実際の手取りはこれより少なくなります。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uten delstats- eller provinsskatt. Reell lønn etter skatt er lavere."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonder belasting van de staat of provincie. Je werkelijke netto is lager."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez podatku stanowego lub prowincjonalnego. Rzeczywista kwota netto jest niższa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não inclui o imposto estadual ou provincial. Seu líquido real é menor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налог штата или провинции не учтён. Реальная сумма на руки меньше."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstats- eller provinsskatt ingår inte. Din verkliga lön efter skatt är lägre."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่รวมภาษีของรัฐหรือมณฑล เงินที่ได้รับจริงจะน้อยกว่านี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyalet vergisi dahil değil. Gerçek net tutar daha düşük."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa tính thuế bang hoặc tỉnh bang. Thực nhận thực tế sẽ thấp hơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未计入州税（省税），实际到手会更少。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未計入州稅（省稅），實際到手會更少。"
+          }
+        }
+      }
+    },
+    "미국 · 캐나다 주세 계산" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضريبة الولايات والمقاطعات في أمريكا وكندا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daně států a provincií v USA a Kanadě"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstats- og provinsskat i USA og Canada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuern der Bundesstaaten und Provinzen (USA, Kanada)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πολιτειακός και επαρχιακός φόρος σε ΗΠΑ και Καναδά"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State and provincial tax for the US and Canada"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State and provincial tax for the US and Canada"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impuesto estatal y provincial de EE. UU. y Canadá"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdysvaltain ja Kanadan osavaltio- ja provinssiverot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impôt des États et provinces (États-Unis, Canada)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pajak negara bagian dan provinsi AS dan Kanada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta statale e provinciale per USA e Canada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アメリカ・カナダの州税計算"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstats- og provinsskatt i USA og Canada"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belasting per staat en provincie (VS, Canada)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatki stanowe i prowincjonalne w USA i Kanadzie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposto estadual e provincial dos EUA e do Canadá"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налоги штатов и провинций США и Канады"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstats- och provinsskatt i USA och Kanada"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ภาษีรัฐและมณฑลของสหรัฐฯ และแคนาดา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABD ve Kanada için eyalet vergisi"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thuế bang và tỉnh bang của Mỹ, Canada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "美国、加拿大的州税计算"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "美國、加拿大的州稅計算"
+          }
+        }
+      }
+    },
+    "사는 주를 고르면 주세까지 넣어 세후를 계산해요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر الولاية أو المقاطعة التي تعيش فيها ليشمل صافي الدخل ضريبتها أيضًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte stát nebo provincii, kde žijete, a čistý příjem zahrne i tuto daň."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg den delstat eller provins, du bor i, så regnes den skat også med."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle deinen Bundesstaat oder deine Provinz – dann ist auch diese Steuer im Netto berücksichtigt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε την πολιτεία ή την επαρχία όπου ζείτε και το καθαρό θα περιλαμβάνει και αυτόν τον φόρο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the state or province you live in and your take-home includes its tax too."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the state or province you live in and your take-home includes its tax too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige el estado o la provincia donde vives y el neto incluirá también ese impuesto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse osavaltio tai provinssi, jossa asut, niin nettoon lasketaan sekin vero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez votre État ou votre province et le net tiendra aussi compte de cet impôt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih negara bagian atau provinsi tempat tinggalmu, dan gaji bersih ikut menghitung pajaknya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli lo stato o la provincia in cui vivi e il netto terrà conto anche di quell’imposta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "住んでいる州を選ぶと、州税まで含めて手取りを計算します。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg delstaten eller provinsen du bor i, så regnes den skatten også med."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies de staat of provincie waar je woont en die belasting telt ook mee in je netto."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz stan lub prowincję, w której mieszkasz, a kwota netto uwzględni także ten podatek."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o estado ou a província onde você mora e o líquido também considera esse imposto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите штат или провинцию, где живёте, — и в расчёт на руки войдёт и этот налог."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj den delstat eller provins du bor i, så räknas den skatten också med."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกรัฐหรือมณฑลที่อยู่ แล้วเงินได้สุทธิจะรวมภาษีส่วนนั้นด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaşadığın eyaleti seç; net tutar o vergiyi de içersin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn bang hoặc tỉnh bang bạn sống để thực nhận tính cả khoản thuế đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择居住的州（省），把州税也算进到手收入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇居住的州（省），把州稅也算進到手收入。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

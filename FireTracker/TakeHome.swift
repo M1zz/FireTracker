@@ -77,6 +77,17 @@ enum TakeHome {
         }
     }
 
+    /// 결과를 크게 바꾸는 가정 · 빠진 것 — 근거 화면까지 가지 않아도 세후 금액 바로 아래에 한 줄로 보인다.
+    enum Caveat {
+        case stateTax
+
+        var text: String {
+            switch self {
+            case .stateTax: return String(localized: "주세는 넣지 않았어요. 실제 세후는 이보다 적어요.")
+            }
+        }
+    }
+
     // MARK: 나라
 
     struct Country: Identifiable {
@@ -87,6 +98,7 @@ enum TakeHome {
         let year: String
         let basis: [Basis]
         let excluded: [Excluded]
+        var caveat: Caveat? = nil
         let sources: [Source]
         let lines: (Double) -> [Line]
 
@@ -764,6 +776,7 @@ extension TakeHome {
                       [.init(name: "Standard deduction", value: num(standardDeduction))] + rates.rows),
             ],
             excluded: [.regional, .pension, .family, .personal],
+            caveat: .stateTax,
             sources: [
                 Source("IRS — Tax inflation adjustments for tax year 2026", "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"),
                 Source("IRS — Topic no. 751, Social Security and Medicare", "https://www.irs.gov/taxtopics/tc751"),
@@ -799,6 +812,7 @@ extension TakeHome {
                       ]),
             ],
             excluded: [.regional, .pension, .family, .personal],
+            caveat: .stateTax,
             sources: [
                 Source("CRA — Federal tax rates and brackets", "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"),
                 Source("CRA — CPP contribution rates, maximums and exemptions", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"),

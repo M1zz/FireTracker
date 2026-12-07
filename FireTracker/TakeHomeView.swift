@@ -39,6 +39,7 @@ struct TakeHomeRow: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                if let caveat = country.caveat { TakeHomeCaveat(caveat: caveat) }
                 NavigationLink {
                     TakeHomeBasisView(country: country, gross: gross)
                 } label: {
@@ -53,6 +54,18 @@ struct TakeHomeRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+/// 결과를 크게 바꾸는 가정 · 빠진 것 한 줄 — 세금 줄과 근거 화면 맨 위에 같은 모양으로.
+private struct TakeHomeCaveat: View {
+    let caveat: TakeHome.Caveat
+
+    var body: some View {
+        Label(caveat.text, systemImage: "exclamationmark.circle")
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.orange)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -71,6 +84,7 @@ struct TakeHomeBasisView: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let caveat = country.caveat { TakeHomeCaveat(caveat: caveat) }
                 }
 
                 SimInfoCard(title: String(localized: "내 연봉으로 계산하면")) {

@@ -680,6 +680,8 @@ private struct LifecycleSimSection: View {
     // Fagereng(2020)·Piketty 근거이되 '낙관 가정'이므로 기본은 꺼둔다.
     @AppStorage("sim.life.scaleReturns") private var scaleReturns = false
     @AppStorage("sim.life.seeded")       private var seeded = false
+    // 세금 기준 나라 — 비어 있으면 통화와 기기 지역으로 알아서 고른다.
+    @AppStorage(TakeHome.storageKey)     private var taxRegion = ""
 
     @Environment(\.modelContext) private var context
     @State private var showReflectConfirm = false
@@ -717,19 +719,11 @@ private struct LifecycleSimSection: View {
         let phase: String
     }
 
-    // 세전 연봉 → 세후 근사 (사회보험료 + 누진세 실효율 구간 근사).
-    private func netAnnual(_ gross: Double) -> Double {
-        // 구간은 원화 크기다 — 다른 통화의 연봉은 같은 크기로 견준다.
-        let rate: Double
-        switch Currency.current.wonSized(gross) {
-        case ..<30_000_000:  rate = 0.90
-        case ..<50_000_000:  rate = 0.86
-        case ..<80_000_000:  rate = 0.82
-        case ..<120_000_000: rate = 0.76
-        case ..<200_000_000: rate = 0.70
-        default:             rate = 0.62
-        }
-        return gross * rate
+    // 세전 연봉 → 세후. 세금 기준 나라의 규칙으로 계산하고(TakeHome), 나라가 없으면 연봉을 세후로 보고 그대로 쓴다.
+    // 한 번 그릴 때 수만 번 부르므로 나라는 한 번만 찾는다.
+    private var netAnnual: (Double) -> Double {
+        let country = TakeHome.country(saved: taxRegion)
+        return { country?.breakdown($0).net ?? $0 }
     }
 
     // B — 규모별 수익률. 자산이 클수록 연 수익률을 단계적으로 더한다(낙관 가정).
@@ -758,6 +752,7 @@ private struct LifecycleSimSection: View {
     // 희망 월수령액(물가 반영)을 꺼내 쓴다. 자산엔 매년 수익률이 붙는다.
     private var sim: (points: [LifePoint], peak: Double, end: Double, depletionAge: Int?, crossoverAge: Int?) {
         let a = ages
+        let netAnnual = netAnnual
         var asset = Double(startAsset) ?? 0
         let r = (Double(returnPct) ?? 0) / 100
         let infl = (Double(inflationPct) ?? 0) / 100
@@ -832,6 +827,7 @@ private struct LifecycleSimSection: View {
 
     private var band: [BandPoint] {
         let a = ages
+        let netAnnual = netAnnual
         let r = (Double(returnPct) ?? 0) / 100
         let infl = (Double(inflationPct) ?? 0) / 100
         let raise = (Double(raisePct) ?? 0) / 100
@@ -924,7 +920,7 @@ private struct LifecycleSimSection: View {
         }
         .onDisappear { VanityMirrorTip.onLifecycleScreen = false }
         // 값이 바뀌면 다시 반영할 수 있게 버튼 상태를 되돌린다.
-        .onChange(of: [currentAge, retireAge, retireMonthly, returnPct, monthlyLiving, grossSalary]) { _, _ in
+        .onChange(of: [currentAge, retireAge, retireMonthly, returnPct, monthlyLiving, grossSalary, taxRegion]) { _, _ in
             reflected = false
             // 결과가 성립(은퇴 가능)할 때만 3단계 닻을 깨운다.
             EnoughAnchorTip.hasFeasibleResult = (sim.depletionAge == nil)
@@ -1152,7 +1148,10 @@ private struct LifecycleSimSection: View {
                     }
                 }
                 .tint(Theme.accent)
-                Text("세후 소득은 사회보험료·누진세 근사값이에요. 나이·자산·수익률·패시브 인컴은 설정과 등록한 자산에서 처음 한 번 채워지고, 여기서 바꾸면 이 계산에만 반영됩니다.")
+                Divider().overlay(Theme.hairline)
+                // 세후 값이 어느 나라 규칙에서 나왔는지, 근거는 무엇인지.
+                TakeHomeRow(gross: Double(grossSalary) ?? 0, saved: $taxRegion)
+                Text("나이·자산·수익률·패시브 인컴은 설정과 등록한 자산에서 처음 한 번 채워지고, 여기서 바꾸면 이 계산에만 반영됩니다.")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
             }

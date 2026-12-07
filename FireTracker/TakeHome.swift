@@ -116,14 +116,14 @@ enum TakeHome {
     /// 지금 표기 통화를 쓰는 나라들. 유로처럼 여럿이면 사용자가 고른다.
     static var choices: [Country] { all.filter { $0.currency == Currency.current.code } }
 
-    /// 세금 기준 나라. 고른 나라 → 기기 지역 → 그 통화의 대표 나라(목록의 첫 나라) 순서로 찾고,
-    /// 그 통화의 나라가 목록에 없으면 nil(세금 계산 안 함).
+    /// 세금 기준 나라. 고른 나라 → 기기 지역 → 그 통화를 쓰는 나라가 하나뿐이면 그 나라 순서로 찾는다.
+    /// 유로처럼 나라가 여럿인데 기기 지역이 목록에 없으면 짐작하지 않는다 — nil(세금 계산 안 함).
     static func country(saved: String) -> Country? {
         guard saved != off else { return nil }
         let same = choices
         return same.first { $0.region == saved }
             ?? same.first { $0.region == Locale.current.region?.identifier }
-            ?? same.first
+            ?? (same.count == 1 ? same.first : nil)
     }
 
     // MARK: 함께 쓰는 조각

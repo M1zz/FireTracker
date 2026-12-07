@@ -5,201 +5,201 @@
 ### 앱스토어 (한국어, ko)
 
 이제 Mac에서도 쓸 수 있어요
-아이폰 기록이 Mac에 그대로 이어져요
+원 말고 다른 통화로도 볼 수 있어요
 월말 잔액을 한 화면에서 빠르게 적어요
-내 돈이 하루 한 달 한 해에 버는 몫을 계산해요
+세후 연봉을 나라별 세금으로 계산해요
 판 종목을 다시 살 때를 알려 드려요
 
 ### App Store (영어, en)
 
 Now available on Mac
-Your iPhone records carry over to Mac
+Choose the currency you want to see
 Enter month-end balances on one screen
-See what your money earns each day
+Take-home pay uses your country’s taxes
 Know when to buy back what you sold
 
 ### App Store (영어(영국), en-GB)
 
 Now available on Mac
-Your iPhone records carry over to Mac
+Choose the currency you want to see
 Enter month-end balances on one screen
-See what your money earns each day
+Take-home pay uses your country’s taxes
 Know when to buy back what you sold
 
 ### 앱스토어 (일본어, ja)
 
 Macでも使えるようになりました
-iPhoneの記録がMacにそのまま届きます
+表示する通貨を選べるようになりました
 月末の残高を1画面ですばやく入力できます
-お金が1日や1年で生む額を計算できます
+手取りを国ごとの税金で計算します
 売った銘柄を買い戻す時期をお知らせします
 
 ### 앱스토어 (중국어 간체, zh-Hans)
 
 现已支持 Mac
-iPhone 上的记录会同步到 Mac
+可以选择显示的货币
 在一个页面快速填写月末余额
-算一算你的钱每天每年能赚多少
+按所在国家的税制计算税后收入
 提醒你何时买回已卖出的股票
 
 ### 앱스토어 (중국어 번체, zh-Hant)
 
 現已支援 Mac
-iPhone 上的紀錄會同步到 Mac
+可以選擇顯示的貨幣
 在一個頁面快速填寫月底餘額
-算算你的錢每天每年能賺多少
+依所在國家的稅制計算稅後收入
 提醒你何時買回已賣出的股票
 
 ### 앱스토어 (스페인어, es)
 
 Ya disponible en Mac
-Tus registros del iPhone pasan al Mac
+Elige la moneda que quieres ver
 Anota el saldo mensual en una pantalla
-Mira cuánto rinde tu dinero cada día
+Sueldo neto con los impuestos de tu país
 Sabrás cuándo recomprar lo que vendiste
 
 ### 앱스토어 (독일어, de)
 
 Jetzt auch für den Mac
-Deine iPhone-Daten sind auch auf dem Mac
+Wähle die Währung für deine Beträge
 Monatssalden schnell auf einer Seite
-Sieh, was dein Geld täglich verdient
+Netto nach den Steuern deines Landes
 Hinweis, wann du Verkauftes zurückkaufst
 
 ### 앱스토어 (프랑스어, fr)
 
 Désormais disponible sur Mac
-Vos données iPhone vous suivent sur Mac
+Choisissez la devise à afficher
 Vos soldes de fin de mois sur un écran
-Ce que votre argent rapporte chaque jour
+Salaire net selon les impôts du pays
 Quand racheter les actions vendues
 
 ### 앱스토어 (이탈리아어, it)
 
 Ora disponibile anche su Mac
-I dati dell'iPhone arrivano sul Mac
+Scegli la valuta da visualizzare
 Saldi di fine mese in una sola schermata
-Quanto rende il tuo denaro ogni giorno
+Netto calcolato con le tasse del Paese
 Quando ricomprare le azioni vendute
 
 ### 앱스토어 (포르투갈어(브라질), pt-BR)
 
 Agora disponível no Mac
-Seus dados do iPhone chegam ao Mac
+Escolha a moeda que você quer ver
 Saldos de fim de mês em uma só tela
-Veja quanto seu dinheiro rende por dia
+Salário líquido com impostos do seu país
 Saiba quando recomprar ações vendidas
 
 ### 앱스토어 (러시아어, ru)
 
 Теперь и на Mac
-Данные с iPhone сразу на Mac
+Выберите валюту для отображения
 Остатки на конец месяца на одном экране
-Сколько ваши деньги приносят за день
+Доход после налогов по правилам страны
 Подскажем, когда выкупить проданное
 
 ### 앱스토어 (태국어, th)
 
 ใช้งานบน Mac ได้แล้ว
-ข้อมูลจาก iPhone ตามไปที่ Mac
+เลือกสกุลเงินที่ต้องการแสดงได้
 กรอกยอดสิ้นเดือนได้ในหน้าเดียว
-ดูว่าเงินของคุณทำเงินได้วันละเท่าไร
+คำนวณเงินเดือนสุทธิตามภาษีของประเทศคุณ
 บอกเวลาซื้อคืนหุ้นที่ขายไปแล้ว
 
 ### 앱스토어 (베트남어, vi)
 
 Đã có trên Mac
-Dữ liệu trên iPhone có ngay trên Mac
+Chọn loại tiền tệ bạn muốn xem
 Nhập số dư cuối tháng trên một màn hình
-Xem tiền của bạn sinh lời mỗi ngày
+Tính lương thực nhận theo thuế từng nước
 Báo lúc nên mua lại cổ phiếu đã bán
 
 ### 앱스토어 (체코어, cs)
 
 Nově i na Macu
-Záznamy z iPhonu máte i na Macu
+Vyberte si měnu, ve které chcete počítat
 Měsíční zůstatky na jedné obrazovce
-Kolik vaše peníze vydělají za den
+Čistá mzda podle daní vaší země
 Kdy znovu koupit prodané akcie
 
 ### 앱스토어 (덴마크어, da)
 
 Nu også på Mac
-Dine data fra iPhone følger med til Mac
+Vælg den valuta, du vil se
 Månedens saldi på én skærm
-Se hvad dine penge tjener om dagen
+Nettoløn beregnet med dit lands skatter
 Hvornår solgte aktier kan købes tilbage
 
 ### 앱스토어 (그리스어, el)
 
 Τώρα και σε Mac
-Τα δεδομένα του iPhone και στο Mac
+Διαλέξτε το νόμισμα που θέλετε
 Υπόλοιπα τέλους μήνα σε μία οθόνη
-Πόσα αποδίδουν τα χρήματά σας τη μέρα
+Καθαρός μισθός με τους φόρους της χώρας
 Πότε να ξαναγοράσετε όσα πουλήσατε
 
 ### 앱스토어 (핀란드어, fi)
 
 Nyt myös Macille
-iPhonen tiedot näkyvät myös Macissa
+Valitse valuutta, jolla summat näytetään
 Kuukauden saldot yhdellä näytöllä
-Paljonko rahasi tuottavat päivässä
+Nettopalkka lasketaan maasi veroilla
 Tiedät, milloin ostaa myydyt takaisin
 
 ### 앱스토어 (인도네시아어, id)
 
 Kini tersedia di Mac
-Catatan di iPhone ikut pindah ke Mac
+Pilih mata uang yang ingin ditampilkan
 Isi saldo akhir bulan di satu layar
-Lihat hasil uang Anda per hari
+Gaji bersih dihitung sesuai pajak negara
 Tahu kapan membeli kembali saham
 
 ### 앱스토어 (노르웨이어, nb)
 
 Nå også på Mac
-iPhone-dataene dine følger med til Mac
+Velg valutaen du vil se
 Månedens saldoer på én skjerm
-Se hva pengene dine tjener per dag
+Nettolønn beregnet med landets skatter
 Når du bør kjøpe tilbake solgte aksjer
 
 ### 앱스토어 (네덜란드어, nl)
 
 Nu ook op de Mac
-Je iPhone-gegevens staan ook op de Mac
+Kies de valuta die je wilt zien
 Saldi van het maandeinde op één scherm
-Zie wat je geld per dag oplevert
+Nettoloon met de belastingen van je land
 Wanneer je verkochte aandelen terugkoopt
 
 ### 앱스토어 (폴란드어, pl)
 
 Teraz także na Macu
-Dane z iPhone'a są też na Macu
+Wybierz walutę, w której chcesz liczyć
 Miesięczne salda na jednym ekranie
-Ile zarabiają Twoje pieniądze dziennie
+Pensja netto według podatków kraju
 Kiedy odkupić sprzedane akcje
 
 ### 앱스토어 (스웨덴어, sv)
 
 Nu även för Mac
-Dina iPhone-data följer med till Mac
+Välj vilken valuta du vill se
 Månadens saldon på en skärm
-Se vad dina pengar tjänar per dag
+Nettolön beräknad med ditt lands skatter
 När du ska köpa tillbaka sålda aktier
 
 ### 앱스토어 (튀르키예어, tr)
 
 Artık Mac'te de
-iPhone kayıtlarınız Mac'e de taşınır
+Görmek istediğiniz para birimini seçin
 Ay sonu bakiyelerini tek ekranda girin
-Paranızın günde ne kazandırdığını görün
+Net maaş ülkenin vergileriyle hesaplanır
 Satılan hisseyi geri alma zamanı
 
 ### 앱스토어 (아랍어, ar)
 
 متوفر الآن على Mac
-سجلاتك على iPhone تنتقل إلى Mac
+اختر العملة التي تريد عرضها
 أدخل أرصدة نهاية الشهر في شاشة واحدة
-اعرف كم يربح مالك في اليوم
+صافي الراتب يُحسب وفق ضرائب بلدك
 نخبرك متى تعيد شراء الأسهم التي بعتها
 
 ## 1.2.9

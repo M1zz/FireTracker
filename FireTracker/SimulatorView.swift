@@ -695,7 +695,12 @@ private struct LifecycleSimSection: View {
     @State private var baseline: Baseline?
     // 차트를 손가락으로 훑을 때 고른 나이.
     @State private var selectedAge: Int?
+    #if DEBUG
+    // `-shotSheet lifeinfo`: 해석 · 가정 시트를 바로 연다(세금 줄 점검용). 출시 빌드에는 없다.
+    @State private var showInfo = ShotMode.sheet == "lifeinfo"
+    #else
     @State private var showInfo = false
+    #endif
 
     // 4단계 "충분의 거울" 성찰 팁 — 쓰는 흐름 속에서 질문을 던진다.
     private let vanityMirrorTip = VanityMirrorTip()   // 1단계 — 월 생활비
@@ -912,7 +917,12 @@ private struct LifecycleSimSection: View {
         let a = ages
         let v = verdict
         mainCard(result, a, v)
-            .sheet(isPresented: $showInfo) { infoSheet(result, a, v) }
+            .sheet(isPresented: $showInfo) {
+                infoSheet(result, a, v)
+                    #if DEBUG
+                    .defaultScrollAnchor(ShotMode.scrollAnchor)
+                    #endif
+            }
         .onAppear {
             seedIfNeeded()
             // 화면에 들어온 순간의 곡선을 기준으로 — 이후 무엇을 고쳐도 점선과 비교된다.

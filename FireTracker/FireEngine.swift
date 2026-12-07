@@ -134,7 +134,9 @@ enum Fmt {
         guard value.isFinite else { return "0" }
         // 숫자만 모드 — 콤마 구분 정수로.
         if numbersOnly { return full(value) }
-        guard isKorean else {
+        // 아래 억/만 꼴은 만 아래를 버린다 — 원화 크기의 수에만 맞다. 달러 · 유로를 한국어로 보면
+        // 15,180 이 "1만"이 되므로, 원화가 아니면 한국어도 기기의 큰 수 표기("1.518만")를 쓴다.
+        guard isKorean, Currency.current.isKRW else {
             if abs(value) < 10_000 { return Int(value.rounded()).formatted() }
             return value.formatted(.number.notation(.compactName).precision(.significantDigits(1...4)))
         }

@@ -138,7 +138,8 @@ struct AdaptiveRow<Leading: View, Trailing: View>: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 leading.fixedSize(horizontal: false, vertical: true)
-                trailing.fixedSize()
+                // 내린 줄도 화면보다 길면(긴 요율 설명 등) 화면 밖으로 밀지 않고 줄을 바꾼다.
+                trailing.fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

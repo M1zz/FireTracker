@@ -148,6 +148,17 @@ enum TakeHome {
     static func num(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
     static func pct(_ r: Double) -> String { (r * 100).formatted(.number.precision(.fractionLength(0...3))) + "%" }
 
+    /// 손으로 적은 근거 글("5,300 + 1.95%") 속의 수를 기기의 표기로 — `num` · `pct` 로 만든 줄과 같은 꼴이 되게.
+    /// 쉼표로 끊었거나 소수점이 있는 수만 바꾼다. 연도 · 법 번호 같은 맨 정수는 그대로 둔다.
+    static func local(_ text: String) -> String {
+        text.replacing(#/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/#) { match in
+            let plain = match.output.replacing(",", with: "")
+            guard let value = Double(plain) else { return String(match.output) }
+            let decimals = plain.split(separator: ".").dropFirst().first?.count ?? 0
+            return value.formatted(.number.precision(.fractionLength(decimals)))
+        }
+    }
+
     /// 상한 · 하한이 있는 요율 — `over` 를 넘는 몫부터 `upTo` 까지에 `rate`.
     struct Levy {
         let name: String
@@ -247,11 +258,11 @@ extension TakeHome {
                       ("Grundfreibetrag", num(allowance)),
                       ("Arbeitnehmer-Pauschbetrag", num(pauschbetrag)),
                       ("Sonderausgaben-Pauschbetrag", num(sonderausgaben)),
-                      ("Vorsorgepauschale", "RV 9.3% · KV 8.45% · PV 2.4%"),
-                      ("\(num(allowance)) – 69,878", "14% – 42%"),
-                      ("69,879 – 277,825", "42%"),
-                      ("> 277,825", "45%")),
-                Basis("Solidaritätszuschlag", ("> \(num(soliFree)) Einkommensteuer", "5.5% (max. 11.9%)")),
+                      ("Vorsorgepauschale", local("RV 9.3% · KV 8.45% · PV 2.4%")),
+                      ("\(num(allowance)) – \(num(69_878))", "14% – 42%"),
+                      (local("69,879 – 277,825"), "42%"),
+                      (local("> 277,825"), "45%")),
+                Basis("Solidaritätszuschlag", ("> \(num(soliFree)) Einkommensteuer", local("5.5% (max. 11.9%)"))),
             ],
             excluded: [.church, .family, .personal, .pension, .bonus],
             sources: [
@@ -291,11 +302,11 @@ extension TakeHome {
                 Basis(String(localized: "사회보험료"), [
                     vieillesseCapped.row, vieillesse.row, t1.row, t2.row,
                     .init(name: "CET", value: "\(pct(cetRate)) · > \(num(pass))"),
-                    .init(name: "CSG + CRDS", value: "\(pct(csgDeductible + csgRest)) × 98.25%"),
+                    .init(name: "CSG + CRDS", value: "\(pct(csgDeductible + csgRest)) × \(pct(0.9825))"),
                 ]),
                 Basis("Impôt sur le revenu (revenus 2025, 1 part)",
-                      [.init(name: "Déduction forfaitaire", value: "10% (509 – 14,555)")] + scale.rows
-                      + [.init(name: "Décote", value: "897 − 45.25%")]),
+                      [.init(name: "Déduction forfaitaire", value: local("10% (509 – 14,555)"))] + scale.rows
+                      + [.init(name: "Décote", value: local("897 − 45.25%"))]),
             ],
             excluded: [.family, .personal, .pension, .bonus],
             sources: [
@@ -343,10 +354,10 @@ extension TakeHome {
                       ("≤ \(num(generalFrom))", num(generalMax)),
                       ("> \(num(generalFrom))", "− \(pct(generalRate))")),
                 Basis("Arbeidskorting",
-                      ("≤ 11,965", "8.324%"),
-                      ("11,965 – 25,845", "996 + 31.009%"),
-                      ("25,845 – 45,592", "5,300 + 1.95%"),
-                      ("45,592 – 132,920", "5,685 − 6.51%")),
+                      (local("≤ 11,965"), local("8.324%")),
+                      (local("11,965 – 25,845"), local("996 + 31.009%")),
+                      (local("25,845 – 45,592"), local("5,300 + 1.95%")),
+                      (local("45,592 – 132,920"), local("5,685 − 6.51%"))),
             ],
             excluded: [.pension, .family, .personal, .bonus],
             sources: [
@@ -395,7 +406,7 @@ extension TakeHome {
                 }),
                 Basis("IRPF (escala estatal × 2)",
                       [.init(name: "Gastos deducibles", value: num(expenses)),
-                       .init(name: "Reducción por rendimientos del trabajo", value: "≤ 7,302 (< 19,747.50)"),
+                       .init(name: "Reducción por rendimientos del trabajo", value: local("≤ 7,302 (< 19,747.50)")),
                        .init(name: "Mínimo personal", value: num(personalMinimum))] + scale.rows),
             ],
             excluded: [.family, .personal, .pension, .bonus],
@@ -443,10 +454,10 @@ extension TakeHome {
             basis: [
                 Basis(String(localized: "사회보험료"), [inps.row, inpsExtra.row]),
                 Basis("IRPEF", irpef.rows + [
-                    .init(name: "Detrazione per lavoro dipendente", value: "≤ 1,955 (< 50,000)"),
-                    .init(name: "Ulteriore detrazione (cuneo fiscale)", value: "≤ 1,000 (20,000 – 40,000)"),
-                    .init(name: "Somma integrativa (cuneo fiscale)", value: "7.1% / 5.3% / 4.8% (≤ 20,000)"),
-                    .init(name: "Trattamento integrativo", value: "1,200 (≤ 15,000)"),
+                    .init(name: "Detrazione per lavoro dipendente", value: local("≤ 1,955 (< 50,000)")),
+                    .init(name: "Ulteriore detrazione (cuneo fiscale)", value: local("≤ 1,000 (20,000 – 40,000)")),
+                    .init(name: "Somma integrativa (cuneo fiscale)", value: local("7.1% / 5.3% / 4.8% (≤ 20,000)")),
+                    .init(name: "Trattamento integrativo", value: local("1,200 (≤ 15,000)")),
                 ]),
             ],
             excluded: [.regional, .family, .personal, .pension, .bonus],
@@ -512,7 +523,7 @@ extension TakeHome {
                 Basis("Salaries tax",
                       [.init(name: "Basic allowance", value: num(allowance)),
                        .init(name: "MPF deduction", value: "≤ \(num(mpfCap))")] + rates.rows
-                      + [.init(name: "Standard rate (max.)", value: "15% / 16% (> 5,000,000)")]),
+                      + [.init(name: "Standard rate (max.)", value: local("15% / 16% (> 5,000,000)"))]),
             ],
             excluded: [.family, .personal, .bonus],
             sources: [
@@ -568,16 +579,16 @@ extension TakeHome {
             region: "KR", currency: "KRW", year: "2026",
             basis: [
                 Basis(String(localized: "사회보험료"), [
-                    .init(name: pension.name, value: "4.75% · 기준소득월액 ≤ 6,370,000(1~6월) · 6,590,000(7~12월)"),
-                    .init(name: health.name, value: "3.595% · 월 ≤ 4,591,740"),
-                    .init(name: "장기요양보험", value: "건강보험료 × 13.14%"),
+                    .init(name: pension.name, value: local("4.75% · 기준소득월액 ≤ 6,370,000(1~6월) · 6,590,000(7~12월)")),
+                    .init(name: health.name, value: local("3.595% · 월 ≤ 4,591,740")),
+                    .init(name: "장기요양보험", value: local("건강보험료 × 13.14%")),
                     employment.row,
                 ]),
                 Basis("근로소득세",
-                      [.init(name: "근로소득공제", value: "70% ~ 2% · ≤ 20,000,000"),
+                      [.init(name: "근로소득공제", value: local("70% ~ 2% · ≤ 20,000,000")),
                        .init(name: "기본공제(본인)", value: num(personal)),
                        .init(name: "연금 · 건강 · 고용보험료 공제", value: "100%")] + scale.rows
-                      + [.init(name: "근로소득세액공제", value: "55% / 30% · ≤ 740,000"),
+                      + [.init(name: "근로소득세액공제", value: local("55% / 30% · ≤ 740,000")),
                          .init(name: "표준세액공제(보험료 공제 대신, 유리할 때)", value: num(standardCredit))]),
                 Basis("지방소득세", ("소득세", "× 10%")),
             ],
@@ -637,13 +648,13 @@ extension TakeHome {
             region: "JP", currency: "JPY", year: "2026",
             basis: [
                 Basis(String(localized: "사회보험료"), [pension.row, health.row, employment.row]),
-                Basis("所得税 + 復興特別所得税 (2.1%)",
-                      [.init(name: "給与所得控除", value: "740,000 – 1,950,000"),
-                       .init(name: "基礎控除", value: "1,040,000 / 670,000 / 620,000"),
+                Basis(local("所得税 + 復興特別所得税 (2.1%)"),
+                      [.init(name: "給与所得控除", value: local("740,000 – 1,950,000")),
+                       .init(name: "基礎控除", value: local("1,040,000 / 670,000 / 620,000")),
                        .init(name: "社会保険料控除", value: "100%")] + scale.rows),
                 Basis("住民税",
-                      ("所得割", "10%"), ("基礎控除", "430,000"), ("調整控除", "≤ 2,500"),
-                      ("均等割 + 森林環境税", "5,000")),
+                      ("所得割", "10%"), ("基礎控除", local("430,000")), ("調整控除", local("≤ 2,500")),
+                      ("均等割 + 森林環境税", local("5,000"))),
             ],
             excluded: [.age, .bonus, .family, .personal, .pension],
             sources: [
@@ -882,7 +893,7 @@ extension TakeHome {
                       ("\(num(levyFrom)) – \(num(levyFull))", "10% × (income − \(num(levyFrom)))")),
                 Basis("Income tax (resident)",
                       [.init(name: "Standard deduction", value: num(standardDeduction))] + rates.rows
-                      + [.init(name: "Low income tax offset", value: "≤ 700 (< 66,667)")]),
+                      + [.init(name: "Low income tax offset", value: local("≤ 700 (< 66,667)"))]),
             ],
             excluded: [.pension, .family, .personal],
             sources: [
@@ -914,7 +925,7 @@ extension TakeHome {
             basis: [
                 Basis(String(localized: "사회보험료"), [efka.row]),
                 Basis("Φόρος εισοδήματος", scale.rows + [
-                    .init(name: "Μείωση φόρου", value: "\(num(credit)) (−20 / 1,000 > \(num(creditFrom)))"),
+                    .init(name: "Μείωση φόρου", value: "\(num(credit)) (−20 / \(num(1_000)) > \(num(creditFrom)))"),
                 ]),
             ],
             excluded: [.age, .family, .personal, .pension],
@@ -997,7 +1008,7 @@ extension TakeHome {
                 Basis("INSS", Array(inss.rows.dropLast())),
                 Basis("IRRF", [.init(name: "Desconto simplificado", value: num(simplified))] + irrf.rows + [
                     .init(name: "Redução (Lei 15.270/2025) ≤ \(num(exemptUpTo))", value: "100%"),
-                    .init(name: "\(num(exemptUpTo)) – \(num(reducedUpTo))", value: "11,743.44 − 13.3145%"),
+                    .init(name: "\(num(exemptUpTo)) – \(num(reducedUpTo))", value: local("11,743.44 − 13.3145%")),
                 ]),
             ],
             excluded: [.bonus, .family, .personal, .pension],
@@ -1179,7 +1190,7 @@ extension TakeHome {
                       ("Genomsnittlig skattesats (kommun + region)", pct(municipal)),
                       ("Grundavdrag", "\(num(0.293 * pbb)) – \(num(0.77 * pbb))"),
                       ("Jobbskatteavdrag", "≤ (\(num(3.027 * pbb)) − grundavdrag) × \(pct(municipal))"),
-                      ("Skattereduktion för förvärvsinkomst", "≤ 1,500")),
+                      ("Skattereduktion för förvärvsinkomst", local("≤ 1,500"))),
                 Basis("Statlig inkomstskatt", ("> \(num(stateFrom))", pct(stateRate))),
                 Basis("Avgifter",
                       ("Allmän pensionsavgift (skattereduktion 100%)", "\(pct(pensionRate)) · ≤ \(num(pensionCap))"),
@@ -1234,9 +1245,9 @@ extension TakeHome {
                 Basis("Indkomstskat til staten",
                       ("Personfradrag", num(allowance)),
                       ("Bundskat", pct(bund)),
-                      ("Mellemskat > 641,200", "7.5%"),
-                      ("Topskat > 777,900", "7.5%"),
-                      ("Toptopskat > 2,592,700", "5%")),
+                      (local("Mellemskat > 641,200"), local("7.5%")),
+                      (local("Topskat > 777,900"), local("7.5%")),
+                      (local("Toptopskat > 2,592,700"), "5%")),
             ],
             excluded: [.municipality, .church, .pension, .personal],
             caveat: .localAverage,
@@ -1280,9 +1291,9 @@ extension TakeHome {
                 Basis("Valtion tulovero",
                       [.init(name: "Tulonhankkimisvähennys", value: num(expenses)),
                        .init(name: "Perusvähennys", value: "≤ \(num(basicMax))")] + state.rows
-                      + [.init(name: "Työtulovähennys", value: "18% · 3,119 – 3,430")]),
+                      + [.init(name: "Työtulovähennys", value: local("18% · 3,119 – 3,430"))]),
                 Basis("Kunnallisvero", ("Keskimääräinen tuloveroprosentti", pct(municipal))),
-                Basis("Yleisradiovero", ("> 15,150", "2.5% · ≤ 160")),
+                Basis("Yleisradiovero", (local("> 15,150"), local("2.5% · ≤ 160"))),
             ],
             excluded: [.municipality, .church, .age, .family, .personal],
             caveat: .localAverage,
@@ -1432,8 +1443,8 @@ extension TakeHome {
         basis: [
             Basis("Income tax", ("Employment income", "0%")),
             Basis("GPSSA (UAE nationals)",
-                  ("Federal Decree-Law 57 of 2023", "11% · ≤ 70,000 / month"),
-                  ("Federal Law 7 of 1999", "5% · ≤ 50,000 / month")),
+                  ("Federal Decree-Law 57 of 2023", local("11% · ≤ 70,000 / month")),
+                  ("Federal Law 7 of 1999", local("5% · ≤ 50,000 / month"))),
             Basis("ILOE (unemployment insurance)", ("Paid by the worker", "60 – 120 / year + VAT")),
         ],
         excluded: [],
@@ -1454,8 +1465,8 @@ extension TakeHome {
         basis: [
             Basis("Income tax", ("Employment income", "0%")),
             Basis("GOSI (Saudi nationals)",
-                  ("Annuities + SANED", "9.75% · ≤ 45,000 / month"),
-                  ("First registered after 3 July 2024", "10.25% → 10.75% (July 2026)")),
+                  ("Annuities + SANED", local("9.75% · ≤ 45,000 / month")),
+                  ("First registered after 3 July 2024", local("10.25% → 10.75% (July 2026)"))),
         ],
         excluded: [],
         caveat: .expatriate,

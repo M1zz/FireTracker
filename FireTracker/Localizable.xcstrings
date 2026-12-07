@@ -78487,7 +78487,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hedef fiyat %@’a +%%%@"
+            "value" : "Hedef fiyata (%@) +%%%@"
           }
         },
         "vi" : {
@@ -99457,7 +99457,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alırken belirlediğiniz %@’a ulaştı (şu an %@). Satmaya karar verdiğiniz fiyat bu."
+            "value" : "Alırken belirlediğiniz %@ fiyatına ulaştı (şu an %@). Satmaya karar verdiğiniz fiyat bu."
           }
         },
         "vi" : {
@@ -219356,7 +219356,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayda %1$@ ya da yılda %2$@’dan az geri alırsan zarar edersin. Birikiminden de versen borç aldığın paradan da versen vazgeçtiğin aynıdır. Ama borç aldığın paranın faizi bu getiriden yüksekse, borç alıp vermek sana o farkı da ödetir."
+            "value" : "Ayda %1$@ ya da yılda %2$@ tutarından az geri alırsan zarar edersin. Birikiminden de versen borç aldığın paradan da versen vazgeçtiğin aynıdır. Ama borç aldığın paranın faizi bu getiriden yüksekse, borç alıp vermek sana o farkı da ödetir."
           }
         },
         "vi" : {
@@ -264786,7 +264786,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih negara bagian atau provinsi tempat tinggalmu, dan gaji bersih ikut menghitung pajaknya."
+            "value" : "Pilih negara bagian atau provinsi tempat tinggal Anda, dan gaji bersih ikut menghitung pajaknya."
           }
         },
         "it" : {
@@ -264846,7 +264846,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yaşadığın eyaleti seç; net tutar o vergiyi de içersin."
+            "value" : "Yaşadığınız eyaleti seçin; net tutar o vergiyi de içersin."
           }
         },
         "vi" : {
@@ -264934,7 +264934,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pajak daerah memakai rata-rata nasional. Besarnya tergantung tempat tinggalmu."
+            "value" : "Pajak daerah memakai rata-rata nasional. Besarnya tergantung tempat tinggal Anda."
           }
         },
         "it" : {
@@ -264994,7 +264994,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yerel vergi ülke ortalamasıyla hesaplandı. Yaşadığın yere göre değişir."
+            "value" : "Yerel vergi ülke ortalamasıyla hesaplandı. Yaşadığınız yere göre değişir."
           }
         },
         "vi" : {
@@ -265082,7 +265082,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarif pajak sebenarnya di daerahmu (dipakai rata-rata nasional)"
+            "value" : "Tarif pajak sebenarnya di daerah Anda (dipakai rata-rata nasional)"
           }
         },
         "it" : {
@@ -265094,7 +265094,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "お住まいの自治体の実際の税率(全国平均で計算)"
+            "value" : "お住まいの自治体の実際の税率（全国平均で計算）"
           }
         },
         "nb" : {
@@ -265112,7 +265112,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rzeczywista stawka w Twojej gminie (użyto średniej krajowej)"
+            "value" : "Rzeczywista stawka w twojej gminie (użyto średniej krajowej)"
           }
         },
         "pt-BR" : {
@@ -265142,7 +265142,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yaşadığın belediyenin gerçek vergi oranı (ülke ortalaması kullanıldı)"
+            "value" : "Yaşadığınız belediyenin gerçek vergi oranı (ülke ortalaması kullanıldı)"
           }
         },
         "vi" : {

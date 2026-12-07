@@ -45,6 +45,12 @@ struct QuickStartView: View {
     init(firstRun: Bool = false) {
         self.firstRun = firstRun
         _step = State(initialValue: firstRun ? .intro : .me)
+        #if DEBUG
+        // `-onboardingStep 1~3`: 첫 실행 안내를 그 장에서 연다(화면 점검용). 출시 빌드에는 없다.
+        if firstRun, let s = Step(rawValue: UserDefaults.standard.integer(forKey: "onboardingStep")), s != .intro {
+            _step = State(initialValue: s)
+        }
+        #endif
     }
 
     /// 이미 자산을 적어 둔 사람에겐 순자산을 다시 묻지 않는다 — 적어 둔 게 정답이다.
@@ -88,6 +94,10 @@ struct QuickStartView: View {
         }
         .interactiveDismissDisabled(firstRun)
         .onAppear(perform: prefill)
+        #if DEBUG
+        // 통화 장을 건너뛰고 열었으면 그 장의 '다음'이 하는 일을 대신 한다.
+        .onAppear { if firstRun, step.rawValue > Step.currency.rawValue { settings.use(currency) } }
+        #endif
         // 질문에 답하는 사이 iCloud 에서 내 자산이 내려오면 이미 쓰던 사람이다 — 조용히 닫는다.
         // (답을 내며 넣는 순자산 한 줄은 result 와 함께 들어오므로 여기 걸리지 않는다.)
         .onChange(of: assets.isEmpty) { _, empty in

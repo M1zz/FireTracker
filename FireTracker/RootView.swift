@@ -568,12 +568,14 @@ enum Onboarding {
 
 #if DEBUG
 // 스토어 스크린샷용 — `-shotMode YES -shotTab 2` 로 띄우면 데모 데이터를 넣고 그 탭을 연다(배너는 숨김).
-// `-shotSheet sell|future|mood|import|paywall|gift` 를 더하면 그 화면을 시트로 바로 띄우고, `-shotScroll 0.5` 면
+// `-shotSheet sell|future|mood|import|paywall|gift|takehome|lifeinfo` 를 더하면 그 화면을 시트로 바로 띄우고, `-shotScroll 0.5` 면
 // 스크롤 화면을 그 높이(0 위 ~ 1 아래)에서 연다(언어별 레이아웃 점검용).
 // `gift` 는 인앱 상품 심사 이미지용 — 선물 상품을 사는 화면.
 enum ShotMode {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "shotMode") }
     static var sheet: String? { isOn ? UserDefaults.standard.string(forKey: "shotSheet") : nil }
+    /// `-shotScroll 0.5` 의 높이. 시트는 바깥의 기준점을 물려받지 않으므로 시트 안에서도 이 값을 건다.
+    static var scrollAnchor: UnitPoint? { isOn ? UnitPoint(x: 0, y: UserDefaults.standard.double(forKey: "shotScroll")) : nil }
 
     @MainActor
     static func apply(context: ModelContext, demoActive: Bool) {
@@ -589,12 +591,12 @@ enum ShotMode {
 }
 
 private struct ShotSheet: ViewModifier {
-    @State private var shown = ["future", "mood", "import", "paywall", "gift"].contains(ShotMode.sheet ?? "")
+    @State private var shown = ["future", "mood", "import", "paywall", "gift", "takehome"].contains(ShotMode.sheet ?? "")
     @EnvironmentObject private var store: LeeoStore
-    private let scroll = UserDefaults.standard.double(forKey: "shotScroll")
     func body(content: Content) -> some View {
-        content.defaultScrollAnchor(ShotMode.isOn ? UnitPoint(x: 0, y: scroll) : nil)
+        content.defaultScrollAnchor(ShotMode.scrollAnchor)
         .sheet(isPresented: $shown) {
+            Group {
             if ShotMode.sheet == "import" {
                 ScreenshotImportView(startingSortOrder: 0)
             } else if ShotMode.sheet == "paywall" {
@@ -603,11 +605,20 @@ private struct ShotSheet: ViewModifier {
                 NavigationStack {
                     LeeoGiftView<FireTrackerSpec>(gift: gift, showsRedeemLink: false, onContactSupport: {})
                 }
+            } else if ShotMode.sheet == "takehome",
+                      let c = TakeHome.country(saved: UserDefaults.standard.string(forKey: TakeHome.storageKey) ?? "") {
+                // 세후 계산 근거 — `-sim.life.taxRegion DE` 로 나라를, `-sim.life.grossSalary 60000` 로 연봉을 준다.
+                NavigationStack {
+                    TakeHomeBasisView(country: c, gross: Double(UserDefaults.standard.string(forKey: "sim.life.grossSalary") ?? "")
+                                      ?? Currency.current.sized(50_000_000))
+                }
             } else {
                 NavigationStack {
                     if ShotMode.sheet == "future" { FuturePreviewView() } else { FearGreedView() }
                 }
             }
+            }
+            .defaultScrollAnchor(ShotMode.scrollAnchor)
         }
     }
 }

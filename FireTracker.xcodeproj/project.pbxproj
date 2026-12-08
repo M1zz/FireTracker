@@ -8,16 +8,17 @@
 
 /* Begin PBXBuildFile section */
 		0AD91CF5213402C3FF4D8D9E /* FireSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D870EF53B2A69CD2BBCA3E3C /* FireSummary.swift */; };
+		1AF0D1A0B2C3D4E5F6A7B8C9 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 530AB634DEC8850402195F2C /* InfoPlist.xcstrings */; };
 		22C5E01C005F45C18E285102 /* FireTrackerRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93817F759D0640138E251F93 /* FireTrackerRoadmap.swift */; };
 		26E3C379EC0E6B701F33EE88 /* FireIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55AF5C1C6F36BF4EE0CFD4AE /* FireIntents.swift */; };
+		369BB3FB4888AEB2B969392B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1BBEE571A22754FBCB8DA4D /* PrivacyInfo.xcprivacy */; };
 		38E33F7EB564676F8FCC2BE8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */; };
+		4AB477C46C714B06798C6E6D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 308956F18C5AC49DB1B7297B /* PrivacyInfo.xcprivacy */; };
 		555219EE5C66ADE4C6892A72 /* FireSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D870EF53B2A69CD2BBCA3E3C /* FireSummary.swift */; };
+		6169557EB0D44CDD91E3F969 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457EC16CCBCA414D9496D369 /* Platform.swift */; };
 		66086140F2D17A93089668DF /* FireTrackerSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1565B7348B6849C756363468 /* FireTrackerSpec.swift */; };
-		70D4108E965ED61702D4DF1E /* FireTrackerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BF7D131C263A64A6558A2F0C /* FireTrackerWidgetExtension.appex */; platformFilters = (
-				ios,
-			); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		70D4108E965ED61702D4DF1E /* FireTrackerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BF7D131C263A64A6558A2F0C /* FireTrackerWidgetExtension.appex */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A1C0E5B9D2F4A6B8C3E1D07 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */; };
-		1AF0D1A0B2C3D4E5F6A7B8C9 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 530AB634DEC8850402195F2C /* InfoPlist.xcstrings */; };
 		A1000001 /* FireTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001 /* FireTrackerApp.swift */; };
 		A1000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002 /* Models.swift */; };
 		A1000003 /* FireEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000003 /* FireEngine.swift */; };
@@ -28,7 +29,6 @@
 		A1000008 /* SnapshotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000008 /* SnapshotsView.swift */; };
 		A1000009 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000009 /* SettingsView.swift */; };
 		A100000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B100000A /* Assets.xcassets */; };
-		A10001C0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B10001C0 /* AppIcon.icon */; };
 		A100000B /* PriceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B /* PriceService.swift */; };
 		A100000C /* AssetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C /* AssetsView.swift */; };
 		A100000D /* SimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D /* SimulatorView.swift */; };
@@ -42,12 +42,7 @@
 		A1000015 /* GoalSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000015 /* GoalSettingsView.swift */; };
 		A1000016 /* JourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000016 /* JourneyView.swift */; };
 		A1000020 /* CPIData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000020 /* CPIData.swift */; };
-		A10000C1 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C1 /* Currency.swift */; };
-		A10000C2 /* TakeHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C2 /* TakeHome.swift */; };
-		A10000C3 /* TakeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C3 /* TakeHomeView.swift */; };
 		A1000021 /* TimeValueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000021 /* TimeValueView.swift */; };
-		A1000070 /* ValueRulerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000070 /* ValueRulerView.swift */; };
-		A1000071 /* CalcQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000071 /* CalcQuestionsView.swift */; };
 		A1000030 /* ProAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000030 /* ProAccess.swift */; };
 		A1000031 /* ProPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000031 /* ProPaywallView.swift */; };
 		A1000033 /* FutureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000033 /* FutureEngine.swift */; };
@@ -55,17 +50,22 @@
 		A1000035 /* QuarterlyReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000035 /* QuarterlyReport.swift */; };
 		A1000037 /* SyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000037 /* SyncManager.swift */; };
 		A1000040 /* MarketMoodCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000040 /* MarketMoodCard.swift */; };
-		A1000060 /* HoldingsImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000060 /* HoldingsImport.swift */; };
 		A1000050 /* TipMoments.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000050 /* TipMoments.swift */; };
+		A1000060 /* HoldingsImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000060 /* HoldingsImport.swift */; };
+		A1000070 /* ValueRulerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000070 /* ValueRulerView.swift */; };
+		A1000071 /* CalcQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000071 /* CalcQuestionsView.swift */; };
+		A10000C1 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C1 /* Currency.swift */; };
+		A10000C2 /* TakeHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C2 /* TakeHome.swift */; };
+		A10000C3 /* TakeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000C3 /* TakeHomeView.swift */; };
+		A10001C0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B10001C0 /* AppIcon.icon */; };
 		B80435CC7F315916A1F7D98D /* QuickStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6903DE5951883DA07B7400 /* QuickStartView.swift */; };
 		C01278F18EF876C76971B987 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9021D0A850C59C99866517D2 /* AppShortcuts.xcstrings */; };
 		DEC8850402195F2C4511E3D7 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 530AB634DEC8850402195F2C /* InfoPlist.xcstrings */; };
 		E462C9CD9739025E4BA75C3C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B092EFA29A5C377CBE44FBED /* Foundation.framework */; };
 		EE2A5530FE505FB7D9D0AFE6 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2FA7A0D0A2BBD3B0B029E932 /* LeeoKit */; };
 		F3808CA53E41CA8046B99C85 /* FireTrackerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54AFE0290DA1AF556C4A919F /* FireTrackerWidget.swift */; };
-		FC4D1E8C3D32AC434F856C74 /* AppSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */; };
 		FACC3074CF0B4D57A3A99804 /* BalanceEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB82462916E7466CACAECD8A /* BalanceEntryView.swift */; };
-		6169557EB0D44CDD91E3F969 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457EC16CCBCA414D9496D369 /* Platform.swift */; };
+		FC4D1E8C3D32AC434F856C74 /* AppSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -94,16 +94,18 @@
 
 /* Begin PBXFileReference section */
 		07F01026AA4EAE9DE99CC7ED /* AppSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppSupport.swift; sourceTree = "<group>"; };
-		AB82462916E7466CACAECD8A /* BalanceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BalanceEntryView.swift; sourceTree = "<group>"; };
-		457EC16CCBCA414D9496D369 /* Platform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
 		1565B7348B6849C756363468 /* FireTrackerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerSpec.swift; sourceTree = "<group>"; };
 		25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		308956F18C5AC49DB1B7297B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		457EC16CCBCA414D9496D369 /* Platform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		530AB634DEC8850402195F2C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		54AFE0290DA1AF556C4A919F /* FireTrackerWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerWidget.swift; sourceTree = "<group>"; };
 		55AF5C1C6F36BF4EE0CFD4AE /* FireIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireIntents.swift; sourceTree = "<group>"; };
 		665BD2C273815DDB4FFF7F44 /* FireTrackerWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FireTrackerWidget.entitlements; sourceTree = "<group>"; };
 		9021D0A850C59C99866517D2 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
-		530AB634DEC8850402195F2C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		93817F759D0640138E251F93 /* FireTrackerRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerRoadmap.swift; sourceTree = "<group>"; };
+		A1BBEE571A22754FBCB8DA4D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AB82462916E7466CACAECD8A /* BalanceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BalanceEntryView.swift; sourceTree = "<group>"; };
 		B0000000 /* FireTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FireTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B092EFA29A5C377CBE44FBED /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		B1000001 /* FireTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireTrackerApp.swift; sourceTree = "<group>"; };
@@ -116,7 +118,6 @@
 		B1000008 /* SnapshotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotsView.swift; sourceTree = "<group>"; };
 		B1000009 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B100000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B10001C0 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		B100000B /* PriceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceService.swift; sourceTree = "<group>"; };
 		B100000C /* AssetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetsView.swift; sourceTree = "<group>"; };
 		B100000D /* SimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorView.swift; sourceTree = "<group>"; };
@@ -130,12 +131,7 @@
 		B1000015 /* GoalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalSettingsView.swift; sourceTree = "<group>"; };
 		B1000016 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
 		B1000020 /* CPIData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPIData.swift; sourceTree = "<group>"; };
-		B10000C1 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
-		B10000C2 /* TakeHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeHome.swift; sourceTree = "<group>"; };
-		B10000C3 /* TakeHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeHomeView.swift; sourceTree = "<group>"; };
 		B1000021 /* TimeValueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeValueView.swift; sourceTree = "<group>"; };
-		B1000070 /* ValueRulerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueRulerView.swift; sourceTree = "<group>"; };
-		B1000071 /* CalcQuestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcQuestionsView.swift; sourceTree = "<group>"; };
 		B1000030 /* ProAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccess.swift; sourceTree = "<group>"; };
 		B1000031 /* ProPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
 		B1000033 /* FutureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FutureEngine.swift; sourceTree = "<group>"; };
@@ -143,8 +139,14 @@
 		B1000035 /* QuarterlyReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuarterlyReport.swift; sourceTree = "<group>"; };
 		B1000037 /* SyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncManager.swift; sourceTree = "<group>"; };
 		B1000040 /* MarketMoodCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketMoodCard.swift; sourceTree = "<group>"; };
-		B1000060 /* HoldingsImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldingsImport.swift; sourceTree = "<group>"; };
 		B1000050 /* TipMoments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipMoments.swift; sourceTree = "<group>"; };
+		B1000060 /* HoldingsImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldingsImport.swift; sourceTree = "<group>"; };
+		B1000070 /* ValueRulerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueRulerView.swift; sourceTree = "<group>"; };
+		B1000071 /* CalcQuestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcQuestionsView.swift; sourceTree = "<group>"; };
+		B10000C1 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
+		B10000C2 /* TakeHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeHome.swift; sourceTree = "<group>"; };
+		B10000C3 /* TakeHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeHomeView.swift; sourceTree = "<group>"; };
+		B10001C0 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		BF7D131C263A64A6558A2F0C /* FireTrackerWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FireTrackerWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE7662F98AA42C069C0106DF /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		CF6903DE5951883DA07B7400 /* QuickStartView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuickStartView.swift; sourceTree = "<group>"; };
@@ -177,6 +179,7 @@
 				54AFE0290DA1AF556C4A919F /* FireTrackerWidget.swift */,
 				CE7662F98AA42C069C0106DF /* Info.plist */,
 				665BD2C273815DDB4FFF7F44 /* FireTrackerWidget.entitlements */,
+				308956F18C5AC49DB1B7297B /* PrivacyInfo.xcprivacy */,
 			);
 			name = FireTrackerWidget;
 			path = FireTrackerWidget;
@@ -261,6 +264,7 @@
 				55AF5C1C6F36BF4EE0CFD4AE /* FireIntents.swift */,
 				9021D0A850C59C99866517D2 /* AppShortcuts.xcstrings */,
 				530AB634DEC8850402195F2C /* InfoPlist.xcstrings */,
+				A1BBEE571A22754FBCB8DA4D /* PrivacyInfo.xcprivacy */,
 			);
 			path = FireTracker;
 			sourceTree = "<group>";
@@ -384,6 +388,7 @@
 			files = (
 				7A1C0E5B9D2F4A6B8C3E1D07 /* Localizable.xcstrings in Resources */,
 				1AF0D1A0B2C3D4E5F6A7B8C9 /* InfoPlist.xcstrings in Resources */,
+				4AB477C46C714B06798C6E6D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -396,6 +401,7 @@
 				38E33F7EB564676F8FCC2BE8 /* Localizable.xcstrings in Resources */,
 				C01278F18EF876C76971B987 /* AppShortcuts.xcstrings in Resources */,
 				DEC8850402195F2C4511E3D7 /* InfoPlist.xcstrings in Resources */,
+				369BB3FB4888AEB2B969392B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -648,13 +654,13 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "FireTracker/FireTracker-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 27;
-				ENABLE_PREVIEWS = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FireTracker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "퇴사각";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "자산 정보를 보호하기 위해 Face ID로 잠금을 해제합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -662,16 +668,16 @@
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 2026.50.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
@@ -685,13 +691,13 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "FireTracker/FireTracker-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 27;
-				ENABLE_PREVIEWS = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FireTracker/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "퇴사각";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "자산 정보를 보호하기 위해 Face ID로 잠금을 해제합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -699,16 +705,16 @@
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 2026.50.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;

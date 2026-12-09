@@ -159,175 +159,150 @@ Güncellemeden sonra yenilikleri uygulamada görün
 이제 맥에서도 쓸 수 있어요
 금액 칸의 통화 표시가 읽기 쉬워졌어요
 자잘한 표현을 다듬었어요
-Siri에게 자산 금액을 고치고 순자산을 물어볼 수 있어요
 
 ### App Store (영어, en)
 
 Now available on Mac too
 Clearer currency labels on amount fields
 Small wording improvements
-Ask Siri to update an asset or tell you your net worth
 
 ### App Store (영어(영국), en-GB)
 
 Now available on Mac too
 Clearer currency labels on amount fields
 Small wording improvements
-Ask Siri to update an asset or tell you your net worth
 
 ### 앱스토어 (일본어, ja)
 
 Macでも使えるようになりました
 金額欄の通貨表示が読みやすくなりました
 細かな表現を整えました
-Siriで資産額の修正や純資産の確認ができます
 
 ### 앱스토어 (중국어 간체, zh-Hans)
 
 现在也能在 Mac 上使用
 金额栏的货币标识更易读
 优化了一些文字表达
-可以让 Siri 修改资产金额、查询净资产
 
 ### 앱스토어 (중국어 번체, zh-Hant)
 
 現在也能在 Mac 上使用
 金額欄的貨幣標示更易讀
 調整了一些文字用語
-可以請 Siri 修改資產金額、查詢淨資產
 
 ### 앱스토어 (스페인어, es)
 
 Ahora también disponible en Mac
 La moneda se lee mejor en los importes
 Pequeñas mejoras en los textos
-Pide a Siri cambiar un activo o tu patrimonio neto
 
 ### 앱스토어 (독일어, de)
 
 Jetzt auch auf dem Mac verfügbar
 Währung an Betragsfeldern besser lesbar
 Kleine Verbesserungen an den Texten
-Siri ändert Vermögenswerte und nennt dein Nettovermögen
 
 ### 앱스토어 (프랑스어, fr)
 
 Désormais disponible aussi sur Mac
 Devise plus lisible près des montants
 Quelques formulations améliorées
-Siri modifie un actif ou donne votre patrimoine net
 
 ### 앱스토어 (이탈리아어, it)
 
 Ora disponibile anche su Mac
 Valuta più leggibile nei campi importo
 Piccoli ritocchi ai testi
-Chiedi a Siri di aggiornare un bene o il patrimonio netto
 
 ### 앱스토어 (포르투갈어(브라질), pt-BR)
 
 Agora também disponível no Mac
 Moeda mais legível nos campos de valor
 Pequenos ajustes nos textos
-Peça à Siri para ajustar um ativo ou ver seu patrimônio
 
 ### 앱스토어 (러시아어, ru)
 
 Теперь доступно и на Mac
 Валюта в полях суммы читается легче
 Небольшие улучшения текстов
-Siri обновит сумму актива и назовёт ваш капитал
 
 ### 앱스토어 (태국어, th)
 
 ใช้งานบน Mac ได้แล้ว
 สกุลเงินในช่องจำนวนเงินอ่านง่ายขึ้น
 ปรับถ้อยคำเล็กน้อย
-สั่ง Siri แก้ยอดทรัพย์สินหรือถามความมั่งคั่งสุทธิได้
 
 ### 앱스토어 (베트남어, vi)
 
 Nay đã có trên Mac
 Đơn vị tiền ở ô số tiền dễ đọc hơn
 Chỉnh sửa nhỏ về câu chữ
-Nhờ Siri sửa số tiền tài sản hoặc hỏi tài sản ròng
 
 ### 앱스토어 (체코어, cs)
 
 Nově dostupné i na Macu
 Měna u polí s částkou je čitelnější
 Drobné úpravy textů
-Siri upraví částku majetku a řekne čisté jmění
 
 ### 앱스토어 (덴마크어, da)
 
 Nu også tilgængelig på Mac
 Valutaen ved beløbsfelter er tydeligere
 Små forbedringer af teksterne
-Bed Siri rette et beløb eller sige din nettoformue
 
 ### 앱스토어 (그리스어, el)
 
 Τώρα διαθέσιμο και στο Mac
 Πιο ευανάγνωστο νόμισμα στα πεδία ποσού
 Μικρές βελτιώσεις στα κείμενα
-Ζητήστε από το Siri να αλλάξει ποσό ή την καθαρή αξία
 
 ### 앱스토어 (핀란드어, fi)
 
 Nyt saatavilla myös Macille
 Valuutta näkyy summakentissä selkeämmin
 Pieniä parannuksia teksteihin
-Siri päivittää varan summan ja kertoo nettovarallisuuden
 
 ### 앱스토어 (인도네시아어, id)
 
 Kini tersedia juga di Mac
 Mata uang di kolom jumlah lebih jelas
 Perbaikan kecil pada teks
-Minta Siri ubah nilai aset atau sebutkan kekayaan bersih
 
 ### 앱스토어 (노르웨이어, nb)
 
 Nå også tilgjengelig på Mac
 Valutaen ved beløpsfelt er tydeligere
 Små forbedringer i tekstene
-Be Siri endre et beløp eller si nettoformuen din
 
 ### 앱스토어 (네덜란드어, nl)
 
 Nu ook beschikbaar op de Mac
 Valuta bij bedragvelden beter leesbaar
 Kleine tekstverbeteringen
-Laat Siri een bedrag aanpassen of je vermogen noemen
 
 ### 앱스토어 (폴란드어, pl)
 
 Teraz także na Macu
 Czytelniejsza waluta przy polach kwot
 Drobne poprawki tekstów
-Siri zmieni kwotę aktywa i poda Twój majątek netto
 
 ### 앱스토어 (스웨덴어, sv)
 
 Finns nu även för Mac
 Valutan vid beloppsfält är tydligare
 Små förbättringar av texterna
-Be Siri ändra ett belopp eller säga din nettoförmögenhet
 
 ### 앱스토어 (튀르키예어, tr)
 
 Artık Mac’te de kullanılabilir
 Tutar alanlarında para birimi daha net
 Metinlerde küçük iyileştirmeler
-Siri ile varlık tutarını değiştirin, net servetinizi sorun
 
 ### 앱스토어 (아랍어, ar)
 
 متاح الآن على Mac أيضًا
 رمز العملة في خانات المبالغ أوضح
 تحسينات بسيطة في الصياغة
-اطلب من Siri تعديل مبلغ أصل أو معرفة صافي ثروتك
 
 ## 2026.48.1
 

@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.50.2
+
+### 앱스토어 (한국어, ko)
+
+Siri에게 자산 금액을 고치고 순자산을 물어볼 수 있어요
+퇴사까지 얼마나 왔는지 Siri가 알려 줘요
+업데이트 뒤 달라진 점을 앱에서 바로 보여 드려요
+
+### App Store (영어, en)
+
+Ask Siri to update an asset or tell you your net worth
+Siri tells you how close you are to quitting
+See what's new right in the app after an update
+
+### App Store (영어(영국), en-GB)
+
+Ask Siri to update an asset or tell you your net worth
+Siri tells you how close you are to quitting
+See what's new right in the app after an update
+
+### App Store (일본어, ja)
+
+Siriで資産額の修正や純資産の確認ができます
+退職までの達成率をSiriが教えてくれます
+アップデート後の新機能をアプリ内でお知らせします
+
+### App Store (중국어 간체, zh-Hans)
+
+可以让 Siri 修改资产金额、查询净资产
+Siri 会告诉你离辞职还有多远
+更新后可在 App 内直接查看新变化
+
+### App Store (중국어 번체, zh-Hant)
+
+可以請 Siri 修改資產金額、查詢淨資產
+Siri 會告訴你離辭職還有多遠
+更新後可在 App 內直接查看新變化
+
+### App Store (스페인어, es)
+
+Pide a Siri cambiar un activo o tu patrimonio neto
+Siri te dice cuánto te falta para dejar el trabajo
+Descubre las novedades en la app tras actualizar
+
+### App Store (독일어, de)
+
+Siri ändert Vermögenswerte und nennt dein Nettovermögen
+Siri sagt dir, wie nah du der Kündigung bist
+Neuerungen direkt in der App nach jedem Update
+
+### App Store (프랑스어, fr)
+
+Siri modifie un actif ou donne votre patrimoine net
+Siri vous dit où vous en êtes avant de démissionner
+Les nouveautés s'affichent dans l'app après une mise à jour
+
+### App Store (이탈리아어, it)
+
+Chiedi a Siri di aggiornare un bene o il patrimonio netto
+Siri ti dice quanto manca per lasciare il lavoro
+Scopri le novità nell'app dopo ogni aggiornamento
+
+### App Store (포르투갈어(브라질), pt-BR)
+
+Peça à Siri para ajustar um ativo ou ver seu patrimônio
+A Siri diz quanto falta para você pedir demissão
+Veja as novidades no próprio app após atualizar
+
+### App Store (러시아어, ru)
+
+Siri обновит сумму актива и назовёт ваш капитал
+Siri скажет, сколько осталось до увольнения
+Новое после обновления видно прямо в приложении
+
+### App Store (태국어, th)
+
+สั่ง Siri แก้ยอดทรัพย์สินหรือถามความมั่งคั่งสุทธิได้
+Siri บอกได้ว่าใกล้ลาออกแค่ไหนแล้ว
+ดูสิ่งใหม่ในแอปได้ทันทีหลังอัปเดต
+
+### App Store (베트남어, vi)
+
+Nhờ Siri sửa số tiền tài sản hoặc hỏi tài sản ròng
+Siri cho biết bạn còn cách nghỉ việc bao xa
+Xem điểm mới ngay trong ứng dụng sau khi cập nhật
+
+### App Store (체코어, cs)
+
+Siri upraví částku majetku a řekne čisté jmění
+Siri vám řekne, jak blízko jste k odchodu z práce
+Novinky po aktualizaci uvidíte přímo v aplikaci
+
+### App Store (덴마크어, da)
+
+Bed Siri rette et beløb eller sige din nettoformue
+Siri fortæller, hvor tæt du er på at sige op
+Se nyhederne direkte i appen efter en opdatering
+
+### App Store (그리스어, el)
+
+Ζητήστε από το Siri να αλλάξει ποσό ή την καθαρή αξία
+Το Siri σάς λέει πόσο κοντά είστε στην παραίτηση
+Δείτε τα νέα μέσα στην εφαρμογή μετά από ενημέρωση
+
+### App Store (핀란드어, fi)
+
+Siri päivittää varan summan ja kertoo nettovarallisuuden
+Siri kertoo, kuinka lähellä irtisanoutuminen on
+Näet uudet asiat sovelluksessa päivityksen jälkeen
+
+### App Store (인도네시아어, id)
+
+Minta Siri ubah nilai aset atau sebutkan kekayaan bersih
+Siri memberi tahu seberapa dekat kamu untuk resign
+Lihat hal baru langsung di app setelah pembaruan
+
+### App Store (노르웨이어, nb)
+
+Be Siri endre et beløp eller si nettoformuen din
+Siri forteller hvor nær du er å si opp
+Se nyhetene rett i appen etter en oppdatering
+
+### App Store (네덜란드어, nl)
+
+Laat Siri een bedrag aanpassen of je vermogen noemen
+Siri vertelt hoe dicht je bij ontslag nemen bent
+Zie direct in de app wat er nieuw is na een update
+
+### App Store (폴란드어, pl)
+
+Siri zmieni kwotę aktywa i poda Twój majątek netto
+Siri powie, jak blisko jesteś odejścia z pracy
+Nowości po aktualizacji zobaczysz w aplikacji
+
+### App Store (스웨덴어, sv)
+
+Be Siri ändra ett belopp eller säga din nettoförmögenhet
+Siri berättar hur nära du är att säga upp dig
+Se nyheterna direkt i appen efter en uppdatering
+
+### App Store (튀르키예어, tr)
+
+Siri ile varlık tutarını değiştirin, net servetinizi sorun
+Siri istifaya ne kadar yaklaştığınızı söyler
+Güncellemeden sonra yenilikleri uygulamada görün
+
+### App Store (아랍어, ar)
+
+اطلب من Siri تعديل مبلغ أصل أو معرفة صافي ثروتك
+يخبرك Siri كم اقتربت من ترك العمل
+شاهد الجديد داخل التطبيق بعد كل تحديث
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어, ko)

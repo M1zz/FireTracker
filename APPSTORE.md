@@ -84,7 +84,7 @@ FIRE Calculator & Net Worth
 
 ### 키워드
 
-financial freedom,pension,coast,barista,compound,nestegg,independence,withdrawal,assets,dividends
+retirement,planner,coast,barista,lean,fat,wealth,savings,rate,nestegg,quit,job,financial,pension
 
 ### 프로모션 텍스트
 
@@ -206,7 +206,7 @@ FIREの達成率と退職時期がわかる
 
 ### 키워드
 
-貯蓄率,早期退職,退職金,資産推移,老後資金,資産シミュレーション,資産形成,計算機,iDeCo,純資産,老後,不労所得,4%ルール,複利,年金,節約,配当,目標,積立,投資,資産運用,資産管理
+貯蓄率,早期退職,バリスタ,リーン,サイド,コースト,セミリタイア,経済的自立,取り崩し,老後2000万,退職金,不労所得,資産1億,4%ルール,新NISA,老後資金,資産推移,純資産,億り人,複利
 
 ### 프로모션 텍스트
 

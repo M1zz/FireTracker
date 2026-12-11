@@ -84,7 +84,7 @@ FIRE Calculator & Net Worth
 
 ### 키워드
 
-retirement,planner,coast,barista,lean,fat,wealth,savings,rate,nestegg,quit,job,financial,pension
+retirement,planner,coast,barista,lean,wealth,savings,rate,nestegg,quit,job,financial,independence
 
 ### 프로모션 텍스트
 

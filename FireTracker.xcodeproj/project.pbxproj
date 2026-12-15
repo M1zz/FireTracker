@@ -16,6 +16,7 @@
 		4AB477C46C714B06798C6E6D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 308956F18C5AC49DB1B7297B /* PrivacyInfo.xcprivacy */; };
 		555219EE5C66ADE4C6892A72 /* FireSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D870EF53B2A69CD2BBCA3E3C /* FireSummary.swift */; };
 		6169557EB0D44CDD91E3F969 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457EC16CCBCA414D9496D369 /* Platform.swift */; };
+		64B6B8292E3F8B22854E15C5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B092EFA29A5C377CBE44FBED /* Foundation.framework */; };
 		66086140F2D17A93089668DF /* FireTrackerSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1565B7348B6849C756363468 /* FireTrackerSpec.swift */; };
 		70D4108E965ED61702D4DF1E /* FireTrackerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BF7D131C263A64A6558A2F0C /* FireTrackerWidgetExtension.appex */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A1C0E5B9D2F4A6B8C3E1D07 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 25785C6DCF7AD162E79E1621 /* Localizable.xcstrings */; };
@@ -76,6 +77,13 @@
 			remoteGlobalIDString = 2BC779ADBB91E37D1EE4802F;
 			remoteInfo = FireTrackerWidgetExtension;
 		};
+		BF188E36ABD2D1A011DF95D0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = G0000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0000000;
+			remoteInfo = FireTracker;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -104,6 +112,7 @@
 		665BD2C273815DDB4FFF7F44 /* FireTrackerWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FireTrackerWidget.entitlements; sourceTree = "<group>"; };
 		9021D0A850C59C99866517D2 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		93817F759D0640138E251F93 /* FireTrackerRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireTrackerRoadmap.swift; sourceTree = "<group>"; };
+		97045E8EE475687ECDB2C306 /* FireTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FireTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1BBEE571A22754FBCB8DA4D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AB82462916E7466CACAECD8A /* BalanceEntryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BalanceEntryView.swift; sourceTree = "<group>"; };
 		B0000000 /* FireTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FireTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -153,6 +162,16 @@
 		D870EF53B2A69CD2BBCA3E3C /* FireSummary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FireSummary.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4ED3E10A79FDE5E04BD75C91 /* FireTrackerUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = FireTrackerUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		054674536C71E61B89E7FDB4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -167,6 +186,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				EE2A5530FE505FB7D9D0AFE6 /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4206C5E358D3BCBA38BB3B0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64B6B8292E3F8B22854E15C5 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -208,6 +235,7 @@
 				D0000002 /* Products */,
 				895D925BF794659329B311F7 /* Frameworks */,
 				34698877C418841916F45B12 /* FireTrackerWidget */,
+				4ED3E10A79FDE5E04BD75C91 /* FireTrackerUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -274,6 +302,7 @@
 			children = (
 				B0000000 /* FireTracker.app */,
 				BF7D131C263A64A6558A2F0C /* FireTrackerWidgetExtension.appex */,
+				97045E8EE475687ECDB2C306 /* FireTrackerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -319,6 +348,27 @@
 			productName = FireTracker;
 			productReference = B0000000 /* FireTracker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F200C9B531349927957F8D90 /* FireTrackerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B422A51D78884E6C620494FF /* Build configuration list for PBXNativeTarget "FireTrackerUITests" */;
+			buildPhases = (
+				C7179079934E30B5A7433832 /* Sources */,
+				E4206C5E358D3BCBA38BB3B0 /* Frameworks */,
+				162A6D7264EB43444B26C740 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA54379CE5F5EFF904A99A07 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4ED3E10A79FDE5E04BD75C91 /* FireTrackerUITests */,
+			);
+			name = FireTrackerUITests;
+			productName = FireTrackerUITests;
+			productReference = 97045E8EE475687ECDB2C306 /* FireTrackerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -377,11 +427,19 @@
 			targets = (
 				E0000000 /* FireTracker */,
 				2BC779ADBB91E37D1EE4802F /* FireTrackerWidgetExtension */,
+				F200C9B531349927957F8D90 /* FireTrackerUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		162A6D7264EB43444B26C740 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A4B2713B75D0EB6EED639AD8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -469,6 +527,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7179079934E30B5A7433832 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -480,6 +545,12 @@
 			);
 			target = 2BC779ADBB91E37D1EE4802F /* FireTrackerWidgetExtension */;
 			targetProxy = 164D4FB312A6180730E6A738 /* PBXContainerItemProxy */;
+		};
+		BA54379CE5F5EFF904A99A07 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FireTracker;
+			target = E0000000 /* FireTracker */;
+			targetProxy = BF188E36ABD2D1A011DF95D0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -540,6 +611,41 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		511A7EDA3E276D895D973358 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = FireTracker;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C35A1F4ADE7CAAAF32280DBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.FireTracker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = FireTracker;
 			};
 			name = Debug;
 		};
@@ -727,6 +833,15 @@
 			buildConfigurations = (
 				0E4A14CA57C36DE22B5C2BD3 /* Release */,
 				42EE9D9085B14BB117775FBA /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B422A51D78884E6C620494FF /* Build configuration list for PBXNativeTarget "FireTrackerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				511A7EDA3E276D895D973358 /* Release */,
+				C35A1F4ADE7CAAAF32280DBF /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

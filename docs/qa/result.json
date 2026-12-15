@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "commit": "e47bc04",
+  "verdict": "fail",
+  "passed": 12,
+  "failed": 1,
+  "bugs": [
+    {"id": "B1", "title": "자산을 저장하면 앱이 가끔 꺼진다 (Charts 그리기 중 EXC_BREAKPOINT, 약 12번 중 2번)", "severity": "high", "locale": "ko", "test": "QACoreTests/testB_AssetAddEditDeletePersist"},
+    {"id": "B2", "title": "만족도 창 문구 조사 오류 '퇴사각를 즐겁게 쓰고 계신가요?'", "severity": "low", "locale": "ko", "test": ""},
+    {"id": "B3", "title": "'1 years earlier' 단수 처리 안 됨 (온보딩 결과 · 대시보드)", "severity": "low", "locale": "en-US", "test": "QALocaleTests/testEnglishFlows"},
+    {"id": "B4", "title": "영어 설정 첫 줄이 'FireTracker Plus & Pro' — 스토어 이름은 Toesagak", "severity": "low", "locale": "en-US", "test": "QALocaleTests/testEnglishScreens"},
+    {"id": "B5", "title": "자산 추가 메뉴 'Update Bal-ances' 단어 중간 줄바꿈", "severity": "low", "locale": "en-US", "test": "QALocaleTests/testEnglishFlows"}
+  ],
+  "suspects": [
+    {"id": "S1", "title": "설치 직후 온보딩을 마치자마자 만족도 창이 뜨고 '함께 쓰기 좋은 앱' 알림도 대기", "severity": "medium", "locale": "ko", "test": "QACoreTests/testA_OnboardingShowsQuitDate"},
+    {"id": "S2", "title": "큰 금액에 '조' 단위 없이 '900,000억 1,200만원' 으로 표시", "severity": "low", "locale": "ko", "test": "QACoreTests/testC_GoalChangeRecalculatesAndPersists"},
+    {"id": "S3", "title": "내 목표 월 생활비 칸에 빠르게 치면 0 이 빠진다(사람 속도는 정상)", "severity": "low", "locale": "ko", "test": "QACoreTests/testC_GoalChangeRecalculatesAndPersists"},
+    {"id": "S4", "title": "en-US 에도 티커 기본값 Korea · 한국 공공데이터포털 키 칸이 보임", "severity": "low", "locale": "en-US", "test": "QALocaleTests/testEnglishFlows"}
+  ],
+  "notChecked": [
+    "Siri와 단축어로 자산 고치기 · 순자산 묻기 · 퇴사 진행 묻기 (이번 릴리즈노트)",
+    "업데이트 뒤 새 기능 화면 (업데이트 설치가 필요)",
+    "주식 · 코인 시세 자동 갱신, 아파트 실거래가",
+    "iCloud 동기화, 앱 잠금 Face ID, 매달 1일 알림 도착, 위젯",
+    "실제 결제 · 구매 복원 · 선물 · 응원, 리뷰 · 피드백 · 바깥 링크",
+    "백업 파일 실제 저장 후 복원",
+    "여정 주간 자동 기록 · 지난주 대비 변화 (한 주 경과 필요)",
+    "계산기 다섯 가지(생애주기 · 예금적금 · 투자 · 월급 구매력 · 돈과 시간)와 저장한 계산",
+    "en-US · ko 외 23개 언어, 아랍어 오른쪽→왼쪽 배치",
+    "iPad · visionOS · macOS 판"
+  ],
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "자산 추가 · 수정 · 삭제", "what": "자산 이름과 평가액을 넣고 저장을 누르자 앱이 꺼졌다", "test": "QACoreTests/testB_AssetAddEditDeletePersist", "locale": "ko"}
+  ]
+}

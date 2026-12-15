@@ -161,6 +161,86 @@
       "productID": "com.devkoan.FireTracker.tip.large",
       "referenceName": "Tip Large",
       "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "gift_plus_month",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Plus 1 month for someone else.",
+          "displayName": "Gift Plus 1 Month",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Plus 1개월 선물",
+          "displayName": "Plus 1개월 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.plus.monthly",
+      "referenceName": "Gift plus.monthly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "7.99",
+      "familyShareable": false,
+      "internalID": "gift_plus_year",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Plus 1 year for someone else.",
+          "displayName": "Gift Plus 1 Year",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Plus 1년 선물",
+          "displayName": "Plus 1년 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.plus.yearly",
+      "referenceName": "Gift plus.yearly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "gift_pro_month",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Pro 1 month for someone else.",
+          "displayName": "Gift Pro 1 Month",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Pro 1개월 선물",
+          "displayName": "Pro 1개월 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.pro.monthly",
+      "referenceName": "Gift pro.monthly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "11.99",
+      "familyShareable": false,
+      "internalID": "gift_pro_year",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Pro 1 year for someone else.",
+          "displayName": "Gift Pro 1 Year",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Pro 1년 선물",
+          "displayName": "Pro 1년 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.pro.yearly",
+      "referenceName": "Gift pro.yearly",
+      "type": "Consumable"
     }
   ],
   "settings": {

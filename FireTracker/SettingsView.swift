@@ -218,8 +218,9 @@ struct SettingsView: View {
                 }
             }
             // 선물은 Pro 평생을 연다. 상품이 App Store 에서 와야 줄이 선다.
-            if let gift = pro.gift {
-                GiftRows(gift: gift, hasPro: pro.ownedTier == .pro, onContactSupport: { showGiftSupport = true })
+            if let gift = pro.gift, let last = pro.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.ownedTier == .pro,
+                         onContactSupport: { showGiftSupport = true })
             }
             // 개발자 응원하기(팁) — 낸 사람에게는 후원 단계 배지가 선다. 상품이 App Store 에서 와야 선다.
             if let tipJar = pro.tipJar {
@@ -259,7 +260,7 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showGiftSupport) {
             NavigationStack {
-                LeeoFeedbackView<FireTrackerSpec>(initialType: .bug, extraInfo: pro.gift?.supportLines ?? [],
+                LeeoFeedbackView<FireTrackerSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines),
                                                   initialCategory: .purchase)
             }
         }
@@ -612,21 +613,39 @@ struct SettingsView: View {
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`) — 상품을 만들기 전에 빌드가 나가도 눌러도 안 되는 줄은 없다.
 ///    단, 이미 결제했거나 주고받은 선물이 있는 사람에게는 늘 보인다(코드를 다시 보거나 문의까지 갈 길이 있어야 한다).
 /// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 이미 있다.
+/// 보내는 선물은 Pro 평생과 구독(Plus · Pro 1개월 · 1년)을 한 화면에서 고른다(`LeeoGiftPickerView`).
 /// ⚠️ 선물 엔진은 따로 관찰한다 — 상품은 앱이 뜬 뒤에 오는데 그 변화가 `LeeoStore` 로 전해지지 않는다.
+///    첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
 private struct GiftRows: View {
     @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
     let hasPro: Bool
     /// 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
     let onContactSupport: () -> Void
 
+    /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년, Pro 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝(Pro 평생)이다.
+    private var senders: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
+    }
+
     var body: some View {
-        if gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty || gift.redeemed != nil {
-            NavigationLink {
-                LeeoGiftView<FireTrackerSpec>(gift: gift, showsRedeemLink: false,
-                                              onContactSupport: onContactSupport)
-                    .toolbar(.visible, for: .navigationBar)
-            } label: {
-                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+        let senders = self.senders
+        if !senders.isEmpty || gift.redeemed != nil {
+            if !senders.isEmpty {
+                NavigationLink {
+                    LeeoGiftPickerView<FireTrackerSpec>(gifts: senders, showsRedeemLink: false,
+                                                        onContactSupport: onContactSupport)
+                        .toolbar(.visible, for: .navigationBar)
+                } label: {
+                    Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+                }
             }
             // 이미 프로인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
             if !hasPro || gift.redeemed != nil {

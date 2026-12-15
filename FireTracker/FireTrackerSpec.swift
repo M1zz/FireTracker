@@ -29,6 +29,16 @@ enum FireTrackerSpec: LeeoAppSpec {
                 grantsProductID: ProTier.pro.lifetimeID,
                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub"
             ),
+            // 구독 선물(Plus · Pro × 1개월 · 1년). 받는 사람에게 그 구독의 무료 기간이 오퍼 코드로 열린다.
+            // 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            moreGifts: [ProTier.plus, .pro].flatMap { tier in
+                [LeeoGiftTerm.month, .year].map { term in
+                    LeeoGiftConfig(productID: ProAccess.giftProductID(tier, term),
+                                   grantsProductID: term == .month ? tier.monthlyID : tier.yearlyID,
+                                   containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                                   sellsGifts: true, tierName: tier == .plus ? "Plus" : "Pro", term: term)
+                }
+            },
             // 개발자 응원하기(팁). 소모성 세 가지, 기능을 열지 않는다.
             tipJar: LeeoTipJarConfig(productIDs: ProAccess.tipProductIDs)
         )

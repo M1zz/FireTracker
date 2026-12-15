@@ -68,7 +68,7 @@ enum ProTier: Int, CaseIterable, Comparable, Identifiable {
     /// 이 칸이 여는 기능 — 지금 통화에서 쓸 수 있는 것만(가려진 기능을 팔지 않는다).
     var features: [ProFeature] { ProFeature.allCases.filter { $0.tier == self && $0.isOffered } }
 
-    private var slug: String { self == .plus ? "plus" : "pro" }
+    fileprivate var slug: String { self == .plus ? "plus" : "pro" }
 }
 
 /// 유료 칸을 사는 길. 연이 기본이고 주 · 월은 펼쳐 보인다.
@@ -250,6 +250,11 @@ enum ProAccess {
     /// 프로 선물 — 소모성 상품. 받는 사람은 Pro 평생을 산 것과 같아진다(`FireTrackerSpec.monetization`).
     /// ⚠️ `saleProductIDs` 에 넣지 않는다. 넣으면 선물을 산 사람 자신이 Pro 가 된다.
     static let giftProductID = "\(bundleID).gift.pro"
+    /// 구독 선물(소모성) — 칸 × 기간(1개월 · 1년). 받는 사람에게 그 구독의 무료 기간이 App Store 오퍼 코드로 열린다.
+    /// 값은 같은 구독보다 20% 싸다(2026-12-15 결정). ⚠️ 이것도 `saleProductIDs` 에 넣지 않는다.
+    static func giftProductID(_ tier: ProTier, _ term: LeeoGiftTerm) -> String {
+        "\(bundleID).gift.\(tier.slug).\(term == .month ? "monthly" : "yearly")"
+    }
 
     /// 개발자 응원하기(팁) — 소모성 세 가지, 작은 것부터. 아무것도 열지 않는다.
     /// ⚠️ 선물처럼 `saleProductIDs` 에 넣지 않는다. 넣으면 팁을 낸 사람이 Pro 가 된다.

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>퇴사각: 회사를 그만둘 수 있는 날을 숫자로 보여 주는 FIRE 계산기</title>
-  <meta name="description" content="한 달 생활비와 모은 돈, 매달 모으는 돈을 넣으면 언제 그만둘 수 있는지 연도와 달로 보여 줘요. 자산 기록, 기간별 목표, 여러 계산기까지. 계정 없이 이 기기에 저장해요.">
+  <title>Toesagak: the FIRE calculator that shows the month you can quit</title>
+  <meta name="description" content="Enter what you spend, what you&#x27;ve saved and what you save each month, and see the month you could quit. Asset tracking, goals and calculators.">
   <meta name="theme-color" content="#9A6200" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="apple-itunes-app" content="app-id=6779654854">
-  <link rel="canonical" href="https://m1zz.github.io/FireTracker/">
-  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/FireTracker/">
+  <link rel="canonical" href="https://m1zz.github.io/FireTracker/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/FireTracker/ko/">
   <link rel="alternate" hreflang="en" href="https://m1zz.github.io/FireTracker/en/">
   <link rel="alternate" hreflang="ja" href="https://m1zz.github.io/FireTracker/ja/">
   <link rel="alternate" hreflang="zh-Hans" href="https://m1zz.github.io/FireTracker/zh-Hans/">
@@ -33,12 +33,12 @@
   <link rel="alternate" hreflang="sv" href="https://m1zz.github.io/FireTracker/sv/">
   <link rel="alternate" hreflang="tr" href="https://m1zz.github.io/FireTracker/tr/">
   <link rel="alternate" hreflang="ar" href="https://m1zz.github.io/FireTracker/ar/">
-  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/FireTracker/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/FireTracker/en/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="퇴사각: 회사를 그만둘 수 있는 날을 숫자로 보여 주는 FIRE 계산기">
-  <meta property="og:description" content="한 달 생활비와 모은 돈, 매달 모으는 돈을 넣으면 언제 그만둘 수 있는지 연도와 달로 보여 줘요. 자산 기록, 기간별 목표, 여러 계산기까지. 계정 없이 이 기기에 저장해요.">
-  <meta property="og:url" content="https://m1zz.github.io/FireTracker/">
-  <meta property="og:image" content="https://m1zz.github.io/FireTracker/img/ko/og.jpg">
+  <meta property="og:title" content="Toesagak: the FIRE calculator that shows the month you can quit">
+  <meta property="og:description" content="Enter what you spend, what you&#x27;ve saved and what you save each month, and see the month you could quit. Asset tracking, goals and calculators.">
+  <meta property="og:url" content="https://m1zz.github.io/FireTracker/en/">
+  <meta property="og:image" content="https://m1zz.github.io/FireTracker/img/en/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -47,7 +47,7 @@
   <style>:root{--accent:#9A6200}@media (prefers-color-scheme:dark){:root{--accent:#E8A33D}}</style>
   <script>document.documentElement.classList.add("js")</script>
   <script>(function () {
-    var P = {"ko": "", "en": "en/", "ja": "ja/", "zh-Hans": "zh-Hans/", "zh-Hant": "zh-Hant/", "es": "es/", "de": "de/", "fr": "fr/", "it": "it/", "pt-BR": "pt-BR/", "ru": "ru/", "th": "th/", "vi": "vi/", "cs": "cs/", "da": "da/", "el": "el/", "fi": "fi/", "id": "id/", "nb": "nb/", "nl": "nl/", "pl": "pl/", "sv": "sv/", "tr": "tr/", "ar": "ar/"}, here = "ko", want;
+    var P = {"ko": "ko/", "en": "en/", "ja": "ja/", "zh-Hans": "zh-Hans/", "zh-Hant": "zh-Hant/", "es": "es/", "de": "de/", "fr": "fr/", "it": "it/", "pt-BR": "pt-BR/", "ru": "ru/", "th": "th/", "vi": "vi/", "cs": "cs/", "da": "da/", "el": "el/", "fi": "fi/", "id": "id/", "nb": "nb/", "nl": "nl/", "pl": "pl/", "sv": "sv/", "tr": "tr/", "ar": "ar/"}, here = "en", want;
     try { want = localStorage.getItem("sitegen-lang"); } catch (e) {}
     function match(tag) {
       var t = (tag || "").toLowerCase(), b = t.split("-")[0], ks = Object.keys(P), i;
@@ -67,99 +67,99 @@
   })();</script>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="brand" href=""><img src="icon.png" alt="" width="32" height="32">퇴사각</a>
-    <a class="lang-link" href="#languages">언어</a>
+    <a class="brand" href="en/"><img src="icon.png" alt="" width="32" height="32">Toesagak</a>
+    <a class="lang-link" href="#languages">Language</a>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="copy">
-        <h1>언제 그만둘 수 있는지<br>감 말고 숫자로</h1>
-        <p class="lead">생활비와 모은 돈만 적으면 퇴사할 수 있는 달이 나와요. 자산이 바뀔 때마다 그 날짜가 당겨지는지 밀리는지 바로 보여요.</p>
-        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6779654854?pt=121139664&ct=web-landing">App Store에서 받기</a><a class="try" href="#try">내 퇴사일 계산해 보기 ↓</a></div>
-        <p class="muted small">계정 없이 시작해요. 기록은 이 기기에 저장돼요.</p>
+        <h1>Know when you can quit.<br>By the numbers.</h1>
+        <p class="lead">Enter what you spend and what you've saved, and you get the month you could walk away. Every time your assets change, you see whether that date moved closer or further.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6779654854?pt=121139664&ct=web-landing">Get it on the App Store</a><a class="try" href="#try">Find your quit date ↓</a></div>
+        <p class="muted small">No account needed. Your records stay on your device.</p>
       </div>
-      <div class="phone"><img src="img/ko/01-dashboard.jpg" alt="언제 그만둘 수 있는지 감 말고 숫자로" width="600" height="1303" decoding="async"></div>
+      <div class="phone"><img src="img/en/01-dashboard.jpg" alt="Know when you can quit. By the numbers." width="600" height="1303" decoding="async"></div>
     </section>
 
 
     <section class="reveal" id="try">
-      <h2>내 퇴사일 계산해 보기</h2>
-      <p class="muted">막대를 밀어 보세요. 앱의 첫 화면과 같은 방식으로 바로 계산해요.</p>
-      <div id="demo" class="card demo-card" data-text="{&quot;title&quot;: &quot;내 퇴사일 계산해 보기&quot;, &quot;lead&quot;: &quot;막대를 밀어 보세요. 앱의 첫 화면과 같은 방식으로 바로 계산해요.&quot;, &quot;spend&quot;: &quot;은퇴 후 한 달 생활비&quot;, &quot;worth&quot;: &quot;지금 순자산&quot;, &quot;save&quot;: &quot;매달 모으는 돈&quot;, &quot;age&quot;: &quot;지금 나이&quot;, &quot;ageUnit&quot;: &quot;{n}세&quot;, &quot;money&quot;: &quot;{n}원&quot;, &quot;scale&quot;: {&quot;spend&quot;: [1000000, 10000000, 100000, 3000000], &quot;worth&quot;: [0, 1000000000, 5000000, 50000000], &quot;save&quot;: [0, 10000000, 100000, 1500000]}, &quot;now&quot;: &quot;지금 속도라면&quot;, &quot;years&quot;: &quot;{n}년&quot;, &quot;months&quot;: &quot;{n}개월&quot;, &quot;yearsMonths&quot;: &quot;{y} {m}&quot;, &quot;quit&quot;: &quot;{t} 뒤, {age}세에 그만둘 수 있어요&quot;, &quot;done&quot;: &quot;이미 목표에 닿았어요&quot;, &quot;never&quot;: &quot;아직 닿지 않아요&quot;, &quot;neverText&quot;: &quot;지금 모으는 속도로는 80년 안에 목표에 닿지 않아요. 매달 모으는 돈을 늘리거나 생활비를 줄여 보세요.&quot;, &quot;target&quot;: &quot;목표 금액&quot;, &quot;progress&quot;: &quot;지금 달성률&quot;, &quot;note&quot;: &quot;목표 금액은 한 해 생활비를 4%로 나눈 값이에요. 모은 돈은 연 5%로 불어난다고 가정했어요. 앱에서는 두 값을 직접 바꿀 수 있어요. 참고용 계산이며 투자 권유가 아니에요.&quot;}"></div>
+      <h2>Find your quit date</h2>
+      <p class="muted">Drag the sliders. It's the same math the app runs on its first screen.</p>
+      <div id="demo" class="card demo-card" data-text="{&quot;title&quot;: &quot;Find your quit date&quot;, &quot;lead&quot;: &quot;Drag the sliders. It&#x27;s the same math the app runs on its first screen.&quot;, &quot;spend&quot;: &quot;Monthly spending after you quit&quot;, &quot;worth&quot;: &quot;Net worth today&quot;, &quot;save&quot;: &quot;Saved each month&quot;, &quot;age&quot;: &quot;Your age&quot;, &quot;ageUnit&quot;: &quot;{n}&quot;, &quot;money&quot;: &quot;{n}&quot;, &quot;scale&quot;: {&quot;spend&quot;: [500, 15000, 100, 3000], &quot;worth&quot;: [0, 1500000, 5000, 50000], &quot;save&quot;: [0, 15000, 100, 1500]}, &quot;now&quot;: &quot;At your current pace&quot;, &quot;years&quot;: &quot;{n} yr&quot;, &quot;months&quot;: &quot;{n} mo&quot;, &quot;yearsMonths&quot;: &quot;{y} {m}&quot;, &quot;quit&quot;: &quot;You could quit in {t}, at {age}&quot;, &quot;done&quot;: &quot;You&#x27;re already there&quot;, &quot;never&quot;: &quot;Not within reach yet&quot;, &quot;neverText&quot;: &quot;At this savings rate you won&#x27;t reach your target within 80 years. Try saving more each month or lowering your spending.&quot;, &quot;target&quot;: &quot;Target&quot;, &quot;progress&quot;: &quot;Progress&quot;, &quot;note&quot;: &quot;Your target is a year of spending divided by 4%. Savings are assumed to grow 5% a year. You can change both in the app. For reference only, not investment advice.&quot;}"></div>
     </section>
 
     <section class="problem reveal">
-      <h2>"이제 그만둬도 되나?" 매번 계산기를 다시 두드리나요?</h2>
-      <p>통장, 증권 앱, 연금, 전세 보증금이 다 따로 있으면 내가 얼마를 가졌는지부터 흐려져요. 그러니 언제 그만둘 수 있는지는 늘 감으로 남아요. 퇴사각은 흩어진 자산을 한 화면에 모으고, 그 합계로 퇴사할 수 있는 달을 계속 다시 계산해요.</p>
+      <h2>Still running the "can I quit yet?" math in your head?</h2>
+      <p>When your bank, brokerage, pension and rental deposit all live in different places, even your total gets fuzzy, so your quit date stays a guess. Toesagak pulls everything onto one screen and keeps recalculating the month you could quit from that total.</p>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>흩어진 자산이 한 화면에</h2>
-        <p>부동산, 주식, 펀드와 ETF, 연금, 현금과 예금, 보증금, 암호화폐, 대출까지 종류별로 모아 총자산과 순자산, 부채 비율을 보여 줘요.<br>국내·미국 주식과 코인은 시세를 불러와 평가액을 고쳐 주고, 증권사 앱 화면을 캡처하면 종목과 평가액을 한 번에 가져와요.</p>
+        <h2>Every asset on one screen</h2>
+        <p>Property, stocks, funds and ETFs, pensions, cash and deposits, rental deposits, crypto and loans, grouped by type with your total assets, net worth and debt ratio.<br>Stock and crypto prices are fetched to keep values current, and a screenshot of your brokerage app brings in holdings and values in one go.</p>
       </div>
-      <div class="phone"><img src="img/ko/02-assets.jpg" alt="흩어진 자산이 한 화면에" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/02-assets.jpg" alt="Every asset on one screen" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>목표까지 하루에 얼마인지</h2>
-        <p>이번 달, 올해, 5년, 은퇴까지 기간별 목표와 지나온 기록을 그래프 한 장에서 봐요. 목표에 닿으려면 하루, 한 주, 한 달에 얼마를 모아야 하는지도 알려 줘요.<br>자산이 바뀌면 그 주의 기록이 저절로 남아서, 따로 정리하지 않아도 추이가 쌓여요.</p>
+        <h2>How much a day gets you there</h2>
+        <p>See this month, this year, five years and retirement as goals, alongside your past records, on a single chart. It also tells you how much to save per day, week or month to stay on track.<br>When your assets change, that week's record is saved automatically, so your history builds itself.</p>
       </div>
-      <div class="phone"><img src="img/ko/03-journey.jpg" alt="목표까지 하루에 얼마인지" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/03-journey.jpg" alt="How much a day gets you there" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="feature reveal">
       <div class="copy">
-        <h2>큰 결정은 계산해 보고</h2>
-        <p>생애주기, 투자, 빚 갚기와 투자 비교, 대출, 예금과 적금, 월급의 구매력, 돈을 시간으로 바꿔 보는 계산기가 들어 있어요. 값을 밀면 그래프가 바로 바뀌고, 바꾸기 전 곡선이 점선으로 남아 비교가 쉬워요.<br>자주 보는 조건은 이름을 붙여 저장해 두고 다시 불러올 수 있어요.</p>
+        <h2>Run the numbers before big decisions</h2>
+        <p>Calculators for your lifetime asset curve, investing, paying off debt versus investing, loans, savings and deposits, the buying power of your salary, and turning money into hours. Drag a value and the chart redraws, with the previous curve left as a dotted line to compare.<br>Name and save the setups you come back to.</p>
       </div>
-      <div class="phone"><img src="img/ko/04-loan.jpg" alt="큰 결정은 계산해 보고" width="600" height="1303" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="img/en/04-loan.jpg" alt="Run the numbers before big decisions" width="600" height="1303" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="reveal">
-      <h2>시작은 세 단계면 돼요</h2>
-      <ol class="steps"><li class="card"><span class="n">1</span><h3>생활비와 나이를 적어요</h3><p>대략적인 숫자면 충분해요. 바로 내 퇴사일이 나와요.</p></li>
-<li class="card"><span class="n">2</span><h3>자산을 하나씩 적어요</h3><p>종류별로 나눠 적을수록 날짜가 정확해져요.</p></li>
-<li class="card"><span class="n">3</span><h3>가끔 열어 확인해요</h3><p>매주 기록이 저절로 쌓이고, 원하면 매달 1일에 알려 줘요.</p></li></ol>
+      <h2>Three steps to start</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>Enter your spending and age</h3><p>Rough numbers are fine. Your quit date shows up right away.</p></li>
+<li class="card"><span class="n">2</span><h3>Add your assets</h3><p>The more you break them down, the sharper the date.</p></li>
+<li class="card"><span class="n">3</span><h3>Check in now and then</h3><p>Weekly records build up on their own, and it can remind you on the 1st of each month.</p></li></ol>
     </section>
 
     <section class="reveal" id="commands">
-      <h2>앱이 계산하는 방식</h2>
+      <h2>How the app does the math</h2>
       <div class="card table">
-        <dl><div><dt>목표 금액</dt><dd>은퇴 후 한 해 생활비 ÷ 안전 인출률 (4%면 생활비의 25년 치)</dd></div><div><dt>퇴사 시점</dt><dd>지금 순자산에 매달 모으는 돈을 더하고 예상 수익률로 불려, 목표에 닿는 달</dd></div><div><dt>총자산</dt><dd>가진 자산을 모두 더한 값</dd></div><div><dt>순자산</dt><dd>총자산에서 대출 같은 부채를 뺀 값</dd></div><div><dt>달성률</dt><dd>순자산 ÷ 목표 금액. 패시브 인컴 기준으로도 볼 수 있어요</dd></div><div><dt>바꿀 수 있는 값</dt><dd>한 달 생활비, 안전 인출률 2~6%, 예상 연 수익률 0~12%, 그만두고 싶은 나이</dd></div></dl>
+        <dl><div><dt>Target</dt><dd>A year of spending after you quit ÷ safe withdrawal rate (at 4%, that's 25 years of spending)</dd></div><div><dt>Quit date</dt><dd>The month your net worth, plus what you save each month, grown at your expected return, reaches the target</dd></div><div><dt>Total assets</dt><dd>Everything you own, added up</dd></div><div><dt>Net worth</dt><dd>Total assets minus debts such as loans</dd></div><div><dt>Progress</dt><dd>Net worth ÷ target. You can also track it by passive income</dd></div><div><dt>What you can change</dt><dd>Monthly spending, withdrawal rate from 2 to 6%, expected return from 0 to 12%, the age you'd like to quit</dd></div></dl>
       </div>
-      <p class="muted">모든 결과는 입력한 값을 바탕으로 한 참고용 계산이며 투자 권유가 아니에요.</p>
+      <p class="muted">Every result is a reference calculation based on your inputs and is not investment advice.</p>
     </section>
 
 
 
     <section class="reveal" id="faq">
-      <h2>자주 묻는 질문</h2>
-      <div class="faq"><details><summary>내 자산 기록은 어디에 저장되나요?</summary><p>이 기기 안에만 저장돼요. 회원가입이 없고, 개발자에게 보내지 않아요. 설정에서 iCloud 동기화를 켜면 내 iCloud 계정으로 아이폰과 아이패드에 같은 기록이 보여요.</p></details>
-<details><summary>시세가 자동으로 안 불러와져요.</summary><p>국내·미국 주식, 암호화폐, 환율은 아무것도 넣지 않아도 시세를 불러와요. 아파트 시세는 설정에 공공데이터포털 서비스키(아파트 매매 실거래가, 무료)를 넣어야 해요. 인터넷 연결과 종목코드나 티커가 맞는지도 확인해 주세요.</p></details>
-<details><summary>총자산과 순자산은 뭐가 다른가요?</summary><p>총자산은 가진 자산을 모두 더한 값이고, 순자산은 거기서 대출 같은 부채를 뺀 값이에요. 퇴사 시점은 순자산으로 계산해요.</p></details>
-<details><summary>기기를 바꾸면 기록은 어떻게 옮기나요?</summary><p>설정의 내보내기로 백업 파일을 만들어 파일 앱, iCloud Drive, 메일에 저장해 두고 새 기기에서 복원하면 돼요. 백업 파일에는 API 키가 들어가지 않아요. 앱은 켜질 때마다 최근 백업 20개를 기기에 자동으로 보관해요.</p></details>
-<details><summary>매도 원칙 알림은 어떻게 동작하나요?</summary><p>종목마다 고점에서 얼마나 빠지면 팔지, 목표가가 얼마인지 정해 두면 그 선에 닿았을 때 알려 줘요. 오를 때는 알리지 않아요. 앱을 열 때와, 앱이 쉬는 동안 iOS가 허락할 때(보통 몇 시간 간격) 시세를 확인해서 실시간 감시는 아니에요.</p></details>
-<details><summary>숫자를 남이 보지 않게 할 수 있나요?</summary><p>설정에서 앱 잠금을 켜면 Face ID나 암호로 열어요. 잠금을 켜 두면 매달 오는 알림에도 숫자를 보여 주지 않아요.</p></details>
-<details><summary>먼저 둘러보고 싶어요.</summary><p>설정의 데모 데이터를 켜면 가상 인물의 자산으로 모든 화면을 미리 볼 수 있어요. 끄면 내 기록으로 그대로 돌아와요. iCloud 동기화 중에는 데모 데이터를 켤 수 없어요.</p></details>
-<details><summary>데이터를 모두 지우려면요?</summary><p>앱을 지우면 기기에 저장된 모든 기록이 함께 지워져요. 지우기 전에 남겨 두고 싶다면 설정의 내보내기로 백업 파일을 먼저 만들어 두세요.</p></details>
-<details><summary>이 계산을 믿고 투자해도 되나요?</summary><p>퇴사각의 계산은 입력한 값과 가정한 수익률을 바탕으로 한 참고용 결과예요. 투자 권유가 아니고, 실제 결과는 시장과 상황에 따라 달라요.</p></details></div>
-      <p class="contact">버그 제보, 기능 제안, 궁금한 점은 <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>로 보내 주세요.</p>
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>Where are my records stored?</summary><p>Only on your device. There's no sign-up and nothing is sent to the developer. Turn on iCloud sync in Settings to see the same records on your iPhone and iPad through your own iCloud account.</p></details>
+<details><summary>Prices aren't updating.</summary><p>US and Korean stocks, crypto and exchange rates work without any setup. Check your internet connection and that the ticker or code is correct. Apartment prices use Korea's public real estate data and need a free service key entered in Settings.</p></details>
+<details><summary>What's the difference between total assets and net worth?</summary><p>Total assets is everything you own added up. Net worth is that minus debts such as loans. Your quit date is based on net worth.</p></details>
+<details><summary>How do I move my records to a new device?</summary><p>Use Export in Settings to make a backup file, keep it in Files, iCloud Drive or email, then restore it on the new device. Backup files never include API keys. The app also keeps your 20 most recent backups on the device automatically.</p></details>
+<details><summary>How do sell alerts work?</summary><p>For each holding, set how far it can fall from its peak or a target price. When it crosses that line, you get a heads-up. It stays quiet on the way up. Prices are checked when you open the app and when iOS allows it in the background (usually every few hours), so it isn't real-time monitoring.</p></details>
+<details><summary>Can I keep my numbers private?</summary><p>Turn on App Lock in Settings to open the app with Face ID or your passcode. With the lock on, the monthly reminder doesn't show any numbers either.</p></details>
+<details><summary>Can I look around first?</summary><p>Turn on Demo Data in Settings to explore every screen with a fictional person's assets. Turn it off and your own records come right back. Demo Data isn't available while iCloud sync is on.</p></details>
+<details><summary>How do I delete all my data?</summary><p>Deleting the app removes every record stored on the device. If you want to keep a copy, export a backup file in Settings first.</p></details>
+<details><summary>Can I invest based on these numbers?</summary><p>Toesagak's results are reference calculations based on your inputs and an assumed return. They aren't investment advice, and real outcomes depend on the market and your situation.</p></details></div>
+      <p class="contact">Bug reports, ideas or questions? Write to <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>.</p>
     </section>
 
     <section class="closing reveal">
-      <h2>오늘 기록하면<br>내 퇴사일이 보여요</h2>
-      <a class="cta" href="https://apps.apple.com/app/id6779654854?pt=121139664&ct=web-landing">App Store에서 받기</a>
+      <h2>Start tracking today.<br>See your quit date.</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6779654854?pt=121139664&ct=web-landing">Get it on the App Store</a>
     </section>
   </main>
 
   <footer>
-    <nav id="languages" class="langs" aria-label="언어"><a href="" hreflang="ko" lang="ko" aria-current="page">한국어</a>
-<a href="en/" hreflang="en" lang="en">English</a>
+    <nav id="languages" class="langs" aria-label="Language"><a href="ko/" hreflang="ko" lang="ko">한국어</a>
+<a href="en/" hreflang="en" lang="en" aria-current="page">English</a>
 <a href="ja/" hreflang="ja" lang="ja">日本語</a>
 <a href="zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
 <a href="zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
@@ -182,7 +182,7 @@
 <a href="sv/" hreflang="sv" lang="sv">Svenska</a>
 <a href="tr/" hreflang="tr" lang="tr">Türkçe</a>
 <a href="ar/" hreflang="ar" lang="ar">العربية</a></nav>
-    <p><a href="privacy.html">개인정보처리방침</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Toesagak</p>
+    <p><a href="en/privacy.html">Privacy Policy</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Toesagak</p>
   </footer>
 
   <script>

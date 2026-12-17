@@ -172,7 +172,7 @@ struct SettingsView: View {
 
     // MARK: - 퇴사각 Plus · Pro
 
-    // 요금제 · 선물 · 응원을 한 칸에. 줄마다 아이콘 · 이름 · 오른쪽 값으로 같은 모양을 쓴다
+    // 요금제 · 응원 · 선물을 한 칸에. 줄마다 아이콘 · 이름 · 오른쪽 값으로 같은 모양을 쓴다
     // (설정의 다른 줄처럼 — 예전처럼 주황 글자 단추를 늘어놓지 않는다).
     private var proSection: some View {
         Section {
@@ -217,14 +217,14 @@ struct SettingsView: View {
                     Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
                 }
             }
+            // 개발자 응원하기(팁): 낸 사람에게는 후원 단계 배지가 선다. 상품이 App Store 에서 와야 선다.
+            if let tipJar = pro.tipJar {
+                LeeoTipJarLink<FireTrackerSpec>(tipJar: tipJar)
+            }
             // 선물은 Pro 평생을 연다. 상품이 App Store 에서 와야 줄이 선다.
             if let gift = pro.gift, let last = pro.gifts.last {
                 GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.ownedTier == .pro,
                          onContactSupport: { showGiftSupport = true })
-            }
-            // 개발자 응원하기(팁) — 낸 사람에게는 후원 단계 배지가 선다. 상품이 App Store 에서 와야 선다.
-            if let tipJar = pro.tipJar {
-                LeeoTipJarLink<FireTrackerSpec>(tipJar: tipJar)
             }
             if pro.ownedTier == nil {
                 Button {
@@ -251,6 +251,8 @@ struct SettingsView: View {
                 }
                 .onChange(of: proOverride) { _, _ in pro.objectWillChange.send() }
             }
+        } header: {
+            Text(LeeoTipText.planSection)
         } footer: {
             if pro.isGrandfathered {
                 Text("퇴사각 Pro · 먼저 사 주신 분께 평생")

@@ -72,6 +72,7 @@ struct SettingsView: View {
             if !bannerHasDemoToggle { demoSection }
             Section {
                 LeeoSupportSection<FireTrackerSpec>()
+                LeeoShareAppLink<FireTrackerSpec>()
                 NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 if isMasterMode {
                     NavigationLink {

@@ -4121,7 +4121,7 @@ struct SellWatchCard: View {
                     if !unwatchable.isEmpty {
                         Text("시세를 몰라 못 보는 종목 \(unwatchable.count)개")
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color("OrangeText"))
                     }
                 } trailing: {
                     HStack(spacing: 4) {

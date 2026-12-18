@@ -1135,7 +1135,7 @@ private struct LifecycleSimSection: View {
                 if scaleReturns {
                     Text("‘규모별 수익률’ 가정이 켜져 있어요 — 자산이 클수록 연 수익률을 +0.5~1.5%p 더해 계산한 낙관 시나리오예요(Fagereng 2020·Piketty). 실제로 그 초과수익엔 더 큰 리스크가 따라요.")
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Color("OrangeText"))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

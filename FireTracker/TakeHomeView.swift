@@ -64,7 +64,7 @@ private struct TakeHomeCaveat: View {
     var body: some View {
         Label(caveat.text, systemImage: "exclamationmark.circle")
             .font(.caption.weight(.medium))
-            .foregroundStyle(.orange)
+            .foregroundStyle(Color("OrangeText"))
             .fixedSize(horizontal: false, vertical: true)
     }
 }

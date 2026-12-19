@@ -755,7 +755,9 @@ struct AssetsView: View {
             }
             .frame(height: 170)
             .animation(.easeInOut(duration: 0.3), value: selectedSlice)
-            .animation(.easeInOut(duration: 0.45), value: rows.map(\.amount))
+            // 금액이 바뀔 때 조각을 움직이지 않는다 — 조각이 생기거나 사라지는 중간 모양을 그리다
+            // Charts 가 NaN 으로 앱을 멈춘다(iOS 27.2, 자산 저장 직후). 새 모양으로 바로 바꾼다.
+            .animation(nil, value: rows.map(\.amount))
 
             // 범례는 줄마다 모양이 같아야 읽힌다 — 모든 줄이 한 줄에 들어가면 한 줄로,
             // 하나라도 넘치면(긴 언어) 모든 줄을 '이름 / 금액·비율' 두 줄로 같이 바꾼다.

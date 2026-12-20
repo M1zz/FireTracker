@@ -1916,6 +1916,12 @@
             "value" : " （%lld年の年平均）"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " (%lld년 연평균)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16320,6 +16326,12 @@
             "value" : "%lldか月"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개월"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16562,6 +16574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldか月後"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개월 뒤"
           }
         },
         "nb" : {
@@ -17004,6 +17022,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld年"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld년"
           }
         },
         "nb" : {
@@ -17460,6 +17484,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld年%lldか月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld년 %2$lld개월"
           }
         },
         "nb" : {
@@ -17956,6 +17986,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld年%lldか月後"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld년 %2$lld개월 뒤"
           }
         },
         "nb" : {
@@ -18650,6 +18686,12 @@
             "value" : "%lld年間"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld년 동안"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18978,6 +19020,12 @@
             "value" : "%lld年後"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld년 뒤"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19206,6 +19254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld年後 %@（中央値）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld년 뒤 %2$@ (중앙값)"
           }
         },
         "nb" : {
@@ -19592,6 +19646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld年後の資産は"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld년 뒤 내 자산은"
           }
         },
         "nb" : {
@@ -20312,6 +20372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld分前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld분 전"
           }
         },
         "nb" : {
@@ -22934,6 +23000,12 @@
             "value" : "%lld時間"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld시간"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23116,6 +23188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld時間前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld시간 전"
           }
         },
         "nb" : {
@@ -23450,6 +23528,12 @@
             "value" : "%lld日"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23632,6 +23716,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld日前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 전"
           }
         },
         "nb" : {
@@ -29856,252 +29946,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FIRE目標"
-          }
-        }
-      }
-    },
-    "FIRE 목표 %@까지 %lld년 %lld개월 · 남은 %@" : {
-      "comment" : "A subheading displaying the time remaining until retirement, the amount of FIRE savings needed, and the amount of savings left. The first argument is the number of months until retirement. The second argument is the FIRE savings amount. The third argument is the remaining savings amount.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هدف FIRE ‏%1$@ خلال %#@arg2@ و%#@arg3@، يتبقى %4$@"
-          },
-          "substitutions" : {
-            "arg2" : {
-              "argNum" : 2,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "سنة"
-                    }
-                  },
-                  "two" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "سنتين"
-                    }
-                  },
-                  "few" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg سنوات"
-                    }
-                  },
-                  "many" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg سنة"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg سنة"
-                    }
-                  },
-                  "zero" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg سنة"
-                    }
-                  }
-                }
-              }
-            },
-            "arg3" : {
-              "argNum" : 3,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "شهر"
-                    }
-                  },
-                  "two" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "شهرين"
-                    }
-                  },
-                  "few" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg أشهر"
-                    }
-                  },
-                  "many" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg شهرًا"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg شهر"
-                    }
-                  },
-                  "zero" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg شهر"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cíl FIRE %1$@ za %2$lld let %3$lld měs. · zbývá %4$@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-mål %1$@ om %2$lld år %3$lld md. · mangler %4$@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-Ziel %1$@ in %2$lld J. %3$lld Mon. · noch %4$@"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Στόχος FIRE %1$@ σε %2$lld έτη %3$lld μήν. · απομένουν %4$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ FIRE target in %2$lld yr %3$lld mo · %4$@ left"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ FIRE target in %2$lld yr %3$lld mo · %4$@ left"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ de objetivo FIRE en %2$lld años y %3$lld meses · faltan %4$@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-tavoite %1$@ %2$lld v %3$lld kk päästä · jäljellä %4$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Objectif FIRE %1$@ en %2$lld ans %3$lld mois · reste %4$@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Target FIRE %1$@ dalam %2$lld thn %3$lld bln · kurang %4$@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obiettivo FIRE %1$@ tra %2$lld anni %3$lld mesi · mancano %4$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE目標%1$@まで%2$lld年%3$lldか月 · 残り%4$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "FIRE 목표 %1$@까지 %2$lld년 %3$lld개월 · 남은 %4$@"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-mål %1$@ om %2$lld år %3$lld md. · mangler %4$@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-doel %1$@ over %2$lld jaar %3$lld mnd · nog %4$@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cel FIRE %1$@ za %2$lld lat %3$lld mies. · brakuje %4$@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meta FIRE de %1$@ em %2$lld anos e %3$lld meses · faltam %4$@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цель FIRE %1$@: %2$lld г. %3$lld мес. · осталось %4$@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE-mål %1$@ om %2$lld år %3$lld mån · saknas %4$@"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เป้าหมาย FIRE %1$@ อีก %2$lld ปี %3$lld เดือน · เหลืออีก %4$@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ FIRE hedefine %2$lld yıl %3$lld ay · %4$@ kaldı"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mục tiêu FIRE %1$@ sau %2$lld năm %3$lld tháng · còn %4$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE目标%1$@还需%2$lld年%3$lld个月 · 还差%4$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FIRE目標%1$@還需%2$lld年%3$lld個月 · 還差%4$@"
           }
         }
       }
@@ -76872,6 +76716,12 @@
             "value" : "目標の%lld歳より%lld年遅いです"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %1$lld세보다 %2$lld년 늦어요"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -77308,6 +77158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目標の%lld歳より%lld年早いです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %1$lld세보다 %2$lld년 빨라요"
           }
         },
         "nb" : {
@@ -84074,6 +83930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "物価を除いても、%lld年間で実際に買える量が増えました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물가를 빼고 봐도 %lld년 동안 실제 살 수 있는 양이 늘었어요."
           }
         },
         "nb" : {
@@ -140330,6 +140192,12 @@
             "value" : "希望の%lld歳より%lld年遅いです"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원하던 %1$lld세보다 %2$lld년 늦어요"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -140766,6 +140634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "希望の%lld歳より%lld年早いです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원하던 %1$lld세보다 %2$lld년 빨라요"
           }
         },
         "nb" : {
@@ -186138,6 +186012,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今の1時間を売ると、%lld年後に%@になって戻ってきます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 1시간을 팔면 %1$lld년 뒤 %2$@으로 돌아와요"
           }
         },
         "nb" : {
@@ -255252,6 +255132,12 @@
             "value" : "今は時給に投資する時 · 転換点まで%lld年"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 시급에 투자할 때 · 전환점 %lld년 뒤"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -255436,6 +255322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FIRE転換点まで%lld年"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIRE 전환점 %lld년 뒤"
           }
         },
         "nb" : {
@@ -255630,6 +255522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今は時給に投資する時（転換点まで%lld年%@）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 시급에 투자할 때 (전환점 %1$lld년 뒤%2$@)"
           }
         },
         "nb" : {
@@ -270209,6 +270107,316 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已將%1$@的金額改為%2$@。"
+          }
+        }
+      }
+    },
+    "내가 정한 %lld세까지 %@ · 더 모을 돈 %@" : {
+      "comment" : "Journey tab, required savings card. Arguments: target retirement age the user set, time left until that age (not the forecast at the current pace), amount still to save.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ حتى سن %1$lld الذي حددته، يتبقى ادخار %3$@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ do věku %1$lld, který sis určil(a) · zbývá naspořit %3$@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ til du er %1$lld, den alder du har valgt · mangler at spare %3$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ bis %1$lld, dem von dir gewählten Alter · noch %3$@ zu sparen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ μέχρι τα %1$lld, την ηλικία που όρισες · απομένουν %3$@ για αποταμίευση"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ until age %1$lld, the age you set · %3$@ left to save"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ until age %1$lld, the age you set · %3$@ left to save"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hasta los %1$lld, la edad que elegiste · faltan %3$@ por ahorrar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ asettamaasi %1$lld vuoden ikään · säästettävää jäljellä %3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ jusqu’à %1$lld ans, l’âge que vous avez choisi · reste %3$@ à épargner"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hingga usia %1$lld yang kamu tetapkan · kurang %3$@ lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ fino a %1$lld anni, l’età che hai scelto · mancano %3$@ da risparmiare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で決めた%1$lld歳まで%2$@ · あと%3$@貯める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 정한 %1$lld세까지 %2$@ · 더 모을 돈 %3$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ til du er %1$lld, alderen du har valgt · mangler å spare %3$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ tot je %1$lld bent, de leeftijd die je koos · nog %3$@ te sparen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ do wybranego przez ciebie wieku %1$lld lat · brakuje %3$@ oszczędności"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ até os %1$lld anos, a idade que você definiu · faltam %3$@ para juntar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До заданного вами возраста %1$lld: %2$@ · осталось накопить %3$@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ tills du är %1$lld, åldern du har valt · %3$@ kvar att spara"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อีก %2$@ ถึงอายุ %1$lld ที่คุณตั้งไว้ · ต้องเก็บอีก %3$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belirlediğin %1$lld yaşına %2$@ · biriktirilecek %3$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn %2$@ đến tuổi %1$lld bạn đã đặt · cần để dành thêm %3$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距你设定的%1$lld岁还有%2$@ · 还需攒%3$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距你設定的%1$lld歲還有%2$@ · 還需存%3$@"
+          }
+        }
+      }
+    },
+    "내가 정한 %lld세까지 · %@" : {
+      "comment" : "Journey tab, retirement horizon caption. Arguments: target retirement age the user set, time left such as \"In 19 yr\".",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حتى سن %1$lld الذي حددته، %2$@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do věku %1$lld, který sis určil(a) · %2$@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til du er %1$lld, den alder du har valgt · %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis %1$lld, dem von dir gewählten Alter · %2$@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μέχρι τα %1$lld, την ηλικία που όρισες · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until age %1$lld, the age you set · %2$@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until age %1$lld, the age you set · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasta los %1$lld, la edad que elegiste · %2$@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asettamaasi %1$lld vuoden ikään · %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à %1$lld ans, l’âge que vous avez choisi · %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hingga usia %1$lld yang kamu tetapkan · %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fino a %1$lld anni, l’età che hai scelto · %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で決めた%1$lld歳まで · %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 정한 %1$lld세까지 · %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til du er %1$lld, alderen du har valgt · %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tot je %1$lld bent, de leeftijd die je koos · %2$@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do wybranego przez ciebie wieku %1$lld lat · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Até os %1$lld anos, a idade que você definiu · %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До заданного вами возраста %1$lld · %2$@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tills du är %1$lld, åldern du har valt · %2$@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถึงอายุ %1$lld ที่คุณตั้งไว้ · %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belirlediğin %1$lld yaşına kadar · %2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đến tuổi %1$lld bạn đã đặt · %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距你设定的%1$lld岁 · %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距你設定的%1$lld歲 · %2$@"
           }
         }
       }

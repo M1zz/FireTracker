@@ -40,4 +40,26 @@ final class RegressionTests: QABase {
         XCTAssertFalse(anyElement(labelContains: "1 years").exists)
         shot("en-result")
     }
+
+    /// 여정의 기간은 '내가 정한 나이까지' 라고 밝힌다 — 첫 화면의 '지금 속도면' 예상과 섞이지 않게.
+    func testJourneySaysItCountsToMyOwnAge() {
+        launch()
+        XCTAssertTrue(app.buttons["시작하기"].waitForExistence(timeout: 5), "새로 설치한 앱에서 돌린다")
+        app.buttons["시작하기"].tap(); sleep(1)
+        app.buttons["다음"].firstMatch.tap(); sleep(1)
+        replaceText(app.textFields.element(boundBy: 0), "3000000")
+        replaceText(app.textFields.element(boundBy: 1), "35")
+        replaceText(app.textFields.element(boundBy: 2), "54")
+        app.buttons["다음"].firstMatch.tap(); sleep(1)
+        replaceText(app.textFields.element(boundBy: 0), "200000000")
+        replaceText(app.textFields.element(boundBy: 1), "2000000")
+        app.buttons["내 퇴사일 보기"].tap()
+        scrollTo(app.buttons["대시보드에서 보기"])
+        app.buttons["대시보드에서 보기"].tap(); sleep(1)
+        dismissPopups()
+        tab(2)
+        let line = anyElement(labelContains: "내가 정한 54세까지 19년")
+        XCTAssertTrue(scrollTo(line))
+        shot("journey")
+    }
 }

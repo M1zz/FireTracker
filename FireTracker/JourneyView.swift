@@ -358,7 +358,9 @@ struct JourneyGoalsSection: View {
             // 선택한 구간을 달력 범위로 — 이번 달 1일~말일, 올해 1월~12월.
             // 실제 기록(지금까지) + 지금→목표 안내선만 — 현재 대비 목표는 아래 진행도에서.
             trajectoryChart(metric: metric, label: sel.label, months: sel.months)
-            Text("\(sel.label) 목표까지 · \(horizonRemainText(sel.months))")
+            Text(sel.months == settings.monthsToRetire
+                 ? "내가 정한 \(settings.targetRetireAge)세까지 · \(horizonRemainText(sel.months))"
+                 : "\(sel.label) 목표까지 · \(horizonRemainText(sel.months))")
                 .font(.caption2)
                 .foregroundStyle(Theme.textSecond)
 
@@ -381,7 +383,8 @@ struct JourneyGoalsSection: View {
                 Text("목표까지 필요 저축")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
-                Text("FIRE 목표 \(Fmt.money(fireNumber))까지 \(months / 12)년 \(months % 12)개월 · 남은 \(Fmt.money(goalRemaining))")
+                // 첫 화면의 '지금 속도면 …' 과 다른 기간이다 — 내가 정한 나이까지 남은 시간임을 밝힌다.
+                Text("내가 정한 \(settings.targetRetireAge)세까지 \(Fmt.years(Double(months) / 12)) · 더 모을 돈 \(Fmt.money(goalRemaining))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textSecond)
                 HStack(spacing: 0) {

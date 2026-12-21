@@ -173,7 +173,7 @@ struct SettingsView: View {
 
     // MARK: - 퇴사각 Plus · Pro
 
-    // 요금제 · 응원 · 선물을 한 칸에. 줄마다 아이콘 · 이름 · 오른쪽 값으로 같은 모양을 쓴다
+    // 요금제 · 내 회원 카드 · 응원 · 선물을 한 칸에. 줄마다 아이콘 · 이름 · 오른쪽 값으로 같은 모양을 쓴다
     // (설정의 다른 줄처럼 — 예전처럼 주황 글자 단추를 늘어놓지 않는다).
     private var proSection: some View {
         Section {
@@ -218,6 +218,8 @@ struct SettingsView: View {
                     Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
                 }
             }
+            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
+            LeeoMemberCardRow<FireTrackerSpec>()
             // 개발자 응원하기(팁): 낸 사람에게는 후원 단계 배지가 선다. 상품이 App Store 에서 와야 선다.
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<FireTrackerSpec>(tipJar: tipJar)

@@ -25,8 +25,6 @@ struct AssetsView: View {
     @Query(sort: \Asset.sortOrder) private var assets: [Asset]
     @Query private var settingsList: [FireSettings]
     @EnvironmentObject private var refresher: RefreshManager
-    @EnvironmentObject private var pro: LeeoStore
-    @State private var paywallFeature: ProFeature?
     @State private var editing: Asset?
     // 스와이프로 지우기 전에 한 번 묻는다 — 지운 자산은 되돌릴 수 없다.
     @State private var pendingDelete: [Asset] = []
@@ -191,7 +189,6 @@ struct AssetsView: View {
                 ScreenshotImportView(startingSortOrder: assets.count)
             }
             .sheet(isPresented: $showingBreakdown) { NetWorthBreakdownView() }
-            .proPaywall($paywallFeature)
         }
     }
 
@@ -322,16 +319,9 @@ struct AssetsView: View {
                 // 국내 증권사의 캡처 · 표 · 계좌를 읽는 기능이라 원화일 때만(금액을 원 · 달러로만 읽는다).
                 if Currency.koreanRules {
                     Button {
-                        if pro.access.allows(ProFeature.screenshotImport.rawValue) {
-                            showingImport = true
-                        } else {
-                            AppUsage.log(.paywallShown)
-                            paywallFeature = .screenshotImport
-                        }
+                        showingImport = true
                     } label: {
-                        Label("가져오기·맞추기",
-                              systemImage: pro.access.allows(ProFeature.screenshotImport.rawValue)
-                                  ? "text.viewfinder" : "lock.fill")
+                        Label("가져오기·맞추기", systemImage: "text.viewfinder")
                     }
                 }
             } label: {
@@ -1226,8 +1216,6 @@ struct AssetEditor: View {
     @Query private var settingsList: [FireSettings]
     @Query(sort: \NetWorthSnapshot.date) private var snapshots: [NetWorthSnapshot]
     @Query(sort: \Asset.sortOrder) private var allAssets: [Asset]
-    @EnvironmentObject private var pro: LeeoStore
-    @State private var paywallFeature: ProFeature?
 
     let asset: Asset?
     let nextSortOrder: Int
@@ -1571,7 +1559,6 @@ struct AssetEditor: View {
             .scrollIndicators(.hidden)
             .keyboardDismissable()
             .task { await autofillDividendIfNeeded() }
-            .proPaywall($paywallFeature)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("취소", systemImage: "xmark") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("저장", systemImage: "checkmark") { save() } }
@@ -1892,23 +1879,7 @@ struct AssetEditor: View {
                     }
             }
 
-            if !pro.access.allows(ProFeature.tradeLedger.rawValue) {
-                // 무료 — 이미 적힌 거래는 보고 지울 수 있지만, 새 거래는 Plus 에서.
-                Button {
-                    AppUsage.log(.paywallShown)
-                    paywallFeature = .tradeLedger
-                } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label("매매 원장은 Plus 기능이에요", systemImage: "lock.fill")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.accentText)
-                        Text(ProFeature.tradeLedger.leeoDetail)
-                            .font(.body)
-                            .foregroundStyle(Theme.textSecond)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-            } else if showTradeForm {
+            if showTradeForm {
                 tradeForm
             } else {
                 Button {
@@ -1922,8 +1893,7 @@ struct AssetEditor: View {
             }
 
             // 원장을 처음 쓰기 시작할 때 — 이미 들고 있던 몫을 한 줄로 옮겨 담는다.
-            if pro.access.allows(ProFeature.tradeLedger.rawValue),
-               !hasTrades, openingQuantity > 0 || openingCost > 0 {
+            if !hasTrades, openingQuantity > 0 || openingCost > 0 {
                 Button {
                     seedOpeningTrade()
                 } label: {

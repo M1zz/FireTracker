@@ -44,8 +44,7 @@
 		A1000016 /* JourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000016 /* JourneyView.swift */; };
 		A1000020 /* CPIData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000020 /* CPIData.swift */; };
 		A1000021 /* TimeValueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000021 /* TimeValueView.swift */; };
-		A1000030 /* ProAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000030 /* ProAccess.swift */; };
-		A1000031 /* ProPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000031 /* ProPaywallView.swift */; };
+		A1000030 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000030 /* Support.swift */; };
 		A1000033 /* FutureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000033 /* FutureEngine.swift */; };
 		A1000034 /* FuturePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000034 /* FuturePreviewView.swift */; };
 		A1000035 /* QuarterlyReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000035 /* QuarterlyReport.swift */; };
@@ -141,8 +140,7 @@
 		B1000016 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
 		B1000020 /* CPIData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPIData.swift; sourceTree = "<group>"; };
 		B1000021 /* TimeValueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeValueView.swift; sourceTree = "<group>"; };
-		B1000030 /* ProAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccess.swift; sourceTree = "<group>"; };
-		B1000031 /* ProPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
+		B1000030 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
 		B1000033 /* FutureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FutureEngine.swift; sourceTree = "<group>"; };
 		B1000034 /* FuturePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuturePreviewView.swift; sourceTree = "<group>"; };
 		B1000035 /* QuarterlyReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuarterlyReport.swift; sourceTree = "<group>"; };
@@ -254,9 +252,8 @@
 				B100000B /* PriceService.swift */,
 				B100000C /* AssetsView.swift */,
 				B100000D /* SimulatorView.swift */,
-				B1000030 /* ProAccess.swift */,
+				B1000030 /* Support.swift */,
 				B1000050 /* TipMoments.swift */,
-				B1000031 /* ProPaywallView.swift */,
 				B1000033 /* FutureEngine.swift */,
 				B1000034 /* FuturePreviewView.swift */,
 				B1000035 /* QuarterlyReport.swift */,
@@ -491,9 +488,8 @@
 				A100000B /* PriceService.swift in Sources */,
 				A100000C /* AssetsView.swift in Sources */,
 				A100000D /* SimulatorView.swift in Sources */,
-				A1000030 /* ProAccess.swift in Sources */,
+				A1000030 /* Support.swift in Sources */,
 				A1000050 /* TipMoments.swift in Sources */,
-				A1000031 /* ProPaywallView.swift in Sources */,
 				A1000033 /* FutureEngine.swift in Sources */,
 				A1000034 /* FuturePreviewView.swift in Sources */,
 				A1000035 /* QuarterlyReport.swift in Sources */,

@@ -42,17 +42,11 @@ struct SettingsView: View {
     /// 켜져 있을 때만 사용 통계 진입점이 보인다. 키 이름은 LeeoKit 과 같아야 한다.
     @AppStorage("dev.masterMode") private var isMasterMode = false
 
-    // 퇴사각 Plus · Pro
-    @EnvironmentObject private var pro: LeeoStore
-    @State private var showPaywall = false
-    @State private var showGraduation = false
+    /// 요금제가 있던 때 시작한 구독이 아직 살아 있으면 해지하러 가는 길을 보인다.
+    @State private var hasOldSubscription = false
     @State private var showManageSubscription = false
-    @State private var showGiftSupport = false
-    /// 개발자 모드 전용 — 권한 강제("unlock"/"lock"), 빈 값이면 정상 판정.
-    @AppStorage(ProAccess.overrideKey) private var proOverride = ""
     @AppStorage(SyncManager.enabledKey) private var syncEnabled = false
     @State private var syncStatus = ""
-    @State private var syncPaywall: ProFeature?
 
     var body: some View {
         NavigationStack {
@@ -62,7 +56,7 @@ struct SettingsView: View {
 
     private var settingsForm: some View {
         Form {
-            proSection
+            supportSection
             syncSection
             displaySection
             securitySection
@@ -121,26 +115,9 @@ struct SettingsView: View {
 
     private var syncSection: some View {
         Section {
-            Toggle(isOn: Binding(
-                get: { syncEnabled },
-                set: { on in
-                    if on && !pro.access.allows(ProFeature.iCloudSync.rawValue) {
-                        AppUsage.log(.paywallShown)
-                        syncPaywall = .iCloudSync
-                        return
-                    }
-                    syncEnabled = on
-                }
-            )) {
-                HStack(spacing: 6) {
-                    Label("iCloud 동기화", systemImage: "icloud.fill")
-                        .font(.body)
-                    if !pro.access.allows(ProFeature.iCloudSync.rawValue) {
-                        Image(systemName: "lock.fill")
-                            .font(.body)
-                            .foregroundStyle(Theme.accentText)
-                    }
-                }
+            Toggle(isOn: $syncEnabled) {
+                Label("iCloud 동기화", systemImage: "icloud.fill")
+                    .font(.body)
             }
             .tint(Theme.accent)
             .disabled(demoActive)
@@ -168,118 +145,21 @@ struct SettingsView: View {
                 .font(.body)
         }
         .task { syncStatus = await SyncManager.accountStatusText() }
-        .proPaywall($syncPaywall)
     }
 
-    // MARK: - 퇴사각 Plus · Pro
+    // MARK: - 응원하기
 
-    // 요금제 · 내 회원 카드 · 응원 · 선물을 한 칸에. 줄마다 아이콘 · 이름 · 오른쪽 값으로 같은 모양을 쓴다
-    // (설정의 다른 줄처럼 — 예전처럼 주황 글자 단추를 늘어놓지 않는다).
-    private var proSection: some View {
+    // 응원 줄은 상품이 App Store 에서 와야 선다.
+    private var supportSection: some View {
         Section {
-            Button { showPaywall = true } label: {
-                LabeledContent {
-                    HStack(spacing: 6) {
-                        if let owned = pro.ownedTier {
-                            Label(owned == .pro ? "Pro" : "Plus", systemImage: "checkmark.seal.fill")
-                                .labelStyle(.titleAndIcon)
-                                .foregroundStyle(Theme.positive)
-                        }
-                        Image(systemName: "chevron.forward")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
-                    }
-                } label: {
-                    Label("퇴사각 Plus · Pro", systemImage: "flame.fill")
-                }
-            }
-            .tint(Theme.textPrimary)
-            if pro.ownedTier == .plus {
-                Button { showPaywall = true } label: {
-                    Label("Pro로 올리기", systemImage: "arrow.up.circle")
-                }
-            }
-            // 구독 중인 사람: 구독 관리 아래에 '평생으로 바꾸기'를 늘 둔다.
-            if pro.subscribedOnly {
+            LeeoTipJarLink<FireTrackerSpec>(tipJar: Support.tipJar)
+            if hasOldSubscription {
                 Button { showManageSubscription = true } label: {
                     Label("구독 관리", systemImage: "calendar.badge.clock")
                 }
-                Button {
-                    Task {
-                        let yearly = await LeeoGraduation.currentSubscription(among: ProAccess.yearlyIDs)
-                        // 연 구독은 졸업가로, 주 · 월 구독은 페이월의 평생으로.
-                        if yearly != nil, pro.product(ProAccess.graduateID) != nil {
-                            showGraduation = true
-                        } else {
-                            showPaywall = true
-                        }
-                    }
-                } label: {
-                    Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
-                }
-            }
-            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
-            LeeoMemberCardRow<FireTrackerSpec>()
-            // 개발자 응원하기(팁): 낸 사람에게는 후원 단계 배지가 선다. 상품이 App Store 에서 와야 선다.
-            if let tipJar = pro.tipJar {
-                LeeoTipJarLink<FireTrackerSpec>(tipJar: tipJar)
-            }
-            // 선물은 Pro 평생을 연다. 상품이 App Store 에서 와야 줄이 선다.
-            if let gift = pro.gift, let last = pro.gifts.last {
-                GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.ownedTier == .pro,
-                         onContactSupport: { showGiftSupport = true })
-            }
-            if pro.ownedTier == nil {
-                Button {
-                    Task {
-                        await pro.restore()
-                        show(message: pro.ownedTier != nil
-                             ? String(localized: "구매를 복원했어요.")
-                             : String(localized: "복원할 구매가 없어요."))
-                    }
-                } label: {
-                    HStack {
-                        Label("구매 복원", systemImage: "arrow.clockwise")
-                        Spacer()
-                        if pro.isRestoring { ProgressView() }
-                    }
-                }
-                .disabled(pro.isRestoring)
-            }
-            if isMasterMode {
-                Picker("권한 강제 (개발자)", selection: $proOverride) {
-                    Text("정상").tag("")
-                    Text("해제").tag("unlock")
-                    Text("잠금").tag("lock")
-                }
-                .onChange(of: proOverride) { _, _ in pro.objectWillChange.send() }
-            }
-        } header: {
-            Text(LeeoTipText.planSection)
-        } footer: {
-            if pro.isGrandfathered {
-                Text("퇴사각 Pro · 먼저 사 주신 분께 평생")
-            } else if pro.ownedTier == nil {
-                Text("내 퇴사 날짜는 무료로. 더 깊이 파고들 도구를 연 구독이나 평생으로 고르세요.")
             }
         }
-        .sheet(isPresented: $showGiftSupport) {
-            NavigationStack {
-                LeeoFeedbackView<FireTrackerSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines),
-                                                  initialCategory: .purchase)
-            }
-        }
-        .sheet(isPresented: $showPaywall) {
-            ProPaywallView(lead: nil)
-                .environmentObject(pro)
-        }
-        .sheet(isPresented: $showGraduation) {
-            LeeoGraduationOfferView(graduate: pro.product(ProAccess.graduateID)) {
-                await pro.refreshEntitlements()
-            }
-            .leeoStyle(ProAccess.style)
-            .onAppear { LeeoGraduation.markOffered() }
-        }
+        .task { hasOldSubscription = await Support.hasOldSubscription() }
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
     }
 
@@ -607,61 +487,6 @@ struct SettingsView: View {
         }
         target.dataGoKey = dataGoKey
         context.saveReporting(String(localized: "API 키"))
-    }
-}
-
-// MARK: - 프로 선물
-
-/// 프로 선물 보내기 · 선물 코드 넣기. '퇴사각 프로' 칸 바로 아래에 선다(보이는 조건도 같다).
-/// 받는 사람은 퇴사각 프로를 산 것과 같아진다(`FireTrackerSpec.monetization` 의 `gift`).
-///
-/// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`) — 상품을 만들기 전에 빌드가 나가도 눌러도 안 되는 줄은 없다.
-///    단, 이미 결제했거나 주고받은 선물이 있는 사람에게는 늘 보인다(코드를 다시 보거나 문의까지 갈 길이 있어야 한다).
-/// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 이미 있다.
-/// 보내는 선물은 Pro 평생과 구독(Plus · Pro 1개월 · 1년)을 한 화면에서 고른다(`LeeoGiftPickerView`).
-/// ⚠️ 선물 엔진은 따로 관찰한다 — 상품은 앱이 뜬 뒤에 오는데 그 변화가 `LeeoStore` 로 전해지지 않는다.
-///    첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
-private struct GiftRows: View {
-    @ObservedObject var gift: LeeoGiftStore
-    @ObservedObject var last: LeeoGiftStore
-    let gifts: [LeeoGiftStore]
-    let hasPro: Bool
-    /// 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-    let onContactSupport: () -> Void
-
-    /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년, Pro 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝(Pro 평생)이다.
-    private var senders: [LeeoGiftStore] {
-        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
-        func rank(_ gift: LeeoGiftStore) -> Int {
-            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
-        }
-        return gifts
-            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
-            .sorted { rank($0) < rank($1) }
-    }
-
-    var body: some View {
-        let senders = self.senders
-        if !senders.isEmpty || gift.redeemed != nil {
-            if !senders.isEmpty {
-                NavigationLink {
-                    LeeoGiftPickerView<FireTrackerSpec>(gifts: senders, showsRedeemLink: false,
-                                                        onContactSupport: onContactSupport)
-                        .toolbar(.visible, for: .navigationBar)
-                } label: {
-                    Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
-                }
-            }
-            // 이미 프로인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
-            if !hasPro || gift.redeemed != nil {
-                NavigationLink {
-                    LeeoGiftRedeemView<FireTrackerSpec>(gift: gift, onContactSupport: onContactSupport)
-                        .toolbar(.visible, for: .navigationBar)
-                } label: {
-                    Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
-                }
-            }
-        }
     }
 }
 

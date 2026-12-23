@@ -8,10 +8,6 @@ import UserNotifications
 @main
 struct FireTrackerApp: App {
     @Environment(\.scenePhase) private var scenePhase
-    // 퇴사각 Plus · Pro 권한 — 앱 전역에서 하나. 구매·복원·환불이 어느 화면에서든 바로 반영된다.
-    @StateObject private var proStore = ProAccess.makeStore()
-    /// 할인 배너에서 연 페이월
-    @State private var showsSalePaywall = false
 
     init() {
         // 계약(FireTrackerSpec)에 선언한 것들을 실제로 켠다 — 사용량 기록, 크래시·행 진단,
@@ -27,8 +23,6 @@ struct FireTrackerApp: App {
         // 저장소는 bootstrap(백업 금고: 예약된 복원 · 업데이트 직전 백업) 뒤에 연다.
         // 프로퍼티 초기값으로 두면 init 보다 먼저 열린다.
         sharedModelContainer = Self.makeModelContainer()
-        // 무료 전환 빌드를 처음 켤 때 이미 자산이 있었는지 — 오프라인에서 앱값을 낸 분을 알아보는 길.
-        ProAccess.noteExistingData(sharedModelContainer)
         // Siri 인텐트가 같은 저장소를 읽게 한다 (→ FireIntents.swift)
         let container = sharedModelContainer
         AppDependencyManager.shared.add(dependency: container)
@@ -46,7 +40,7 @@ struct FireTrackerApp: App {
             AssetTrade.self,
             SavedCalc.self
         ])
-        // 기기 저장소가 기본이고, 퇴사각 프로의 iCloud 동기화를 켜면 앱 전용 CloudKit 컨테이너로
+        // 기기 저장소가 기본이고, iCloud 동기화를 켜면 앱 전용 CloudKit 컨테이너로
         // 미러링한다. 실패하면 기기 저장소로 돌아가 앱이 죽지 않는다(SyncManager).
         return SyncManager.makeContainer(schema: schema)
     }
@@ -76,11 +70,8 @@ struct FireTrackerApp: App {
                     BackupManager.autoBackup(context: sharedModelContainer.mainContext)
                 }
                 .leeoSatisfactionCheck(FireTrackerSpec.self)
-                .proMoments()
-                // 할인 기간이면 앱을 연 뒤 한 번 할인 배너를 띄운다. 단추는 요금제를 연다 (LeeoKit).
-                .leeoSaleBanner { showsSalePaywall = true }
-                .sheet(isPresented: $showsSalePaywall) { ProPaywallView(lead: nil).environmentObject(proStore) }
-                .environmentObject(proStore)
+                .task { await Support.tipJar.startStandalone() }
+                .onOpenURL { AppRouter.shared.open($0) }
                 #if os(macOS)
                 // 맥의 기본 모양(두 단 폼 · 테두리 단추 · 체크 상자)을 아이폰 · 아이패드와 같은 모양으로.
                 // 앱 맨 바깥에 걸어 시트 안까지 같게.

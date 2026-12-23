@@ -155,10 +155,9 @@ struct FireOutlook {
         return currentAge + Int(years)
     }
 
-    func summary(goalConfigured: Bool, locked: Bool, widgetLocked: Bool = false) -> FireSummary {
+    func summary(goalConfigured: Bool, locked: Bool) -> FireSummary {
         FireSummary(fireDate: date, ageAtFire: ageAtFire, progress: progress,
-                    goalConfigured: goalConfigured, locked: locked, updatedAt: Date(),
-                    widgetLocked: widgetLocked)
+                    goalConfigured: goalConfigured, locked: locked, updatedAt: Date())
     }
 }
 

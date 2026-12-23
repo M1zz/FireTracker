@@ -147,7 +147,8 @@ struct FutureContext {
 
     var costs: PostQuitCosts { costs(at: quitAge) }
     func costs(at age: Int) -> PostQuitCosts {
-        PostQuitCosts.compute(effectiveProfile, quitAge: age, quitYear: year(at: age))
+        PostQuitCosts.compute(effectiveProfile, quitAge: age, quitYear: year(at: age),
+                               yearsUntilQuit: age - currentAge)
     }
 
     /// 퇴사 후 한 해에 나가는 돈 — 생활비 + 새로 생기는 고정비 − 월세처럼 계속 들어오는 돈.
@@ -170,7 +171,7 @@ struct FutureContext {
             annualSpendAfterQuit: annualSpend(at: qa) * spendFactor,
             publicPensionAnnual: p.publicPensionMonthly * 12,
             publicPensionStart: p.publicPensionStartAge,
-            oneTimeAtQuit: c.unemploymentTotal,
+            oneTimeAtQuit: c.oneTimeAtQuit,
             realReturn: realReturn,
             volatility: p.volatilityPct / 100,
             paths: paths
@@ -184,7 +185,7 @@ struct FutureContext {
         let isa = total * p.isaShare / 100
         return WithdrawalPlan.simulate(
             strategy: s,
-            taxable: max(0, total - pension - isa), isa: isa, pension: pension,
+            taxable: max(0, total - pension - isa) + costs.severanceNet, isa: isa, pension: pension,
             isaGainRatio: p.isaGainRatio, isaTaxFreeLimit: p.isaTaxFreeLimit,
             annualSpend: annualSpendAfterQuit,
             publicPension: p.publicPensionMonthly * 12, publicPensionStart: p.publicPensionStartAge,
@@ -232,6 +233,7 @@ struct FuturePreviewView: View {
                     survivalCard(c, mc)
                     if korean { withdrawalCard(c) }
                     scenarioCard(c)
+                    if korean { severanceCard(c, costs) }
                     if costs.unemploymentTotal > 0 { unemploymentCard(costs) }
                     assumptionsCard
                 }
@@ -276,7 +278,7 @@ struct FuturePreviewView: View {
             Text(c.quitAge <= c.currentAge ? LocalizedStringKey("오늘 회사를 그만둔다면") : LocalizedStringKey("회사를 그만두는 날"))
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
-            Text("그날 굴릴 수 있는 돈 \(Fmt.money(c.investableAt(age: c.quitAge))) (오늘 돈 기준)")
+            Text("그날 굴릴 수 있는 돈 \(Fmt.money(c.investableAt(age: c.quitAge) + c.costs.severanceNet)) (오늘 돈 기준)")
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
             realQuitNote(c)
@@ -454,6 +456,32 @@ struct FuturePreviewView: View {
                             .font(.system(.title3, design: .rounded, weight: .bold))
                             .foregroundStyle(survivalColor(r.success))
                     }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func severanceCard(_ c: FutureContext, _ costs: PostQuitCosts) -> some View {
+        NavigationLink {
+            SeveranceView(model: model, ctx: c)
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                cardTitle("퇴직금", trailing: true)
+                if costs.severanceGross > 0 {
+                    Text(Fmt.money(costs.severanceNet))
+                        .font(.system(.title2, design: .rounded, weight: .bold))
+                        .foregroundStyle(Theme.positive)
+                    Text("세전 \(Fmt.money(costs.severanceGross)) − 세금 \(Fmt.money(costs.severanceTax))")
+                        .font(.body)
+                        .foregroundStyle(Theme.textSecond)
+                } else {
+                    Text("아직 계산에 넣지 않았어요. 받을 예정이면 더해 보세요.")
+                        .font(.body)
+                        .foregroundStyle(Theme.textSecond)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -843,6 +871,48 @@ struct PostQuitCostView: View {
     }
 }
 
+// MARK: - 퇴직금 상세
+
+struct SeveranceView: View {
+    @ObservedObject var model: FutureModel
+    let ctx: FutureContext
+
+    var body: some View {
+        let c = FutureContext(profile: model.profile, settings: ctx.settings, assets: ctx.assets, snapshots: ctx.snapshots)
+        let costs = c.costs
+        let eff = c.effectiveProfile
+        let years = eff.yearsEmployed + Double(max(0, c.quitAge - c.currentAge))
+        Form {
+            Section {
+                Toggle(isOn: Binding(get: { model.profile.includesSeverance ?? false },
+                                     set: { model.profile.includesSeverance = $0 })) {
+                    Text("퇴직금을 계산에 넣기")
+                        .font(.body)
+                }
+                .tint(Theme.accent)
+                if model.profile.includesSeverance == true {
+                    FutureMoneyRow(label: "퇴사 직전 세전 월급", value: $model.profile.lastMonthlySalary,
+                                   placeholder: eff.lastMonthlySalary)
+                    FutureNumberRow(label: "직장 다닌 기간", value: $model.profile.yearsEmployed, suffix: "년")
+                    FutureMoneyRow(label: "예상 퇴직금 (세전)",
+                                   value: Binding(get: { model.profile.severanceGross ?? 0 },
+                                                  set: { model.profile.severanceGross = $0 > 0 ? $0 : nil }),
+                                   placeholder: KoreaRules2026.severance(dailyWage: eff.averageDailyWage, years: years))
+                    Text("세전 \(Fmt.money(costs.severanceGross)) − 세금 \(Fmt.money(costs.severanceTax))")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+            } footer: {
+                Text("퇴사하는 날까지 지금 회사를 다닌다고 보고, 하루 평균임금 × 30일 × 다닌 햇수로 어림해요. 1년 넘게 다녀야 받을 수 있어요. 퇴직연금(DC)을 이미 자산에 넣었다면 두 번 세지 않게 꺼 두세요.")
+                    .font(.body)
+            }
+        }
+        .navigationTitle("퇴직금")
+        .navigationBarTitleDisplayMode(.inline)
+        .keyboardDismissable()
+    }
+}
+
 // MARK: - 버틸 확률 상세
 
 struct SurvivalDetailView: View {
@@ -1041,7 +1111,7 @@ struct ScenarioOutcome {
         let q = s.quitNow ? ctx.currentAge : max(ctx.currentAge, ctx.quitAge + s.quitAgeOffset)
         let sf = 1 + s.savingsChangePct / 100
         let mc = ctx.monteCarlo(quitAge: q, savingsFactor: sf, spendFactor: 1 + s.spendChangePct / 100, paths: paths)
-        return ScenarioOutcome(quitAge: q, assetsAtQuit: ctx.investableAt(age: q, savingsFactor: sf),
+        return ScenarioOutcome(quitAge: q, assetsAtQuit: ctx.investableAt(age: q, savingsFactor: sf) + ctx.costs(at: q).severanceNet,
                                success: mc.successRate, badDepletion: mc.badCaseDepletionAge)
     }
 }

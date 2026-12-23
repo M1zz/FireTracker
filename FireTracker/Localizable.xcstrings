@@ -270420,6 +270420,930 @@
           }
         }
       }
+    },
+    "퇴직금" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مكافأة نهاية الخدمة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstupné"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fratrædelsesgodtgørelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfindung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποζημίωση αποχώρησης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severance pay"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severance pay"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indemnización por salida"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eroraha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indemnité de départ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uang pesangon"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquidazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職金"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퇴직금"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluttpakke"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontslagvergoeding"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odprawa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indenização por saída"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выходное пособие"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avgångsvederlag"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เงินชดเชยเมื่อออกจากงาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıdem tazminatı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trợ cấp thôi việc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "离职金"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離職金"
+          }
+        }
+      }
+    },
+    "퇴직금을 계산에 넣기" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احتساب مكافأة نهاية الخدمة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Započítat odstupné"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medregn fratrædelsesgodtgørelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfindung einrechnen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνυπολογισμός αποζημίωσης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include severance pay"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include severance pay"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir la indemnización"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laske eroraha mukaan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclure l’indemnité de départ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sertakan uang pesangon"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Includi la liquidazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職金を計算に入れる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퇴직금을 계산에 넣기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regn med sluttpakke"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontslagvergoeding meetellen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uwzględnij odprawę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir a indenização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учитывать выходное пособие"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Räkna med avgångsvederlag"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รวมเงินชดเชยในการคำนวณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıdem tazminatını hesaba kat"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính cả trợ cấp thôi việc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将离职金计入"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將離職金計入"
+          }
+        }
+      }
+    },
+    "예상 퇴직금 (세전)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكافأة المتوقعة (قبل الضريبة)"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Očekávané odstupné (před zdaněním)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forventet godtgørelse (før skat)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwartete Abfindung (brutto)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναμενόμενη αποζημίωση (προ φόρων)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected severance (before tax)"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected severance (before tax)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indemnización prevista (bruta)"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arvioitu eroraha (ennen veroja)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indemnité prévue (brute)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan pesangon (sebelum pajak)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquidazione prevista (lorda)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職金の見込み額（税引前）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예상 퇴직금 (세전)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forventet sluttpakke (før skatt)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwachte vergoeding (bruto)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przewidywana odprawa (brutto)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indenização prevista (bruta)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидаемое пособие (до налога)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väntat avgångsvederlag (före skatt)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เงินชดเชยที่คาดไว้ (ก่อนหักภาษี)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beklenen tazminat (vergi öncesi)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trợ cấp dự kiến (trước thuế)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预计离职金（税前）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預計離職金（稅前）"
+          }
+        }
+      }
+    },
+    "세전 %@ − 세금 %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ قبل الضريبة − ضريبة %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ před zdaněním − daň %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ før skat − %@ i skat"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ brutto − %@ Steuern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ προ φόρων − %@ φόρος"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ before tax − %@ tax"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ before tax − %@ tax"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ brutos − %@ de impuestos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ennen veroja − vero %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ brut − %@ d’impôt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sebelum pajak − pajak %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ lordi − %@ di tasse"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "税引前 %@ − 税金 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세전 %@ − 세금 %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ før skatt − %@ i skatt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bruto − %@ belasting"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ brutto − %@ podatku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ brutos − %@ de imposto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ до налога − %@ налог"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ före skatt − %@ i skatt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ก่อนภาษี %@ − ภาษี %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergi öncesi %@ − vergi %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ trước thuế − %@ thuế"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "税前 %@ − 税款 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稅前 %@ − 稅款 %@"
+          }
+        }
+      }
+    },
+    "아직 계산에 넣지 않았어요. 받을 예정이면 더해 보세요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُحتسب بعد. أضفها إذا كنت تتوقع استلامها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatím není započítáno. Pokud ho dostanete, přidejte ho."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke medregnet endnu. Tilføj den, hvis du forventer at få den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht eingerechnet. Füge sie hinzu, wenn du damit rechnest."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν έχει υπολογιστεί ακόμη. Προσθέστε τη αν περιμένετε να τη λάβετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not counted yet. If you expect to receive it, add it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not counted yet. If you expect to receive it, add it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no está incluida. Si vas a recibirla, añádela."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä mukana laskelmassa. Lisää se, jos odotat saavasi sen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore prise en compte. Ajoutez-la si vous comptez la recevoir."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum dihitung. Tambahkan jika kamu akan menerimanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ancora conteggiata. Aggiungila se prevedi di riceverla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ計算に入れていません。受け取る予定なら追加してみてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 계산에 넣지 않았어요. 받을 예정이면 더해 보세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke regnet med ennå. Legg den til hvis du regner med å få den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niet meegeteld. Voeg de vergoeding toe als je die verwacht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeszcze nieuwzględniona. Dodaj ją, jeśli spodziewasz się ją otrzymać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não foi incluída. Se você for receber, adicione."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока не учтено. Добавьте, если рассчитываете его получить."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte medräknat än. Lägg till det om du räknar med att få det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่ได้นับรวม หากคาดว่าจะได้รับ ลองเพิ่มเข้าไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz hesaba katılmadı. Almayı bekliyorsan ekle."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa được tính. Hãy thêm vào nếu bạn sẽ nhận được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未计入。如果会领取，可以加进来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未計入。如果會領取，可以加進來。"
+          }
+        }
+      }
+    },
+    "퇴사하는 날까지 지금 회사를 다닌다고 보고, 하루 평균임금 × 30일 × 다닌 햇수로 어림해요. 1년 넘게 다녀야 받을 수 있어요. 퇴직연금(DC)을 이미 자산에 넣었다면 두 번 세지 않게 꺼 두세요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفترض أنك ستبقى في عملك الحالي حتى تتركه: متوسط الأجر اليومي × 30 يومًا × سنوات العمل. يلزم سنة خدمة واحدة على الأقل. إذا كانت خطة التقاعد DC ضمن أصولك بالفعل، فاترك هذا متوقفًا حتى لا تُحتسب مرتين."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Předpokládá, že v současné firmě zůstanete až do odchodu: průměrná denní mzda × 30 dní × odpracované roky. Je potřeba alespoň jeden rok. Pokud už máte penzijní plán DC v majetku, nechte vypnuté, ať se nepočítá dvakrát."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forudsætter, at du bliver i dit nuværende job, til du stopper: gennemsnitlig dagløn × 30 dage × antal år. Det kræver mindst ét års ansættelse. Er din DC-pension allerede blandt dine aktiver, så lad det være slået fra, så den ikke tælles to gange."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annahme: Du bleibst bis zur Kündigung in deiner jetzigen Firma. Durchschnittlicher Tageslohn × 30 Tage × Dienstjahre. Mindestens ein Jahr ist nötig. Steht deine DC-Altersvorsorge schon im Vermögen, lass dies aus, damit sie nicht doppelt zählt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υποθέτει ότι μένετε στην τωρινή εταιρεία μέχρι να φύγετε: μέσος ημερήσιος μισθός × 30 ημέρες × έτη εργασίας. Απαιτείται τουλάχιστον ένα έτος. Αν το συνταξιοδοτικό πρόγραμμα DC είναι ήδη στα περιουσιακά σας στοιχεία, αφήστε το ανενεργό για να μη μετρηθεί δύο φορές."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assumes you stay at your current job until you quit: average daily wage × 30 days × years worked. You need at least one year of service. If your DC retirement plan is already in your assets, leave this off so it isn’t counted twice."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assumes you stay at your current job until you quit: average daily wage × 30 days × years worked. You need at least one year of service. If your DC retirement plan is already in your assets, leave this off so it isn’t counted twice."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supone que sigues en tu empresa actual hasta dejarla: salario medio diario × 30 días × años trabajados. Hace falta al menos un año. Si tu plan de jubilación DC ya está en tus activos, déjalo desactivado para no contarlo dos veces."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oletus on, että pysyt nykyisessä työpaikassasi lähtöön asti: keskimääräinen päiväpalkka × 30 päivää × työvuodet. Vähintään vuoden työsuhde vaaditaan. Jos DC-eläkesäästösi on jo varoissasi, pidä tämä pois päältä, ettei sitä lasketa kahdesti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On suppose que vous restez dans votre entreprise jusqu’au départ : salaire journalier moyen × 30 jours × années travaillées. Il faut au moins un an d’ancienneté. Si votre plan de retraite DC figure déjà dans vos actifs, laissez désactivé pour ne pas le compter deux fois."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan asumsi kamu tetap di perusahaan sekarang sampai berhenti: upah harian rata-rata × 30 hari × lama bekerja dalam tahun. Perlu masa kerja minimal satu tahun. Jika dana pensiun DC sudah ada di asetmu, biarkan nonaktif agar tidak terhitung dua kali."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si presume che tu resti nell’azienda attuale fino all’uscita: paga media giornaliera × 30 giorni × anni lavorati. Serve almeno un anno. Se il piano pensionistico DC è già tra i tuoi beni, lascia disattivato per non contarlo due volte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退職する日まで今の会社に勤める前提で、1日の平均賃金 × 30日 × 勤続年数で概算します。1年以上の勤務が必要です。確定拠出年金（DC）をすでに資産に入れている場合は、二重に数えないようオフにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퇴사하는 날까지 지금 회사를 다닌다고 보고, 하루 평균임금 × 30일 × 다닌 햇수로 어림해요. 1년 넘게 다녀야 받을 수 있어요. 퇴직연금(DC)을 이미 자산에 넣었다면 두 번 세지 않게 꺼 두세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forutsetter at du blir i nåværende jobb til du slutter: gjennomsnittlig dagslønn × 30 dager × antall år. Du må ha jobbet minst ett år. Er DC-pensjonen din allerede blant eiendelene, lar du dette være av så den ikke telles to ganger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaat ervan uit dat je tot je vertrek bij je huidige werkgever blijft: gemiddeld dagloon × 30 dagen × gewerkte jaren. Je moet minstens een jaar in dienst zijn. Staat je DC-pensioen al bij je bezittingen, laat dit dan uit zodat het niet dubbel telt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakłada, że zostajesz w obecnej firmie aż do odejścia: średnia dniówka × 30 dni × lata pracy. Potrzebny jest co najmniej rok stażu. Jeśli plan emerytalny DC jest już w twoich aktywach, zostaw wyłączone, aby nie liczyć go dwa razy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Considera que você fica na empresa atual até sair: salário médio diário × 30 dias × anos trabalhados. É preciso ter pelo menos um ano. Se o seu plano de aposentadoria DC já está nos ativos, deixe desativado para não contar duas vezes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считаем, что вы работаете в нынешней компании до ухода: средний дневной заработок × 30 дней × стаж в годах. Нужен хотя бы год работы. Если пенсионный план DC уже есть в активах, не включайте, чтобы не учесть его дважды."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förutsätter att du stannar på din nuvarande arbetsplats tills du slutar: genomsnittlig dagslön × 30 dagar × antal år. Minst ett års anställning krävs. Finns din DC-pension redan bland tillgångarna, låt detta vara av så att den inte räknas två gånger."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คำนวณโดยถือว่าคุณทำงานที่เดิมจนถึงวันลาออก: ค่าจ้างเฉลี่ยต่อวัน × 30 วัน × จำนวนปีที่ทำงาน ต้องทำงานอย่างน้อยหนึ่งปี หากใส่กองทุนเกษียณแบบ DC ไว้ในสินทรัพย์แล้ว ให้ปิดไว้เพื่อไม่ให้นับซ้ำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrılana kadar şimdiki işinde kalacağın varsayılır: ortalama günlük ücret × 30 gün × çalışılan yıl. En az bir yıl çalışmış olman gerekir. DC emeklilik planın zaten varlıklarındaysa iki kez sayılmaması için kapalı bırak."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giả định bạn làm ở công ty hiện tại đến ngày nghỉ: lương bình quân ngày × 30 ngày × số năm làm việc. Cần làm ít nhất một năm. Nếu quỹ hưu trí DC đã nằm trong tài sản, hãy tắt để không tính hai lần."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "假设你在现公司工作到离职那天，按日平均工资 × 30天 × 工作年数估算。需工作满一年才能领取。如果已将DC型退休金计入资产，请关闭此项以免重复计算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "假設你在現公司工作到離職那天，按日平均工資 × 30天 × 工作年數估算。需工作滿一年才能領取。如果已將DC型退休金計入資產，請關閉此項以免重複計算。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

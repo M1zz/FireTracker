@@ -5,7 +5,7 @@
 //  퇴사 그날 미리보기의 계산 엔진 — 화면과 무관한 순수 계산만 둔다.
 //
 //  1) 퇴사 후 고정비: 지역가입자 건강보험료 · 임의계속가입 · 피부양자 가능성 ·
-//     국민연금 임의가입 · 실업급여
+//     국민연금 임의가입 · 실업급여 · 퇴직금
 //  2) 인출 순서: 일반계좌 · ISA · 연금계좌(연금저축+IRP)를 어떤 순서로 꺼내야 세금이 적은지
 //  3) 몬테카를로: 수천 가지 시장 흐름에서 돈이 몇 살까지 버티는지
 //  4) 시나리오: 퇴사 시점·저축·생활비를 바꾼 계획끼리 비교
@@ -42,6 +42,37 @@ enum KoreaRules2026 {
     // 실업급여(구직급여)
     static let unemploymentDailyMin = 66_048.0
     static let unemploymentDailyMax = 68_100.0
+
+    // 퇴직금 — 하루 평균임금 × 30일 × 근속 연수(1년 이상)
+    static func severance(dailyWage: Double, years: Double) -> Double {
+        years >= 1 ? max(0, dailyWage) * 30 * years : 0
+    }
+    static let incomeTax = TakeHome.Brackets((14_000_000, 0.06), (50_000_000, 0.15), (88_000_000, 0.24),
+                                             (150_000_000, 0.35), (300_000_000, 0.38), (500_000_000, 0.40),
+                                             (1_000_000_000, 0.42), (.infinity, 0.45))
+
+    /// 퇴직소득세 + 지방소득세 10%. 근속연수공제 → 12년 치로 늘린 환산급여 → 환산급여공제 → 기본세율 → 되돌리기.
+    static func severanceTax(_ pay: Double, years: Double) -> Double {
+        guard pay > 0 else { return 0 }
+        let n = max(1, years.rounded(.up))   // 1년이 안 되는 끝자리는 1년으로 센다
+        let serviceDeduction: Double
+        switch n {
+        case ...5:  serviceDeduction = 1_000_000 * n
+        case ...10: serviceDeduction = 5_000_000 + 2_000_000 * (n - 5)
+        case ...20: serviceDeduction = 15_000_000 + 2_500_000 * (n - 10)
+        default:    serviceDeduction = 40_000_000 + 3_000_000 * (n - 20)
+        }
+        let scaled = max(0, pay - serviceDeduction) * 12 / n
+        let scaledDeduction: Double
+        switch scaled {
+        case ...8_000_000:   scaledDeduction = scaled
+        case ...70_000_000:  scaledDeduction = 8_000_000 + (scaled - 8_000_000) * 0.60
+        case ...100_000_000: scaledDeduction = 45_200_000 + (scaled - 70_000_000) * 0.55
+        case ...300_000_000: scaledDeduction = 61_700_000 + (scaled - 100_000_000) * 0.45
+        default:             scaledDeduction = 151_700_000 + (scaled - 300_000_000) * 0.35
+        }
+        return incomeTax.tax(scaled - scaledDeduction) / 12 * n * 1.1
+    }
 
     // 연금계좌
     static let pensionStartAge = 55
@@ -125,6 +156,10 @@ struct FutureProfile: Codable, Equatable {
     var involuntaryQuit: Bool = false      // 권고사직·계약만료 등 비자발적 퇴사
     var averageDailyWage: Double = 0       // 퇴사 전 3개월 평균임금 일액
 
+    // 퇴직금 — 뒤에 더한 칸이라 옵셔널이다(없는 칸이 있으면 옛 입력이 통째로 버려진다).
+    var includesSeverance: Bool?           // 켠 사람만 센다. 퇴직연금(DC)을 자산에 넣은 사람은 두 번 세게 된다
+    var severanceGross: Double?            // 직접 넣은 세전 퇴직금. 없으면 어림
+
     // 계좌(퇴사 시점 기준 비중으로 나눈다)
     var pensionAccountShare: Double = 0    // 연금저축+IRP 비중(%) — 0이면 자산에서 추정
     var isaShare: Double = 0               // ISA 비중(%)
@@ -166,6 +201,12 @@ struct PostQuitCosts {
     let unemploymentTotal: Double
     let unemploymentDays: Int
     let unemploymentDaily: Double
+    let severanceGross: Double          // 세전. 넣지 않았으면 0
+    let severanceTax: Double
+
+    var severanceNet: Double { severanceGross - severanceTax }
+    /// 퇴사하면서 한 번 들어오는 돈.
+    var oneTimeAtQuit: Double { unemploymentTotal + severanceNet }
 
     /// 퇴사 후 매달 새로 생기는 고정비(건보료 최선안 + 국민연금 임의가입).
     var monthlyFixed: Double { bestHealthMonthly + voluntaryPensionMonthly }
@@ -175,9 +216,11 @@ struct PostQuitCosts {
         regional: Health(incomeMonthly: 0, incomePremium: 0, propertyBase: 0, propertyScore: 0,
                          propertyPremium: 0, total: 0),
         continued: nil, dependentPossible: false, bestHealthMonthly: 0, bestHealthLabel: "",
-        voluntaryPensionMonthly: 0, unemploymentTotal: 0, unemploymentDays: 0, unemploymentDaily: 0)
+        voluntaryPensionMonthly: 0, unemploymentTotal: 0, unemploymentDays: 0, unemploymentDaily: 0,
+        severanceGross: 0, severanceTax: 0)
 
-    static func compute(_ p: FutureProfile, quitAge: Int, quitYear: Int) -> PostQuitCosts {
+    /// - Parameter yearsUntilQuit: 지금부터 퇴사까지. 그동안 같은 회사를 다닌다고 보고 근속에 더한다.
+    static func compute(_ p: FutureProfile, quitAge: Int, quitYear: Int, yearsUntilQuit: Int) -> PostQuitCosts {
         // 건강보험 · 국민연금 · 실업급여는 한국 제도다. 원화가 아니면 계산에 넣지 않는다.
         guard Currency.koreanRules else { return .none }
         typealias R = KoreaRules2026
@@ -234,12 +277,21 @@ struct PostQuitCosts {
             uTotal = uDaily * Double(uDays)
         }
 
+        var severance = 0.0, severanceTax = 0.0
+        if p.includesSeverance == true {
+            let years = p.yearsEmployed + Double(max(0, yearsUntilQuit))
+            severance = p.severanceGross.flatMap { $0 > 0 ? $0 : nil }
+                ?? R.severance(dailyWage: p.averageDailyWage, years: years)
+            severanceTax = R.severanceTax(severance, years: years)
+        }
+
         return PostQuitCosts(regional: regional, continued: continued,
                              dependentPossible: dependentOK,
                              bestHealthMonthly: best.0, bestHealthLabel: best.1,
                              voluntaryPensionMonthly: voluntary,
                              unemploymentTotal: uTotal, unemploymentDays: uDays,
-                             unemploymentDaily: uDaily)
+                             unemploymentDaily: uDaily,
+                             severanceGross: severance, severanceTax: severanceTax)
     }
 }
 
@@ -398,7 +450,7 @@ enum MonteCarlo {
         var annualSpendAfterQuit: Double     // 고정비 포함
         var publicPensionAnnual: Double
         var publicPensionStart: Int
-        var oneTimeAtQuit: Double = 0        // 실업급여 등 퇴사 때 한 번 들어오는 돈
+        var oneTimeAtQuit: Double = 0        // 실업급여 · 퇴직금처럼 퇴사 때 한 번 들어오는 돈
         var realReturn: Double
         var volatility: Double
         var paths: Int = 2000

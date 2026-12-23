@@ -264,10 +264,17 @@ enum ProAccess {
         "\(bundleID).tip.large",
     ]
 
-    /// 유료 다운로드로 낸 마지막 빌드 번호(CFBundleVersion, 1.2.4 빌드 12).
-    /// App Store 에서 이 빌드 이하로 처음 받은 사람은 앱값을 낸 사람이다 — Pro 평생.
-    /// ⚠️ 무료 전환 빌드는 반드시 이 값보다 커야 하고, 앱 가격을 무료로 내리는 날과 같은 날 낸다.
-    static let lastPaidBuild = 12
+    /// 내려받기가 무료로 바뀌는 날. 이날 전에 App Store 에서 받은 사람은 앱값을 낸 사람이다 — Pro 평생.
+    /// 1.2.5(빌드 13)부터 무료일 줄 알고 빌드 번호로 갈랐는데, 앱 가격은 그대로 $149.99 라 그 뒤에 산 사람의
+    /// Pro 가 잠겼다(2026-12-23 발견). 날짜로 가르면 어느 빌드를 샀든, 맥(영수증에 빌드가 아니라 버전이 적힌다)에서도 맞다.
+    /// ⚠️ App Store Connect 의 앱 가격이 무료가 되는 날과 같아야 한다. 가격이 늦게 바뀌면 이 날도 늦춘다.
+    static let freeSince = DateComponents(year: 2027, month: 1, day: 1)
+
+    /// 나라마다 그곳 자정에 값이 바뀌므로 기기의 시간대로 견준다.
+    static func paidForDownload(on purchased: Date, calendar: Calendar = .gregorian) -> Bool {
+        guard let free = calendar.date(from: freeSince) else { return false }
+        return purchased < free
+    }
 
     /// 개발자 모드에서 권한을 강제하는 키. "unlock" / "lock" / 없음(정상 판정).
     static let overrideKey = "dev.proOverride"
@@ -313,18 +320,16 @@ enum ProAccess {
     // MARK: 이미 산 사람
 
     /// 앱값을 낸 설치인가. 한 번 맞으면 키체인에 남긴다(앱을 지웠다 깔아도, 오프라인이어도 그대로).
-    /// 1. App Store 영수증(AppTransaction)의 최초 구매 빌드가 `lastPaidBuild` 이하.
-    ///    iOS 에서 originalAppVersion 은 CFBundleVersion(빌드 번호)이다.
-    ///    샌드박스·TestFlight·Xcode 에서는 이 값이 늘 "1.0" 이라 실제 App Store 설치에서만 본다.
+    /// 1. App Store 영수증(AppTransaction)의 처음 받은 날이 `freeSince` 전.
+    ///    샌드박스·TestFlight·Xcode 에서는 실제 구매가 아니라 App Store 설치에서만 본다.
     /// 2. 영수증을 못 읽으면(오프라인 첫 실행) 무료 전환 빌드를 처음 켤 때 이미 자산이 있었는가.
     static func isLegacyInstall() async -> Bool {
         if LegacyLatch.isSet { return true }
         var legacy = false
         if let result = try? await AppTransaction.shared,
            case .verified(let transaction) = result,
-           transaction.environment == .production,
-           let build = Double(transaction.originalAppVersion) {
-            legacy = build <= Double(lastPaidBuild)
+           transaction.environment == .production {
+            legacy = paidForDownload(on: transaction.originalPurchaseDate)
         } else {
             legacy = UserDefaults.standard.bool(forKey: hadDataKey)
         }

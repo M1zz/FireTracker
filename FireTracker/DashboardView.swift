@@ -686,12 +686,13 @@ struct DashboardView: View {
             if let last = changeBaseline {
                 let net = lastNetChange ?? 0
                 VStack(alignment: .leading, spacing: 4) {
+                    // 무엇과 견준 것인지를 먼저 말한다 — "당겨졌어요"만 보면 언제보다인지 오해한다.
+                    Text("순자산 \(signedMoney(net)) · \(recordDateText(last.date)) 기록 대비")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.textSecond)
                     Text(changeHeadline)
                         .font(.title2.weight(.bold))
                         .foregroundStyle(net < 0 ? Theme.negative : (net > 0 ? Theme.positive : Theme.textPrimary))
-                    Text("순자산 \(signedMoney(net)) · \(recordDateText(last.date)) 기록 대비")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSecond)
                 }
             }
 
@@ -770,6 +771,12 @@ struct DashboardView: View {
         let o = outlook
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 2) {
+                // 월 저축이 비었으면 표시만 한다. 까닭은 눌러 들어간 내 목표의 월 저축 칸이 말한다.
+                if o.monthlySavings <= 0 {
+                    Image(systemName: "exclamationmark.circle.fill")
+                        .accessibilityLabel("월 저축을 넣으면 훨씬 정확해져요")
+                        .padding(.trailing, 4)
+                }
                 Text("내 목표")
                 Image(systemName: "chevron.forward")
             }
@@ -797,11 +804,6 @@ struct DashboardView: View {
                 Text("지금 모으는 속도로는 80년 안에 목표에 닿지 않아요. 월 저축을 늘리거나 생활비 목표를 줄여 보세요.")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecond)
-            }
-            if o.monthlySavings <= 0 {
-                Label("월 저축을 넣으면 훨씬 정확해져요", systemImage: "exclamationmark.circle")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.accentText)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -102,47 +102,9 @@ struct TrendView: View {
                     // 석 달 단위로 돌아보기 — 퇴사 날짜가 실제로 움직였나.
                     QuarterlyReportEntry()
 
-                    // 2) 무엇을 보고 있는지 먼저 고르고, 그 다음 차트.
-                    //    (예전엔 세그먼트가 차트 아래에 있어서 뭘 보는지 모른 채 스크롤했다.)
-                    if availableModes.count > 1 {
-                        Picker("", selection: $mode) {
-                            ForEach(availableModes) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-
-                    // 기록이 한 칸뿐이어도 빈 안내 대신 현재 값으로 바로 그린다.
-                    if sorted.isEmpty {
-                        emptyState
-                    } else {
-                        switch mode {
-                        case .netWorth:
-                            netWorthChart
-                            changeDetailCard
-                        case .passiveIncome: passiveIncomeChart
-                        case .savingsRate:   savingsChart
-                        case .allocation:    allocationChart
-                        }
-                    }
-
-                    // 이번 달 — 월 버킷에 가려진 한 달 안의 움직임 + 현재 상태.
-                    if mode == .netWorth, !thisMonthPoints.isEmpty {
-                        thisMonthChart
-                    }
-
-                    if mode != .netWorth, availablePeriods.count > 1 {
-                        ViewThatFits(in: .horizontal) {
-                            HStack {
-                                periodLabel
-                                periodPicker.fixedSize()
-                                Spacer()
-                            }
-                            VStack(alignment: .leading, spacing: 6) {
-                                periodLabel
-                                periodPicker
-                            }
-                        }
-                    }
+                    // 2) 기록이 그린 그래프들은 카드 하나 뒤에 — 위의 목표 그래프와 같은 선을 한 화면에 또 그리지 않는다.
+                    NavigationLink { trendDetail } label: { trendEntry }
+                        .buttonStyle(.plain)
                 }
                 .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
             }
@@ -153,6 +115,84 @@ struct TrendView: View {
             .onAppear { clampSelections() }
             .onChange(of: snapshots.count) { _, _ in clampSelections() }
         }
+    }
+
+    // 순자산 카드 — 앱스토어 투데이처럼 한 줄 요약만 보이고, 누르면 그래프들이 열린다.
+    private var trendEntry: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "chart.xyaxis.line")
+                .font(.title2)
+                .foregroundStyle(Theme.accentText)
+                .frame(width: 48, height: 48)
+                .background(Theme.accent.opacity(0.15), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("현재 순자산")
+                    .font(.body)
+                    .foregroundStyle(Theme.textSecond)
+                Text(Fmt.money(sorted.last?.netWorth ?? 0))
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            Spacer()
+            Image(systemName: "chevron.forward")
+                .foregroundStyle(Theme.textSecond)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    private var trendDetail: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                    // 2) 무엇을 보고 있는지 먼저 고르고, 그 다음 차트.
+                //    (예전엔 세그먼트가 차트 아래에 있어서 뭘 보는지 모른 채 스크롤했다.)
+                if availableModes.count > 1 {
+                    Picker("", selection: $mode) {
+                        ForEach(availableModes) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                // 기록이 한 칸뿐이어도 빈 안내 대신 현재 값으로 바로 그린다.
+                if sorted.isEmpty {
+                    emptyState
+                } else {
+                    switch mode {
+                    case .netWorth:
+                        netWorthChart
+                        changeDetailCard
+                    case .passiveIncome: passiveIncomeChart
+                    case .savingsRate:   savingsChart
+                    case .allocation:    allocationChart
+                    }
+                }
+
+                // 이번 달 — 월 버킷에 가려진 한 달 안의 움직임 + 현재 상태.
+                if mode == .netWorth, !thisMonthPoints.isEmpty {
+                    thisMonthChart
+                }
+
+                if mode != .netWorth, availablePeriods.count > 1 {
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            periodLabel
+                            periodPicker.fixedSize()
+                            Spacer()
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            periodLabel
+                            periodPicker
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
+        }
+        .scrollIndicators(.hidden)
+        .background(Theme.bg.ignoresSafeArea())
+        .navigationTitle("순자산")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
     }
 
     private var emptyState: some View {

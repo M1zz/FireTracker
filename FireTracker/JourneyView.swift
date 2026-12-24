@@ -251,7 +251,7 @@ struct JourneyGoalsSection: View {
                 PointMark(x: .value("시점", mdl.now), y: .value("값", mdl.current))
                     .foregroundStyle(Theme.positive)
                     .symbolSize(90)
-                    .annotation(position: .top, spacing: 3) {
+                    .annotation(position: .bottom, spacing: 3) {
                         Text("지금").font(.caption2.weight(.semibold)).foregroundStyle(Theme.positive)
                     }
                 PointMark(x: .value("시점", mdl.end), y: .value("값", mdl.goalEnd))

@@ -157,7 +157,7 @@ Calculations in this app are reference results based on your inputs and are not 
 | Plus 주 · 월 · 연 구독 | `….plus.weekly` · `.monthly` · `.yearly` | $1.49 · $3.49 · $9.99 (연 첫해 $4.99) |
 | Plus 평생 | `….plus` | $29.99 |
 | Pro 주 · 월 · 연 구독 | `….pro.weekly` · `.monthly` · `.yearly` | $1.99 · $4.99 · $14.99 (연 첫해 $7.49) |
-| **Pro 평생** | `….pro` | **$150.00** (2026-11-16 확정, 심사 문의에 의도한 값이라고 답함) |
+| **Pro 평생** | `….pro` | **$200.00** (2026-12-25 사용자가 예전 값으로 되돌림. 그 전 $150.00 은 2026-11-16 확정) |
 | Plus 평생 → Pro 평생 올리기 | `….pro.upgrade` | $14.99 |
 | 연 구독자용 Pro 평생(졸업) | `….pro.graduate` | $29.99 |
 | Pro 선물 (소모성) | `….gift.pro` | $44.99 (App Store Connect 에 아직 없음) |

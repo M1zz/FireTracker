@@ -136,9 +136,17 @@ struct GoalSettingsView: View {
         } header: {
             Text("올해 말 예측 — 월 저축")
         } footer: {
-            Text("매달 얼마를 모으는지(수입 − 지출)를 직접 넣으면 올해 말 자산을 예측합니다. 수입·지출을 따로 관리하려면 아래에 적으세요. 직접 넣은 월 저축이 우선합니다.")
-                .font(.caption)
-                .foregroundStyle(Theme.textSecond)
+            VStack(alignment: .leading, spacing: 6) {
+                // 대시보드 퇴사각 카드의 ! 표시가 가리키는 까닭 — 월 저축이 비어 있을 때만.
+                if (Double(netSavingsPlan) ?? 0) <= 0, (Double(monthlyTakeHome) ?? 0) - (Double(plannedExpense) ?? 0) <= 0 {
+                    Label("월 저축을 넣으면 훨씬 정확해져요", systemImage: "exclamationmark.circle.fill")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.accentText)
+                }
+                Text("매달 얼마를 모으는지(수입 − 지출)를 직접 넣으면 올해 말 자산을 예측합니다. 수입·지출을 따로 관리하려면 아래에 적으세요. 직접 넣은 월 저축이 우선합니다.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecond)
+            }
         }
     }
 

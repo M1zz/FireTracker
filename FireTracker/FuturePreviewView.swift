@@ -362,8 +362,7 @@ struct FuturePreviewView: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textSecond)
                 }
-                SurvivalChart(bands: mc.bands, quitAge: c.quitAge)
-                    .frame(height: 180)
+                // 그래프는 눌러 들어간 상세에만 — 카드와 상세가 같은 그림을 두 번 그리지 않는다.
                 Text(survivalLine(mc))
                     .font(.body)
                     .foregroundStyle(Theme.textSecond)

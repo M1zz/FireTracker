@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.52.2
+
+### 앱스토어 (한국어, ko)
+
+앱을 사신 분은 모든 기능을 추가 결제 없이 써요
+Plus와 Pro 요금제를 없앴어요
+잠겨 있던 계산기와 위젯이 모두 열려요
+
+### App Store (영어, en)
+
+Every feature is now included with the app
+Plus and Pro plans are gone
+Locked calculators and widgets are now open
+
+### App Store (영어(영국), en-GB)
+
+Every feature is now included with the app
+Plus and Pro plans are gone
+Locked calculators and widgets are now open
+
+### App Store (일본어, ja)
+
+購入済みの方は全機能を追加料金なしで使えます
+PlusとProのプランを廃止しました
+ロックされていた計算機とウィジェットを開放しました
+
+### App Store (중국어 간체, zh-Hans)
+
+购买 App 后即可使用全部功能，无需再付费
+已取消 Plus 和 Pro 方案
+原先锁定的计算器和小组件现已全部开放
+
+### App Store (중국어 번체, zh-Hant)
+
+購買 App 後即可使用所有功能，無須再付費
+已取消 Plus 與 Pro 方案
+原本鎖定的計算機和小工具現已全部開放
+
+### App Store (스페인어, es)
+
+Todas las funciones van incluidas con la app
+Desaparecen los planes Plus y Pro
+Calculadoras y widgets bloqueados, ya abiertos
+
+### App Store (독일어, de)
+
+Alle Funktionen sind jetzt in der App enthalten
+Die Abos Plus und Pro entfallen
+Gesperrte Rechner und Widgets sind jetzt offen
+
+### App Store (프랑스어, fr)
+
+Toutes les fonctions sont incluses avec l'app
+Les formules Plus et Pro disparaissent
+Calculateurs et widgets verrouillés sont ouverts
+
+### App Store (이탈리아어, it)
+
+Tutte le funzioni sono incluse nell'app
+I piani Plus e Pro non ci sono più
+Calcolatori e widget bloccati ora sono aperti
+
+### App Store (포르투갈어(브라질), pt-BR)
+
+Todos os recursos já vêm com o app
+Os planos Plus e Pro deixaram de existir
+Calculadoras e widgets bloqueados foram liberados
+
+### App Store (러시아어, ru)
+
+Все функции теперь входят в приложение
+Тарифов Plus и Pro больше нет
+Закрытые калькуляторы и виджеты теперь доступны
+
+### App Store (태국어, th)
+
+ซื้อแอปแล้วใช้ได้ทุกฟีเจอร์ ไม่ต้องจ่ายเพิ่ม
+ยกเลิกแพ็กเกจ Plus และ Pro แล้ว
+เครื่องคำนวณและวิดเจ็ตที่เคยล็อกเปิดให้ใช้ทั้งหมด
+
+### App Store (베트남어, vi)
+
+Mua ứng dụng là dùng được mọi tính năng
+Đã bỏ các gói Plus và Pro
+Máy tính và tiện ích bị khóa nay đã mở hết
+
+### App Store (체코어, cs)
+
+Všechny funkce jsou teď součástí aplikace
+Tarify Plus a Pro jsme zrušili
+Zamčené kalkulačky a widgety jsou odemčené
+
+### App Store (덴마크어, da)
+
+Alle funktioner følger nu med appen
+Plus og Pro er fjernet
+Låste beregnere og widgets er nu åbne
+
+### App Store (그리스어, el)
+
+Όλες οι λειτουργίες περιλαμβάνονται στην εφαρμογή
+Τα πακέτα Plus και Pro καταργήθηκαν
+Οι κλειδωμένοι υπολογιστές και τα widget άνοιξαν
+
+### App Store (핀란드어, fi)
+
+Kaikki ominaisuudet sisältyvät nyt appiin
+Plus- ja Pro-tilaukset on poistettu
+Lukitut laskurit ja widgetit ovat nyt auki
+
+### App Store (인도네시아어, id)
+
+Semua fitur kini sudah termasuk dalam app
+Paket Plus dan Pro ditiadakan
+Kalkulator dan widget yang terkunci kini terbuka
+
+### App Store (노르웨이어, nb)
+
+Alle funksjoner følger nå med appen
+Plus og Pro er fjernet
+Låste kalkulatorer og widgeter er nå åpne
+
+### App Store (네덜란드어, nl)
+
+Alle functies zitten nu bij de app inbegrepen
+De abonnementen Plus en Pro zijn vervallen
+Vergrendelde rekentools en widgets zijn nu open
+
+### App Store (폴란드어, pl)
+
+Wszystkie funkcje są teraz w cenie aplikacji
+Plany Plus i Pro zostały wycofane
+Zablokowane kalkulatory i widżety są już dostępne
+
+### App Store (스웨덴어, sv)
+
+Alla funktioner ingår nu i appen
+Plus och Pro har tagits bort
+Låsta kalkylatorer och widgetar är nu öppna
+
+### App Store (튀르키예어, tr)
+
+Tüm özellikler artık uygulamaya dahil
+Plus ve Pro planları kaldırıldı
+Kilitli hesaplayıcılar ve araç takımları açıldı
+
+### App Store (아랍어, ar)
+
+كل الميزات أصبحت مشمولة مع التطبيق
+أُلغيت باقتا Plus و Pro
+الحاسبات والأدوات المقفلة أصبحت متاحة
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어, ko)

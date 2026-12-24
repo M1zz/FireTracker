@@ -108,6 +108,7 @@ struct DashboardView: View {
     @Query(sort: \NetWorthSnapshot.date) private var snapshots: [NetWorthSnapshot]
     @Query(sort: \Asset.sortOrder) private var assets: [Asset]
     @Query private var settingsList: [FireSettings]
+    @EnvironmentObject private var pro: LeeoStore
 
     @State private var showingAddAsset = false
     @State private var showingQuickStart = false
@@ -361,7 +362,7 @@ struct DashboardView: View {
                             TipView(reReflectTip)
                                 .tipBackground(Theme.surface)
 
-                            // 언제 그만둘 수 있나 다음 질문 — 그날 가면 어떤 삶인가.
+                            // 언제 그만둘 수 있나(무료) 다음 질문 — 그날 가면 어떤 삶인가(프로).
                             FuturePreviewEntry(compact: true)
                                 .cardStyle()
                             if SellWatchCard.hasContent(assets) {
@@ -372,11 +373,13 @@ struct DashboardView: View {
                             section(String(localized: "이번 주"), String(localized: "지난 기록과 비교해 무엇이 달라졌나")) {
                                 welcomeCard
                             }
-                            // 오래 지켜본 사람에게만, 드물게 응원을 부탁한다.
-                            LeeoTipAskSlot<FireTrackerSpec>(tipJar: Support.tipJar,
-                                                            reached: FireTrackerTipMoments.reachedNow(snapshots: snapshots))
-                                .leeoStyle(LeeoStyle(accent: Theme.accent, surface: Theme.surface,
-                                                     text: Theme.textPrimary, textMuted: Theme.textSecond))
+                            // 오래 지켜본 Pro 에게만, 드물게 응원을 부탁한다.
+                            if let tipJar = pro.tipJar, pro.ownedTier == .pro {
+                                LeeoTipAskSlot<FireTrackerSpec>(tipJar: tipJar,
+                                                                reached: FireTrackerTipMoments.reachedNow(snapshots: snapshots))
+                                    .leeoStyle(LeeoStyle(accent: Theme.accent, surface: Theme.surface,
+                                                         text: Theme.textPrimary, textMuted: Theme.textSecond))
+                            }
                             if showLevers { leverCard.id(Self.leverCardID) }
                             // 쓸 수 있는 돈(유동 · 묶임)은 자산 탭에 있다. 카드가 제 제목을 달고 있어 묶음 머리는 두지 않는다.
                             cashFlowCard

@@ -66,6 +66,7 @@ struct CalcQuestionList: View {
     var showsTitle = true
     let onAdd: (SimMode) -> Void
 
+    @EnvironmentObject private var pro: LeeoStore
     @State private var asking: SimMode?
 
     private var shelf: [SimMode] { CalcShelf.modes(shelfRaw) }
@@ -95,6 +96,7 @@ struct CalcQuestionList: View {
 
     private func card(_ m: SimMode) -> some View {
         let added = shelf.contains(m)
+        let locked = m.proFeature.map { !pro.access.allows($0.rawValue) } ?? false
         return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(m.question)
@@ -102,6 +104,12 @@ struct CalcQuestionList: View {
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
+                if locked {
+                    Image(systemName: "lock.fill")
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecond)
+                        .accessibilityLabel("Plus")
+                }
             }
 
             if added {

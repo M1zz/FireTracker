@@ -19,4 +19,4 @@ On the Mac, Toesagak opens in a wide window with the tabs and the dashboard side
 
 Property, stocks, funds and ETFs, pensions, cash, deposits, crypto and loans live in one place, with six built-in calculators for lifecycle assets, loans, savings, investing, salary buying power and turning money into hours.
 
-Records stay on the device and no account is needed. With iCloud sync, records from the iPhone carry over to the Mac.
+Records stay on the device and no account is needed. With iCloud sync (Toesagak Pro), records from the iPhone carry over to the Mac.

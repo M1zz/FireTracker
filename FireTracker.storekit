@@ -3,6 +3,106 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
+      "displayPrice": "29.99",
+      "familyShareable": true,
+      "internalID": "0D903350-8FDA-49A2-B653-409E7B273E56",
+      "localizations": [
+        {
+          "description": "Forecasts, debt vs invest, ledger, more saves",
+          "displayName": "FireTracker Plus Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "투자 예측, 빚 vs 투자, 계산 무제한 저장, 매매 원장을 엽니다.",
+          "displayName": "퇴사각 Plus 평생",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.plus",
+      "referenceName": "Plus Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "150.00",
+      "familyShareable": true,
+      "internalID": "6740000001",
+      "localizations": [
+        {
+          "description": "All of Plus with Future Me, sync and widgets",
+          "displayName": "FireTracker Pro Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "Plus 전부에 그날의 나 미리보기, 동기화, 위젯까지.",
+          "displayName": "퇴사각 Pro 평생",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.pro",
+      "referenceName": "Pro Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "14.99",
+      "familyShareable": true,
+      "internalID": "B056B689-EAE9-4A40-804A-360A6A1CE9C1",
+      "localizations": [
+        {
+          "description": "For Plus Lifetime owners: move up to Pro.",
+          "displayName": "Upgrade to Pro Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "Plus 평생을 산 분이 Pro 평생으로 올려요.",
+          "displayName": "퇴사각 Pro 평생으로 올리기",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.pro.upgrade",
+      "referenceName": "Pro Lifetime Upgrade from Plus",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": true,
+      "internalID": "40903B6D-CA4B-49D0-80EE-C57AE99125B3",
+      "localizations": [
+        {
+          "description": "Pro Lifetime, offered only to subscribers.",
+          "displayName": "Pro Lifetime for Subscribers",
+          "locale": "en_US"
+        },
+        {
+          "description": "구독 중인 분께만 드리는 Pro 평생이에요.",
+          "displayName": "퇴사각 Pro 평생 (구독 졸업)",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.pro.graduate",
+      "referenceName": "Pro Lifetime for Subscribers",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "44.99",
+      "familyShareable": false,
+      "internalID": "6740000002",
+      "localizations": [
+        {
+          "description": "Give FireTracker Pro to someone else with a gift code.",
+          "displayName": "Gift FireTracker Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 퇴사각 프로를 선물해요. 코드를 보내 주세요.",
+          "displayName": "퇴사각 프로 선물",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.pro",
+      "referenceName": "Gift FireTracker Pro",
+      "type": "Consumable"
+    },
+    {
       "displayPrice": "1.49",
       "familyShareable": false,
       "internalID": "6740000003",
@@ -61,6 +161,86 @@
       "productID": "com.devkoan.FireTracker.tip.large",
       "referenceName": "Tip Large",
       "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "gift_plus_month",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Plus 1 month for someone else.",
+          "displayName": "Gift Plus 1 Month",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Plus 1개월 선물",
+          "displayName": "Plus 1개월 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.plus.monthly",
+      "referenceName": "Gift plus.monthly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "7.99",
+      "familyShareable": false,
+      "internalID": "gift_plus_year",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Plus 1 year for someone else.",
+          "displayName": "Gift Plus 1 Year",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Plus 1년 선물",
+          "displayName": "Plus 1년 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.plus.yearly",
+      "referenceName": "Gift plus.yearly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "gift_pro_month",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Pro 1 month for someone else.",
+          "displayName": "Gift Pro 1 Month",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Pro 1개월 선물",
+          "displayName": "Pro 1개월 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.pro.monthly",
+      "referenceName": "Gift pro.monthly",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "11.99",
+      "familyShareable": false,
+      "internalID": "gift_pro_year",
+      "localizations": [
+        {
+          "description": "A gift of 퇴사각 Pro 1 year for someone else.",
+          "displayName": "Gift Pro 1 Year",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 퇴사각 Pro 1년 선물",
+          "displayName": "Pro 1년 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.FireTracker.gift.pro.yearly",
+      "referenceName": "Gift pro.yearly",
+      "type": "Consumable"
     }
   ],
   "settings": {
@@ -71,7 +251,189 @@
     "_storefront": "USA",
     "_storeKitErrors": []
   },
-  "subscriptionGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+      "localizations": [],
+      "name": "FireTracker",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "CFD4AB64-F012-4A91-AD4D-08CFB988CE4E",
+          "introductoryOffer": {
+            "internalID": "2320A927-1FC0-49BF-8ECD-C1CC1814F2DE",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y",
+            "displayPrice": "7.49"
+          },
+          "localizations": [
+            {
+              "description": "All of Plus with Future Me, sync and widgets",
+              "displayName": "FireTracker Pro Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Plus 전부에 그날의 나 미리보기, 동기화, 위젯까지.",
+              "displayName": "퇴사각 Pro 연간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Pro Yearly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "72F010F3-7C16-40BC-8D4A-BC2997EC03B1",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All of Plus with Future Me, sync and widgets",
+              "displayName": "FireTracker Pro Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Plus 전부에 그날의 나 미리보기, 동기화, 위젯까지.",
+              "displayName": "퇴사각 Pro 월간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Pro Monthly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "73E7BE77-3720-4AC6-9FB6-EE6DF9559292",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All of Plus with Future Me, sync and widgets",
+              "displayName": "FireTracker Pro Weekly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Plus 전부에 그날의 나 미리보기, 동기화, 위젯까지.",
+              "displayName": "퇴사각 Pro 주간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.pro.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Pro Weekly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "24F2266E-27E6-4F3E-A16D-8EFFC628B319",
+          "introductoryOffer": {
+            "internalID": "AE47E7C8-4234-43A0-928D-D96587B82AEC",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y",
+            "displayPrice": "4.99"
+          },
+          "localizations": [
+            {
+              "description": "Forecasts, debt vs invest, ledger, more saves",
+              "displayName": "FireTracker Plus Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "투자 예측, 빚 vs 투자, 계산 무제한 저장, 매매 원장을 엽니다.",
+              "displayName": "퇴사각 Plus 연간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Plus Yearly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.49",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "D7E6983E-C0B8-46AE-B02B-9278EE1397DA",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Forecasts, debt vs invest, ledger, more saves",
+              "displayName": "FireTracker Plus Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "투자 예측, 빚 vs 투자, 계산 무제한 저장, 매매 원장을 엽니다.",
+              "displayName": "퇴사각 Plus 월간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Plus Monthly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.49",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "1F268A5C-3F31-46ED-A39A-E5FA541268BD",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Forecasts, debt vs invest, ledger, more saves",
+              "displayName": "FireTracker Plus Weekly",
+              "locale": "en_US"
+            },
+            {
+              "description": "투자 예측, 빚 vs 투자, 계산 무제한 저장, 매매 원장을 엽니다.",
+              "displayName": "퇴사각 Plus 주간",
+              "locale": "ko_KR"
+            }
+          ],
+          "productID": "com.devkoan.FireTracker.plus.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Plus Weekly",
+          "subscriptionGroupID": "12670E6A-FBA9-4E2C-BB17-C107A9F329B5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
   "version": {
     "major": 4,
     "minor": 0

@@ -51,8 +51,9 @@ iPhone
 
 이 앱의 계산은 입력값을 바탕으로 한 참고용 결과이며 투자 권유가 아닙니다.
 
-#### 약관과 개인정보
+#### 구독 안내
 
+- 퇴사각 Plus와 Pro 구독은 자동 갱신 구독입니다. 갱신일 24시간 전까지 해지하지 않으면 Apple 계정으로 자동 결제되며, 설정의 구독 관리에서 언제든 해지할 수 있습니다.
 - 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 - 개인정보처리방침: https://m1zz.github.io/FireTracker/privacy.html
 
@@ -92,8 +93,9 @@ Your records stay on this device and no account is needed. You can back up and r
 
 Calculations in this app are reference results based on your inputs and are not investment advice.
 
-#### Terms and privacy
+#### Subscriptions
 
+- Toesagak Plus and Pro subscriptions renew automatically. Payment is charged to your Apple Account, and a subscription renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings.
 - Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 - Privacy Policy: https://m1zz.github.io/FireTracker/en/privacy.html
 
@@ -147,10 +149,21 @@ Calculations in this app are reference results based on your inputs and are not 
 - 월 평균 저축 = 최근 6개월 (수입 − 지출) 평균
 - 전월 대비 = 최신 두 스냅샷 순자산 차이
 
-## 수익모델
-유료 다운로드. 산 사람은 모든 기능을 추가 결제 없이 쓴다. 요금제(Plus · Pro)와 선물은 2026-12-24 에 걷어 냈다.
-앱 안 결제는 응원(팁) `….tip.small` · `.medium` · `.large` ($1.49 · $3.49 · $7.99) 뿐이고 아무것도 열지 않는다(`Support.swift`).
-가격을 바꾸면 App Store Connect 와 `FireTracker.storekit` 과 이 글을 함께 고친다.
+## 요금제 (USD, App Store Connect 기준)
+무료 다운로드 + 퇴사각 Plus · Pro. 칸 나누기와 잠기는 기능은 `ProAccess.swift`, 로컬 결제 테스트 값은 `FireTracker.storekit`.
+
+| 상품 | ID | 가격 |
+|---|---|---|
+| Plus 주 · 월 · 연 구독 | `….plus.weekly` · `.monthly` · `.yearly` | $1.49 · $3.49 · $9.99 (연 첫해 $4.99) |
+| Plus 평생 | `….plus` | $29.99 |
+| Pro 주 · 월 · 연 구독 | `….pro.weekly` · `.monthly` · `.yearly` | $1.99 · $4.99 · $14.99 (연 첫해 $7.49) |
+| **Pro 평생** | `….pro` | **$150.00** (2026-11-16 확정, 심사 문의에 의도한 값이라고 답함) |
+| Plus 평생 → Pro 평생 올리기 | `….pro.upgrade` | $14.99 |
+| 연 구독자용 Pro 평생(졸업) | `….pro.graduate` | $29.99 |
+| Pro 선물 (소모성) | `….gift.pro` | $44.99 (App Store Connect 에 아직 없음) |
+| 응원(팁) | `….tip.small` · `.medium` · `.large` | $1.49 · $3.49 · $7.99 |
+
+가격을 바꾸면 App Store Connect 와 `FireTracker.storekit` 과 이 표를 함께 고친다.
 
 ## 사용 순서
 1. 설정에서 목표 지출/SWR 입력

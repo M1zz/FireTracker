@@ -21,6 +21,8 @@ struct SimulatorView: View {
     @AppStorage("sim.mode") private var mode: SimMode = .lifecycle
     // 계산 탭에 넣어 둔 계산기 — 질문으로 고른 것만 칩으로 보인다(CalcQuestionsView).
     @AppStorage(CalcShelf.key) private var shelfRaw = ""
+    @EnvironmentObject private var pro: LeeoStore
+    @State private var paywallFeature: ProFeature?
     @State private var showQuestions = false
 
     private var shelf: [SimMode] { CalcShelf.modes(shelfRaw) }
@@ -71,6 +73,18 @@ struct SimulatorView: View {
             }
         }
 
+        /// 프로로 열리는 모드면 그 기능, 무료면 nil.
+        var proFeature: ProFeature? {
+            switch self {
+            case .invest:       return .investForecast
+            case .debtVsInvest: return .debtVsInvest
+            case .wage:         return .purchasingPower
+            case .time:         return .timeValue
+            case .ruler:        return .valueRuler
+            case .lifecycle, .loan, .savings, .power: return nil
+            }
+        }
+
         /// 사용 통계 이벤트 이름에 쓰는 ASCII 키 (`calc_time` 처럼 나간다).
         var metricKey: String {
             switch self {
@@ -85,6 +99,12 @@ struct SimulatorView: View {
             case .ruler:        return "ruler"
             }
         }
+    }
+
+    /// 지금 모드가 잠겨 있으면 그 기능.
+    private func lockedFeature(_ m: SimMode) -> ProFeature? {
+        guard let f = m.proFeature, !pro.access.allows(f.rawValue) else { return nil }
+        return f
     }
 
     var body: some View {
@@ -113,6 +133,7 @@ struct SimulatorView: View {
             .background(Theme.bg.ignoresSafeArea())
             // 제목은 탭 이름과 같아 자리만 차지한다 — 바를 걷고 저장 목록은 칩 줄 끝에 둔다.
             .toolbar(.hidden, for: .navigationBar)
+            .proPaywall($paywallFeature)
             .onAppear {
                 // 처음 한 번 — 이미 써 본 사람은 전부, 새로 온 사람은 비운 채로 굳힌다.
                 if UserDefaults.standard.object(forKey: CalcShelf.key) == nil { shelfRaw = CalcShelf.initial }
@@ -157,22 +178,29 @@ struct SimulatorView: View {
 
     // 결과(차트)가 남는 높이를 채우고, 값은 아래 패널에서 바꾼다. 스크롤은 바깥 한 곳에서만.
     @ViewBuilder private func section(_ mode: SimMode) -> some View {
-        switch mode {
-        case .lifecycle:
-            LifecycleSimSection(settings: settings, startAssetValue: totalNet,
-                                passiveIncomeValue: monthlyPassive)
-        case .loan: MortgageSimSection()
-        case .savings: SavingsSimSection()
-        case .power: MoneyPowerSection(settings: settings, netWorth: totalNet)
-        case .invest: InvestForecastSection()
-        case .debtVsInvest:
-            WhatIfView(defaultAmount: totalDebt,
-                       defaultInvestRatePct: settings.expectedAnnualReturn * 100,
-                       embedded: true)
-        case .wage: WageSimSection()
-        case .time: TimeSimSection(settings: settings, netWorth: totalNet)
-        case .ruler: RulerSimSection()
-        }
+                    if let feature = lockedFeature(mode) {
+                        ProLockedCard(feature: feature) {
+                            AppUsage.log(.paywallShown)
+                            paywallFeature = feature
+                        }
+                    } else {
+                        switch mode {
+                        case .lifecycle:
+                            LifecycleSimSection(settings: settings, startAssetValue: totalNet,
+                                                passiveIncomeValue: monthlyPassive)
+                        case .loan: MortgageSimSection()
+                        case .savings: SavingsSimSection()
+                        case .power: MoneyPowerSection(settings: settings, netWorth: totalNet)
+                        case .invest: InvestForecastSection()
+                        case .debtVsInvest:
+                            WhatIfView(defaultAmount: totalDebt,
+                                       defaultInvestRatePct: settings.expectedAnnualReturn * 100,
+                                       embedded: true)
+                        case .wage: WageSimSection()
+                        case .time: TimeSimSection(settings: settings, netWorth: totalNet)
+                        case .ruler: RulerSimSection()
+                        }
+                    }
     }
 
     // 세그먼트로는 '생애주기' 같은 라벨이 잘린다 → 가로 스크롤 칩. 끝의 [+] 로 질문을 다시 연다.
@@ -190,7 +218,12 @@ struct SimulatorView: View {
                     Button {
                         select(m)
                     } label: {
-                        Text(m.title)
+                        HStack(spacing: 4) {
+                            if lockedFeature(m) != nil {
+                                Image(systemName: "lock.fill")
+                            }
+                            Text(m.title)
+                        }
                             .font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)

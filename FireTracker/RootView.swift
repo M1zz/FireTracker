@@ -13,6 +13,7 @@ struct RootView: View {
     @StateObject private var refresher = RefreshManager()
     // 오늘 기록 갱신을 잠깐 미룬다 — 가져오기처럼 여러 자산이 잇달아 바뀌면 마지막에 한 번만.
     @State private var recordTask: Task<Void, Never>?
+    @EnvironmentObject private var pro: LeeoStore
     @AppStorage("amountNumbersOnly") private var amountNumbersOnly = false
     @AppStorage(DemoData.activeKey) private var demoActive = false
     @AppStorage("appLockEnabled") private var lockEnabled = false
@@ -148,6 +149,8 @@ struct RootView: View {
         // 목표가 바뀌어도 위젯·알림 문구를 새 숫자로.
         .onChange(of: settingsFingerprint) { _, _ in publishSummary() }
         .onChange(of: lockEnabled) { _, _ in publishSummary() }
+        // 칸이 바뀌면(구매 · 만료 · 복원) 위젯을 열거나 닫는다.
+        .onChange(of: pro.access.allows(ProFeature.widget.rawValue)) { _, _ in publishSummary() }
         .alert("저장하지 못했어요",
                isPresented: Binding(get: { alerts.message != nil },
                                     set: { if !$0 { alerts.message = nil } })) {
@@ -178,7 +181,7 @@ struct RootView: View {
         .modifier(ShotSheet())
         #endif
         .environmentObject(refresher)
-        // 응원(팁)을 보내면 콘페티.
+        // 유료가 되면 콘페티, 이미 유료인 사람에게는 한 번 감사 인사.
         .leeoCelebrations(appName: FireTrackerSpec.displayName)
         // 앱 시작 시 — 마지막 갱신이 7일 이상 지났으면 시세·배당을 자동 갱신하고,
         // 이번 달 기록이 없으면 최신 평가액으로 월 1회 자동 스냅샷을 남긴다.
@@ -277,7 +280,8 @@ struct RootView: View {
             ? (snapshots.last?.netWorth ?? 0)
             : assets.reduce(0) { $0 + $1.netValue }
         let summary = FireOutlook(netWorth: net, settings: s)
-            .summary(goalConfigured: s.goalConfigured, locked: lockEnabled)
+            .summary(goalConfigured: s.goalConfigured, locked: lockEnabled,
+                     widgetLocked: !pro.access.allows(ProFeature.widget.rawValue))
         FireSummary.publish(summary)
         MonthlyReminder.reschedule(summary: summary)
     }
@@ -564,8 +568,9 @@ enum Onboarding {
 
 #if DEBUG
 // 스토어 스크린샷용 — `-shotMode YES -shotTab 2` 로 띄우면 데모 데이터를 넣고 그 탭을 연다(배너는 숨김).
-// `-shotSheet sell|future|mood|import|takehome|lifeinfo` 를 더하면 그 화면을 시트로 바로 띄우고, `-shotScroll 0.5` 면
+// `-shotSheet sell|future|mood|import|paywall|gift|takehome|lifeinfo` 를 더하면 그 화면을 시트로 바로 띄우고, `-shotScroll 0.5` 면
 // 스크롤 화면을 그 높이(0 위 ~ 1 아래)에서 연다(언어별 레이아웃 점검용).
+// `gift` 는 인앱 상품 심사 이미지용 — 선물 상품을 사는 화면.
 // `-shotCurrency USD` 면 데모 데이터를 그 통화로 넣는다(언어권마다 그 나라 통화 · 세금으로 찍을 때).
 enum ShotMode {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "shotMode") }
@@ -588,13 +593,20 @@ enum ShotMode {
 }
 
 private struct ShotSheet: ViewModifier {
-    @State private var shown = ["future", "mood", "import", "takehome"].contains(ShotMode.sheet ?? "")
+    @State private var shown = ["future", "mood", "import", "paywall", "gift", "takehome"].contains(ShotMode.sheet ?? "")
+    @EnvironmentObject private var store: LeeoStore
     func body(content: Content) -> some View {
         content.defaultScrollAnchor(ShotMode.scrollAnchor)
         .sheet(isPresented: $shown) {
             Group {
             if ShotMode.sheet == "import" {
                 ScreenshotImportView(startingSortOrder: 0)
+            } else if ShotMode.sheet == "paywall" {
+                ProPaywallView(lead: .investForecast)
+            } else if ShotMode.sheet == "gift", let gift = store.gift {
+                NavigationStack {
+                    LeeoGiftView<FireTrackerSpec>(gift: gift, showsRedeemLink: false, onContactSupport: {})
+                }
             } else if ShotMode.sheet == "takehome",
                       let c = TakeHome.country(saved: UserDefaults.standard.string(forKey: TakeHome.storageKey) ?? "") {
                 // 세후 계산 근거 — `-sim.life.taxRegion DE` 로 나라를, `-sim.life.grossSalary 60000` 로 연봉을 준다.

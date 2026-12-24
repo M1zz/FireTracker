@@ -324,16 +324,31 @@ struct QuarterlyReportView: View {
     }
 }
 
-/// 여정 탭에서 리포트로 들어가는 줄.
+/// 여정 탭에서 리포트로 들어가는 줄. 프로가 아니면 페이월.
 struct QuarterlyReportEntry: View {
+    @EnvironmentObject private var pro: LeeoStore
+    @State private var paywallFeature: ProFeature?
+
+    private var unlocked: Bool { pro.access.allows(ProFeature.quarterlyReport.rawValue) }
+
     var body: some View {
-        NavigationLink { QuarterlyReportView() } label: { label }
-            .buttonStyle(.plain)
+        Group {
+            if unlocked {
+                NavigationLink { QuarterlyReportView() } label: { label }
+            } else {
+                Button {
+                    AppUsage.log(.paywallShown)
+                    paywallFeature = .quarterlyReport
+                } label: { label }
+            }
+        }
+        .buttonStyle(.plain)
+        .proPaywall($paywallFeature)
     }
 
     private var label: some View {
         HStack(spacing: 12) {
-            Image(systemName: "doc.text.magnifyingglass")
+            Image(systemName: unlocked ? "doc.text.magnifyingglass" : "lock.fill")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Theme.accentText)
                 .frame(width: 44, height: 44)

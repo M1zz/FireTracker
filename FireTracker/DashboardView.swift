@@ -357,6 +357,7 @@ struct DashboardView: View {
                         // 답 → 이번 주에 어떻게 바뀌었나 → 어떻게 앞당기나 → 내 패시브 인컴.
                         // 그 밖의 지표는 '자세히 보기' 안에 둔다.
                         VStack(alignment: .leading, spacing: 20) {
+                            settingsRow
                             fireHeroCard
                             // 4단계 — 1년 넘게 만족점을 안 봤으면 다시 비춰보라고 묻는다.
                             TipView(reReflectTip)
@@ -436,11 +437,24 @@ struct DashboardView: View {
         }
     }
 
+    // 설정은 탭이 아니라 여기서 연다 — 다른 탭의 위 버튼 줄과 같은 자리 · 같은 모양.
+    private var settingsRow: some View {
+        HStack {
+            Spacer()
+            Button { AppRouter.shared.showSettings = true } label: {
+                Image(systemName: "gearshape.fill").topActionChip()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("설정")
+        }
+    }
+
     // First-run guidance: walk the user through registering assets instead of
     // showing an empty 0% ring.
     private var onboarding: some View {
         ScrollView {
             VStack(spacing: 24) {
+                settingsRow
                 VStack(spacing: 12) {
                     Image(systemName: "flame.fill")
                         .font(.system(.largeTitle))
@@ -475,7 +489,7 @@ struct DashboardView: View {
                         .foregroundStyle(Theme.textSecond)
                 }
             }
-            .padding(.horizontal, Theme.gutter).padding(.vertical, 16)
+            .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
         }
         .scrollIndicators(.hidden)
     }

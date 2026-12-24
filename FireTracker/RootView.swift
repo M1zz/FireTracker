@@ -92,9 +92,6 @@ struct RootView: View {
                 .tabItem { Label("계산", systemImage: "plus.forwardslash.minus") }
                 .tag(3)
 
-            FoldTab { SettingsView() }
-                .tabItem { Label("설정", systemImage: "gearshape.fill") }
-                .tag(4)
         }
         // 통화가 바뀌면 모든 탭을 새로 그린다 — 금액 글은 뷰의 입력이 아니라 전역 포매터에서 나오므로.
         .id(currency.code)
@@ -172,6 +169,13 @@ struct RootView: View {
         #endif
         // 월말 잔액 입력 — ⌘N 이나 자산 탭의 + 메뉴에서.
         .sheet(isPresented: $router.showBalanceEntry) { BalanceEntryView() }
+        // 설정은 날마다 보는 화면이 아니라 탭 대신 시트로 — 대시보드의 톱니 단추가 연다.
+        .sheet(isPresented: $router.showSettings) {
+            SettingsView()
+                #if os(macOS)
+                .frame(minWidth: 520, minHeight: 640)
+                #endif
+        }
         // 다른 기기의 변경이 내려오면 같은 날 기록·설정이 둘이 될 수 있다 — 하나만 남긴다.
         .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)) { _ in
             guard SyncManager.activeThisLaunch else { return }
@@ -524,7 +528,6 @@ extension FoldTab where Choose == EmptyView {
             .init(value: AppRouter.Tab.assets, title: String(localized: "자산"), symbol: Currency.current.coinIcon + ".fill"),
             .init(value: AppRouter.Tab.journey, title: String(localized: "여정"), symbol: "chart.xyaxis.line"),
             .init(value: AppRouter.Tab.calc, title: String(localized: "계산"), symbol: "plus.forwardslash.minus"),
-            .init(value: AppRouter.Tab.settings, title: String(localized: "설정"), symbol: "gearshape.fill"),
         ]
     }
 }
@@ -585,7 +588,10 @@ enum ShotMode {
         if demoActive { try? DemoData.disable(context: context) }
         if let code = UserDefaults.standard.string(forKey: "shotCurrency") { Currency.current = Currency.named(code) }
         try? DemoData.enable(context: context)
-        AppRouter.shared.selectedTab = UserDefaults.standard.integer(forKey: "shotTab")
+        // `-shotTab 4` 는 예전 설정 탭 자리 — 지금은 대시보드 위에 설정 시트를 띄운다.
+        let shotTab = UserDefaults.standard.integer(forKey: "shotTab")
+        AppRouter.shared.selectedTab = shotTab > AppRouter.Tab.calc ? AppRouter.Tab.dashboard : shotTab
+        AppRouter.shared.showSettings = shotTab > AppRouter.Tab.calc
         if sheet == "sell" { AppRouter.shared.showSellSignals = true }
     }
 }

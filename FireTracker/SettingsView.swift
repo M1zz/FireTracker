@@ -42,6 +42,8 @@ struct SettingsView: View {
     /// 켜져 있을 때만 사용 통계 진입점이 보인다. 키 이름은 LeeoKit 과 같아야 한다.
     @AppStorage("dev.masterMode") private var isMasterMode = false
 
+    @Environment(\.dismiss) private var dismiss
+
     // 퇴사각 Plus · Pro
     @EnvironmentObject private var pro: LeeoStore
     @State private var showPaywall = false
@@ -88,8 +90,11 @@ struct SettingsView: View {
                 UsageDiagnosticsSection()
             }
         }
-        // 제목은 탭 이름과 같아 자리만 차지한다. 들어간 화면은 저마다 바를 다시 연다.
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("설정")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("닫기", systemImage: "xmark") { dismiss() } }
+        }
         .scrollIndicators(.hidden)
         .keyboardDismissable()
         .onAppear(perform: load)

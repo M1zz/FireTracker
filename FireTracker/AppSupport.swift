@@ -59,6 +59,8 @@ final class AppRouter {
     var openAsset: UUID?
     // 잔액 입력 화면(⌘N) · 새 자산(⇧⌘N) — 메뉴 막대 · 키보드 단축키가 연다.
     var showBalanceEntry = false
+    // 설정 — 탭이 아니라 대시보드의 톱니 단추(맥은 ⌘,)가 여는 시트.
+    var showSettings = false
     var addAssetRequested = false
     // 다른 앱(쿨타임)이 넘긴 "매달 아낀 돈" — 대시보드 '퇴사일을 앞당기려면' 첫 줄이 이 금액으로 계산한다.
     // 저장하지 않는다. 앱을 다시 켜면 기본 금액으로 돌아간다.
@@ -75,7 +77,7 @@ final class AppRouter {
         selectedTab = Tab.dashboard
     }
 
-    enum Tab { static let dashboard = 0, assets = 1, journey = 2, calc = 3, settings = 4 }
+    enum Tab { static let dashboard = 0, assets = 1, journey = 2, calc = 3 }
 }
 
 // MARK: - 목표를 직접 정했는가

@@ -140,7 +140,8 @@ struct FireCommands: Commands {
             tab("자산", AppRouter.Tab.assets, key: "2")
             tab("여정", AppRouter.Tab.journey, key: "3")
             tab("계산", AppRouter.Tab.calc, key: "4")
-            tab("설정", AppRouter.Tab.settings, key: "5")
+            Button("설정") { AppRouter.shared.showSettings = true }
+                .keyboardShortcut(",", modifiers: .command)
             Divider()
         }
     }

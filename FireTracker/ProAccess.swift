@@ -470,7 +470,7 @@ struct FuturePreviewEntry: View {
     var body: some View {
         Group {
             if unlocked {
-                NavigationLink { FuturePreviewView() } label: { label }
+                NavigationLink { FuturePreviewView().toolbar(.visible, for: .navigationBar) } label: { label }
             } else {
                 Button {
                     AppUsage.log(.paywallShown)

@@ -410,7 +410,7 @@ struct DashboardView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(.horizontal, Theme.gutter).padding(.vertical, 16)
+                        .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
                     }
                     .scrollIndicators(.hidden)
                     // 쿨타임이 아낀 돈을 넘기면 그 금액으로 계산한 줄이 보이게 내려간다.
@@ -421,10 +421,12 @@ struct DashboardView: View {
                     }
                 }
             }
-            .navigationDestination(isPresented: $showingSellSignals) { SellSignalsView() }
+            .navigationDestination(isPresented: $showingSellSignals) {
+                SellSignalsView().toolbar(.visible, for: .navigationBar)
+            }
             .background(Theme.bg.ignoresSafeArea())
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
+            // 제목이 없는 빈 바가 자리만 차지했다 — 다른 탭처럼 걷어 내용이 같은 높이에서 시작한다.
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showingAddAsset) {
                 AssetEditor(asset: nil, nextSortOrder: 0)
             }
@@ -760,7 +762,7 @@ struct DashboardView: View {
             .buttonStyle(.plain)
         } else {
             VStack(spacing: 10) {
-                NavigationLink { GoalSettingsView() } label: { fireHeroContent }
+                NavigationLink { GoalSettingsView().toolbar(.visible, for: .navigationBar) } label: { fireHeroContent }
                     .buttonStyle(.plain)
                 fireStatTiles
             }
@@ -1460,6 +1462,7 @@ struct ProjectionDetailView: View {
         .background(Theme.bg.ignoresSafeArea())
         .navigationTitle("예상 근거")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
     }
 
     private func assumptionRow(_ title: String, _ value: String, tint: Color = Theme.textPrimary) -> some View {
@@ -1538,6 +1541,7 @@ struct WhatIfView: View {
             .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("만약에")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.visible, for: .navigationBar)
             .keyboardDismissable()
         }
     }

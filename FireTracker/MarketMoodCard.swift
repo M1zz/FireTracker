@@ -130,7 +130,7 @@ struct MarketMoodCard: View {
                     .frame(maxWidth: .infinity, minHeight: 120)
             }
             // VIX 하나보다 넓게 — 여러 지표를 합친 0~100 공포·탐욕 지수로.
-            NavigationLink { FearGreedView() } label: {
+            NavigationLink { FearGreedView().toolbar(.visible, for: .navigationBar) } label: {
                 HStack {
                     Text("공포·탐욕 지수 보기")
                         .font(.body.weight(.semibold))

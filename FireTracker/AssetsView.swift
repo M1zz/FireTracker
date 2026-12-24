@@ -206,7 +206,6 @@ struct AssetsView: View {
             if !compositionEntries.isEmpty {
                 Section {
                     compositionCard
-                        .padding(.top, 8)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
@@ -274,7 +273,12 @@ struct AssetsView: View {
         .scrollIndicators(.hidden)
         // 제목 바가 없으니 목록 위 기본 여백을 줄여 버튼 줄을 다른 탭과 같은 높이에 둔다.
         .contentMargins(.top, 0, for: .scrollContent)
+        // 카드 옆 여백과 카드 사이 간격을 다른 탭(옆 12 · 사이 20)과 같게.
+        .contentMargins(.horizontal, Theme.gutter, for: .scrollContent)
+        // 버튼 줄이 기본 줄 높이만큼 부풀어 위아래로 뜨지 않게.
+        .environment(\.defaultMinListRowHeight, 0)
         #if !os(macOS)
+        .listSectionSpacing(20)
         .environment(\.editMode, $editMode)
         #endif
     }

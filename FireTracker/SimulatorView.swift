@@ -19,15 +19,16 @@ struct SimulatorView: View {
     @Query private var settingsList: [FireSettings]
     // 마지막으로 보던 계산 모드를 저장해 다시 와도 그대로.
     @AppStorage("sim.mode") private var mode: SimMode = .lifecycle
-    // 계산 탭에 넣어 둔 계산기 — 질문으로 고른 것만 칩으로 보인다(CalcQuestionsView).
-    @AppStorage(CalcShelf.key) private var shelfRaw = ""
     @EnvironmentObject private var pro: LeeoStore
     @State private var paywallFeature: ProFeature?
-    @State private var showQuestions = false
+    // 탭은 질문 목록으로 시작하고, 질문을 누르면 그 답을 내는 계산기가 열린다.
+    // 스토어 스크린샷은 계산기를 찍는다(`-shotSheet calclist` 면 질문 목록).
+    @State private var path: [CalcRoute] = ShotMode.isOn && ShotMode.sheet != "calclist" ? [.calc(.lifecycle)] : []
 
-    private var shelf: [SimMode] { CalcShelf.modes(shelfRaw) }
-    // 저장된 모드가 칩에서 빠졌으면 첫 칩을 연다. 칩이 없으면 nil — 질문부터.
-    private var current: SimMode? { shelf.contains(mode) ? mode : shelf.first }
+    enum CalcRoute: Hashable {
+        case calc(SimMode)
+        case saved
+    }
 
     private var settings: FireSettings { settingsList.first ?? FireSettings() }
     private var totalNet: Double { assets.reduce(0) { $0 + $1.netValue } }
@@ -108,60 +109,92 @@ struct SimulatorView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            // 들어가면 차트가 화면을 꽉 채우고, 글자가 커서 넘치면 그때만 스크롤한다.
-            // (스크롤 없이 두면 넘친 만큼 위의 칩과 아래 패널이 바·탭바 밑으로 숨는다.)
-            GeometryReader { viewport in
-                ScrollView {
-                    VStack(spacing: 12) {
-                        if let current {
-                            modeChips(current)
-                            section(current)
-                        } else {
-                            HStack { Spacer(); savedLink }
-                            CalcQuestionList(shelfRaw: $shelfRaw, onAdd: select)
-                        }
+        NavigationStack(path: $path) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .center) {
+                        Text("무엇이 궁금하세요?")
+                            .font(.system(.title2, design: .rounded, weight: .bold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        savedLink
                     }
-                    .padding(.horizontal, Theme.gutter)
-                    .padding(.vertical, 8)
-                    .frame(minHeight: viewport.size.height, alignment: .top)
+                    ForEach(SimMode.available) { m in questionRow(m) }
                 }
-                .scrollIndicators(.hidden)
-                .scrollBounceBehavior(.basedOnSize)
-                .keyboardDismissable()
+                .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
             }
+            .scrollIndicators(.hidden)
             .background(Theme.bg.ignoresSafeArea())
-            // 제목은 탭 이름과 같아 자리만 차지한다 — 바를 걷고 저장 목록은 칩 줄 끝에 둔다.
+            // 제목은 탭 이름과 같아 자리만 차지한다 — 바를 걷고 저장 목록은 제목 줄 끝에 둔다.
             .toolbar(.hidden, for: .navigationBar)
-            .proPaywall($paywallFeature)
-            .onAppear {
-                // 처음 한 번 — 이미 써 본 사람은 전부, 새로 온 사람은 비운 채로 굳힌다.
-                if UserDefaults.standard.object(forKey: CalcShelf.key) == nil { shelfRaw = CalcShelf.initial }
-            }
-            .sheet(isPresented: $showQuestions) {
-                SimSheet(title: String(localized: "궁금한 것 고르기")) {
-                    // 시트 제목이 같은 말을 하므로 본문 큰 제목은 두지 않는다.
-                    CalcQuestionList(shelfRaw: $shelfRaw, showsTitle: false) { m in
-                        select(m)
-                        showQuestions = false
-                    }
+            .navigationDestination(for: CalcRoute.self) { route in
+                switch route {
+                case .calc(let m): calculator(m)
+                case .saved:
+                    // 불러오면 저장해 둔 계산기가 열린다.
+                    SavedCalcsView(onRestore: { path = [.calc(savedMode)] })
+                        .toolbar(.visible, for: .navigationBar)
                 }
             }
+            .proPaywall($paywallFeature)
         }
     }
 
+    // 질문이 먼저, 계산기 이름은 그 아래 — 무엇을 알고 싶을 때 누르는지가 보이게.
+    private func questionRow(_ m: SimMode) -> some View {
+        NavigationLink(value: CalcRoute.calc(m)) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(m.question)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 4) {
+                        if lockedFeature(m) != nil {
+                            Image(systemName: "lock.fill").accessibilityLabel("Plus")
+                        }
+                        Text(m.title)
+                    }
+                    .font(.body)
+                    .foregroundStyle(Theme.accentText)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.forward")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.textSecond)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
+        }
+        .buttonStyle(.plain)
+    }
+
+    // 계산기 한 장 — 차트가 화면을 꽉 채우고, 글자가 커서 넘치면 그때만 스크롤한다.
+    private func calculator(_ m: SimMode) -> some View {
+        GeometryReader { viewport in
+            ScrollView {
+                section(m)
+                    .padding(.horizontal, Theme.gutter)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: viewport.size.height, alignment: .top)
+            }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .keyboardDismissable()
+        }
+        .background(Theme.bg.ignoresSafeArea())
+        .navigationTitle(m.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .onAppear { select(m) }
+    }
+
     private var savedLink: some View {
-        NavigationLink {
-            // 불러오면 저장해 둔 모드가 펼쳐진 채로 돌아온다(칩에 없었으면 넣는다).
-            SavedCalcsView(onRestore: {
-                let m = savedMode
-                if !shelf.contains(m) { shelfRaw = CalcShelf.adding(m, to: shelfRaw) }
-                mode = m
-            })
-            .toolbar(.visible, for: .navigationBar)
-        } label: {
+        NavigationLink(value: CalcRoute.saved) {
             Image(systemName: "bookmark")
-                .font(.subheadline.weight(.bold))
+                .font(.body.weight(.bold))
                 .frame(width: 36, height: 36)
                 .background(Theme.surfaceHigh, in: Circle())
                 .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
@@ -201,55 +234,6 @@ struct SimulatorView: View {
                         case .ruler: RulerSimSection()
                         }
                     }
-    }
-
-    // 세그먼트로는 '생애주기' 같은 라벨이 잘린다 → 가로 스크롤 칩. 끝의 [+] 로 질문을 다시 연다.
-    private func modeChips(_ current: SimMode) -> some View {
-        HStack(spacing: 8) {
-            chipScroller(current)
-            savedLink
-        }
-    }
-
-    private func chipScroller(_ current: SimMode) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(shelf) { m in
-                    Button {
-                        select(m)
-                    } label: {
-                        HStack(spacing: 4) {
-                            if lockedFeature(m) != nil {
-                                Image(systemName: "lock.fill")
-                            }
-                            Text(m.title)
-                        }
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .background(current == m ? Theme.accent : Theme.surfaceHigh)
-                            .foregroundStyle(current == m ? Color.black : Theme.textSecond)
-                            .clipShape(Capsule())
-                            .overlay(Capsule().stroke(Theme.hairline, lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                }
-                Button {
-                    showQuestions = true
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.subheadline.weight(.bold))
-                        .frame(width: 36, height: 36)
-                        .background(Theme.surfaceHigh, in: Circle())
-                        .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
-                        .foregroundStyle(Theme.textPrimary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("궁금한 것 고르기")
-            }
-            .padding(.vertical, 2)
-        }
-        .animation(.easeInOut(duration: 0.2), value: current)
     }
 
     /// 불러오기가 UserDefaults에 적어 둔 모드를 읽어 온다.

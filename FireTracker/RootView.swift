@@ -585,8 +585,6 @@ enum ShotMode {
         if demoActive { try? DemoData.disable(context: context) }
         if let code = UserDefaults.standard.string(forKey: "shotCurrency") { Currency.current = Currency.named(code) }
         try? DemoData.enable(context: context)
-        // 계산 탭 스크린샷은 질문 목록이 아니라 계산기를 찍는다.
-        UserDefaults.standard.set(SimMode.allCases.map(\.metricKey).joined(separator: ","), forKey: CalcShelf.key)
         AppRouter.shared.selectedTab = UserDefaults.standard.integer(forKey: "shotTab")
         if sheet == "sell" { AppRouter.shared.showSellSignals = true }
     }

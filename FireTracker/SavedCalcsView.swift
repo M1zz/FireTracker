@@ -298,8 +298,8 @@ struct SavedCalcsView: View {
         guard let calc = restoring else { return }
         calc.restoreIntoCalculator()
         restoring = nil
-        onRestore?()
-        dismiss()
+        // 부른 쪽이 갈 곳을 정하면 거기로, 아니면 그냥 닫는다.
+        if let onRestore { onRestore() } else { dismiss() }
     }
 
     private func delete(at offsets: IndexSet) {

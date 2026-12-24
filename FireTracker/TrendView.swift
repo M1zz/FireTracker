@@ -97,7 +97,9 @@ struct TrendView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    // 1) 남은 길 — 목표까지 얼마나 왔고 얼마를 더 모아야 하나.
+                    // 0) 말로 먼저 — 얼마나 가까워졌나 · 어떻게 가고 있나 · 더 필요한 것 · 힘쓸 곳.
+                    JourneyBriefCard()
+                    // 1) 남은 길 — 기간별 목표를 그래프로.
                     JourneyGoalsSection()
                     // 석 달 단위로 돌아보기 — 퇴사 날짜가 실제로 움직였나.
                     QuarterlyReportEntry()

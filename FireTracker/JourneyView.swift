@@ -41,7 +41,6 @@ struct JourneyGoalsSection: View {
     var body: some View {
         if settings.monthsToRetire != nil {
             milestoneGoalsCard
-            requiredSavingsCard
         } else {
             goalPrompt
         }
@@ -88,16 +87,7 @@ struct JourneyGoalsSection: View {
         assets.reduce(0) { $0 + $1.effectiveMonthlyIncome }
     }
     private var fireNumber: Double { settings.fireNumber }
-    private var goalRemaining: Double { max(0, fireNumber - netWorth) }
     private var monthsLeftInYear: Int { FireEngine.monthsLeftInYear(asOf: Date()) }
-    /// 지금 읽을 월 저축 — 최근 기록이 있으면 그것, 없으면 계획값.
-    private var monthlySavingsNow: Double {
-        if let s = latest, s.monthlyIncome > 0 || s.monthlyExpense > 0 || s.monthlyNetSavings > 0 {
-            return s.monthlySavings
-        }
-        return settings.plannedMonthlySavings
-    }
-
     // "지난 기록"의 정체 — 비교 대상 스냅샷의 날짜.
     private func recordDateText(_ date: Date) -> String {
         let f = DateFormatter()
@@ -372,51 +362,6 @@ struct JourneyGoalsSection: View {
         .cardStyle()
     }
 
-    // 목표(FIRE 자산)까지 은퇴 시점에 도달하려면 하루/주/월 얼마를 모아야 하는지.
-    @ViewBuilder
-    private var requiredSavingsCard: some View {
-        if let months = settings.monthsToRetire, months > 0, fireNumber > 0, goalRemaining > 0 {
-            let monthly = goalRemaining / Double(months)
-            let weekly = monthly * 12 / 52
-            let daily = monthly * 12 / 365
-            VStack(alignment: .leading, spacing: 12) {
-                Text("목표까지 필요 저축")
-                    .font(.headline)
-                    .foregroundStyle(Theme.textPrimary)
-                // 첫 화면의 '지금 속도면 …' 과 다른 기간이다 — 내가 정한 나이까지 남은 시간임을 밝힌다.
-                Text("내가 정한 \(settings.targetRetireAge)세까지 \(Fmt.years(Double(months) / 12)) · 더 모을 돈 \(Fmt.money(goalRemaining))")
-                    .font(.caption2)
-                    .foregroundStyle(Theme.textSecond)
-                HStack(spacing: 0) {
-                    paceStat(String(localized: "하루"), daily)
-                    paceStat(String(localized: "주"), weekly)
-                    paceStat(String(localized: "월"), monthly)
-                }
-                if monthlySavingsNow > 0 {
-                    let ratio = monthlySavingsNow / monthly
-                    Text(ratio >= 1
-                         ? "지금 월 저축 \(Fmt.money(monthlySavingsNow)) — 목표 페이스를 넘었어요 🎉"
-                         : "지금 월 저축 \(Fmt.money(monthlySavingsNow)) · 목표 페이스의 \(Fmt.percent(ratio, fraction: 0))")
-                        .font(.caption2)
-                        .foregroundStyle(ratio >= 1 ? Theme.positive : Theme.textSecond)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .cardStyle()
-        }
-    }
-
-    private func paceStat(_ label: String, _ value: Double) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(.caption2).foregroundStyle(Theme.textSecond)
-            Text(Fmt.money(value))
-                .font(.system(.subheadline, design: .rounded).weight(.bold))
-                .foregroundStyle(Theme.accentText)
-                .lineLimit(1).minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
     // "3개월"·"2년 4개월"·"오늘" 같은 남은 기간 텍스트.
     private func horizonRemainText(_ months: Int) -> String {
         if months <= 0 { return String(localized: "이번 달") }
@@ -424,5 +369,189 @@ struct JourneyGoalsSection: View {
         if y > 0 && mo > 0 { return String(localized: "\(y)년 \(mo)개월 뒤") }
         if y > 0 { return String(localized: "\(y)년 뒤") }
         return String(localized: "\(mo)개월 뒤")
+    }
+}
+
+// MARK: - 여정 요약
+//
+// 여정 탭 맨 위 — 그래프를 읽지 않아도 알 수 있게 네 가지를 말로 답한다.
+// 얼마나 가까워졌나 · 어떻게 가고 있나 · 더 필요한 것 · 힘쓸 곳.
+// 숫자는 첫 화면의 퇴사 날짜와 같은 셈(`FireOutlook`: 기대 수익률로 불어나는 자산 + 월 저축)을 쓴다.
+
+struct JourneyBriefCard: View {
+    @Query private var settingsList: [FireSettings]
+    @Query(sort: \Asset.sortOrder) private var assets: [Asset]
+    @Query(sort: \NetWorthSnapshot.date) private var snapshots: [NetWorthSnapshot]
+
+    private var settings: FireSettings { settingsList.first ?? FireSettings() }
+    private var netWorth: Double {
+        assets.isEmpty ? (snapshots.last?.netWorth ?? 0) : assets.reduce(0) { $0 + $1.netValue }
+    }
+    private var outlook: FireOutlook { FireOutlook(netWorth: netWorth, settings: settings) }
+    private var remaining: Double { max(0, settings.fireNumber - netWorth) }
+
+    var body: some View {
+        if settings.goalConfigured, settings.fireNumber > 0 {
+            VStack(alignment: .leading, spacing: 18) {
+                closeness
+                Divider().overlay(Theme.hairline)
+                part("figure.walk", String(localized: "어떻게 가고 있나요"), paceLines)
+                if let need = needLines {
+                    part("plus.circle", String(localized: "더 필요한 것"), need)
+                }
+                part("flame", String(localized: "힘쓸 곳"), effortLines)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
+        }
+    }
+
+    // MARK: 얼마나 가까워졌나
+
+    private var closeness: some View {
+        let p = outlook.progress
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("얼마나 가까워졌나요")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.textSecond)
+            Text(remaining <= 0 ? String(localized: "목표에 닿았어요")
+                                : String(localized: "목표의 \(Fmt.percent(min(p, 1), fraction: 0))까지 왔어요"))
+                .font(.system(.title2, design: .rounded, weight: .bold))
+                .foregroundStyle(Theme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            GoalBar(progress: p)
+            if remaining > 0 {
+                AdaptiveRow {
+                    Text("남은 금액").foregroundStyle(Theme.textSecond)
+                } trailing: {
+                    Text(Fmt.money(remaining))
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                .font(.body)
+            }
+        }
+    }
+
+    // MARK: 어떻게 가고 있나
+
+    private var paceLines: [Line] {
+        var out: [Line] = []
+        let o = outlook
+        if remaining > 0, let years = o.years {
+            out.append(Line(o.ageAtFire.map { String(localized: "지금 속도면 \(Fmt.years(years)) 뒤 · \($0)세") }
+                            ?? String(localized: "지금 속도면 \(Fmt.years(years)) 뒤")))
+            let target = settings.targetRetireAge
+            if target > 0, let at = o.ageAtFire {
+                if at < target {
+                    out.append(Line(String(localized: "목표 \(target)세보다 \(target - at)년 빨라요"), tint: Theme.positive))
+                } else if at > target {
+                    out.append(Line(String(localized: "목표 \(target)세보다 \(at - target)년 늦어요"), tint: Theme.negative))
+                } else {
+                    out.append(Line(String(localized: "목표 \(target)세에 딱 맞아요"), tint: Theme.positive))
+                }
+            }
+        }
+        // 기록이 말하는 흐름 — 최근 석 달 안의 가장 오래된 기록에서 지금까지.
+        let since = Date().addingTimeInterval(-92 * 86_400)
+        if let base = snapshots.first(where: { $0.date >= since }),
+           let days = Calendar.gregorian.dateComponents([.day], from: base.date, to: Date()).day, days >= 7 {
+            let change = netWorth - base.netWorth
+            if change >= 0 {
+                out.append(Line(String(localized: "최근 \(days)일 동안 \(Fmt.money(change)) 늘었어요"), tint: Theme.positive))
+            } else {
+                out.append(Line(String(localized: "최근 \(days)일 동안 \(Fmt.money(-change)) 줄었어요"), tint: Theme.negative))
+            }
+        } else if snapshots.count < 2 {
+            out.append(Line(String(localized: "기록 2개부터 늘었는지 줄었는지 알 수 있어요")))
+        }
+        return out
+    }
+
+    // MARK: 더 필요한 것
+
+    /// 목표 나이에 맞추려면 매달 모아야 하는 돈. 자산이 기대 수익률로 불어나는 몫을 뺀 나머지.
+    /// 목표 나이가 없거나 이미 닿았으면 nil.
+    private var requiredMonthly: Double? {
+        guard remaining > 0, let months = settings.monthsToRetire, months > 0 else { return nil }
+        let r = settings.expectedAnnualReturn / 12
+        let n = Double(months)
+        let growth = pow(1 + r, n)
+        let gap = settings.fireNumber - netWorth * growth
+        if gap <= 0 { return 0 }
+        return r > 0 ? gap * r / (growth - 1) : gap / n
+    }
+
+    private var needLines: [Line]? {
+        guard let need = requiredMonthly else { return nil }
+        let target = settings.targetRetireAge
+        if need <= 0 {
+            return [Line(String(localized: "더 모으지 않아도 \(target)세 전에 닿아요"), tint: Theme.positive)]
+        }
+        var out = [Line(String(localized: "\(target)세에 그만두려면 매달 \(Fmt.money(need))"))]
+        if outlook.monthlySavings > 0 {
+            out.append(Line(String(localized: "지금은 매달 \(Fmt.money(outlook.monthlySavings)) 모으는 중"),
+                            tint: outlook.monthlySavings >= need ? Theme.positive : Theme.textSecond))
+        }
+        return out
+    }
+
+    // MARK: 힘쓸 곳
+
+    private var effortLines: [Line] {
+        var out: [Line] = []
+        let saving = outlook.monthlySavings
+        if saving <= 0 {
+            out.append(Line(String(localized: "월 저축을 넣으면 훨씬 정확해져요")))
+        } else if let need = requiredMonthly, need > saving {
+            out.append(Line(String(localized: "월 저축을 \(Fmt.money(need - saving)) 늘리면 \(settings.targetRetireAge)세에 맞출 수 있어요")))
+        }
+        let debt = assets.filter(\.isDebt).reduce(0) { $0 + abs($1.netValue) }
+        let gross = netWorth + debt
+        if gross > 0, debt / gross >= 0.4 {
+            out.append(Line(String(localized: "빚이 총자산의 \(Fmt.percent(debt / gross, fraction: 0))예요. 줄이면 그만큼 빨라져요")))
+        }
+        if let last = snapshots.last,
+           let days = Calendar.gregorian.dateComponents([.day], from: last.date, to: Date()).day, days >= 30 {
+            out.append(Line(String(localized: "마지막 기록이 \(days)일 전이에요. 한 번 남기면 흐름이 보여요")))
+        }
+        if out.isEmpty {
+            out.append(Line(String(localized: "지금처럼만 가면 돼요"), tint: Theme.positive))
+        }
+        return out
+    }
+
+    // MARK: 모양
+
+    private struct Line: Identifiable {
+        let id = UUID()
+        let text: String
+        var tint: Color = Theme.textPrimary
+        init(_ text: String, tint: Color = Theme.textPrimary) { self.text = text; self.tint = tint }
+    }
+
+    @ViewBuilder
+    private func part(_ symbol: String, _ title: String, _ lines: [Line]) -> some View {
+        if !lines.isEmpty {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.accentText)
+                    .frame(width: 26)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.textSecond)
+                    ForEach(lines) { line in
+                        Text(line.text)
+                            .font(.body)
+                            .foregroundStyle(line.tint)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            .accessibilityElement(children: .combine)
+        }
     }
 }

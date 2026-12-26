@@ -69,7 +69,7 @@ extension FireTrackerSpec {
         .init(id: "whatsnew", status: .planned,
               title: NSLocalizedString("업데이트 소식", comment: "Roadmap item: what's new"),
               detail: NSLocalizedString("업데이트 뒤 처음 열 때 무엇이 새로 생겼는지 알려 줘요.", comment: "Roadmap item detail: what's new")),
-        .init(id: "shortcuts", status: .planned,
+        .init(id: "shortcuts", status: .shipped("1.2.3"),
               title: NSLocalizedString("Siri와 단축어", comment: "Roadmap item: Siri and Shortcuts"),
               detail: NSLocalizedString("Siri에게 물으면 퇴사까지 남은 기간을 바로 알려 줘요.", comment: "Roadmap item detail: Siri and Shortcuts")),
         .init(id: "siri-ai", status: .planned,

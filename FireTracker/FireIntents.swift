@@ -235,13 +235,14 @@ struct FireTrackerShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: FireCountdownIntent(),
-            phrases: ["How long until I can quit in \(.applicationName)", "\(.applicationName) countdown"],
+            phrases: ["When can I quit my job in \(.applicationName)", "How long until I can quit in \(.applicationName)", "\(.applicationName) countdown"],
             shortTitle: "FIRE Countdown",
             systemImageName: "flame"
         )
         AppShortcut(
             intent: UpdateAssetAmountIntent(),
             phrases: [
+                "Update one of my assets in \(.applicationName)",
                 "Update \(\.$asset) in \(.applicationName)",
                 "Change an asset amount in \(.applicationName)"
             ],
@@ -251,6 +252,7 @@ struct FireTrackerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: NetWorthIntent(),
             phrases: [
+                "How much am I worth in \(.applicationName)",
                 "What’s my net worth in \(.applicationName)",
                 "\(.applicationName) net worth"
             ],

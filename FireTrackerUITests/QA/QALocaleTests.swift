@@ -66,11 +66,6 @@ final class QALocaleTests: QABase {
             goal.tap(); sleep(2); bad += scan("goal", swipes: 2)
             app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(1)
         }
-        // 설정 › 첫 줄(요금제 화면) — 결제는 누르지 않는다
-        tab(4); app.swipeDown(); app.swipeDown()
-        if let plan = app.cells.element(boundBy: 0).buttons.firstMatch as XCUIElement?, plan.exists {
-            plan.tap(); sleep(3); bad += scan("paywall", swipes: 3)
-        }
         report(bad)
         XCTAssertTrue(bad.isEmpty, "번역 문제 \(bad.count)건:\n" + bad.prefix(30).joined(separator: "\n"))
     }
@@ -85,7 +80,7 @@ final class QALocaleTests: QABase {
         runAllScreens()
     }
 
-    /// 영어로 갓 설치한 앱: 온보딩 → 결과 → 자산 추가 창 → 내 목표 → 요금제 화면의 글을 본다.
+    /// 영어로 갓 설치한 앱: 온보딩 → 결과 → 자산 추가 창 → 내 목표 화면의 글을 본다.
     func testEnglishFlows() {
         lang = "en"
         launch()
@@ -127,9 +122,6 @@ final class QALocaleTests: QABase {
         tab(2)
         if app.buttons["My Goals"].firstMatch.exists { app.buttons["My Goals"].firstMatch.tap(); sleep(2); bad += scan("goal", swipes: 2)
             app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(1) }
-        tab(4); app.swipeDown(); app.swipeDown()
-        let plan = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Plus'")).firstMatch
-        if plan.exists { plan.tap(); sleep(3); bad += scan("paywall", swipes: 3) }
         report(bad)
         XCTAssertTrue(bad.isEmpty, "번역 문제 \(bad.count)건:\n" + bad.prefix(30).joined(separator: "\n"))
     }

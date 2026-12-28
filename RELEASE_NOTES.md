@@ -1,5 +1,132 @@
 # 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어, ko)
+
+잠긴 기능이 무엇을 해 주는지 먼저 알려 드려요
+계산 저장이 꽉 차면 이어 쓰는 방법을 알려 드려요
+
+### App Store (영어, en)
+
+Locked features now say what they unlock
+Saved list full? See how to keep going
+
+### App Store (영어(영국), en-GB)
+
+Locked features now say what they unlock
+Saved list full? See how to keep going
+
+### App Store (일본어, ja)
+
+ロック中の機能で何ができるかを先に表示します
+保存がいっぱいのとき、続ける方法をお知らせします
+
+### App Store (중국어 간체, zh-Hans)
+
+锁定的功能会先告诉你它能做什么
+计算存满时，会提示如何继续保存
+
+### App Store (중국어 번체, zh-Hant)
+
+鎖定的功能會先告訴你它能做什麼
+計算存滿時，會提示如何繼續儲存
+
+### App Store (스페인어, es)
+
+Las funciones bloqueadas explican su uso
+Con la lista llena, verás cómo seguir
+
+### App Store (독일어, de)
+
+Gesperrte Funktionen zeigen ihren Nutzen
+Liste voll? Du siehst, wie es weitergeht
+
+### App Store (프랑스어, fr)
+
+Les fonctions verrouillées s’expliquent
+Liste pleine ? Voyez comment continuer
+
+### App Store (이탈리아어, it)
+
+Le funzioni bloccate spiegano cosa fanno
+Lista piena? Ti diciamo come continuare
+
+### App Store (포르투갈어(브라질), pt-BR)
+
+Recursos bloqueados mostram o que fazem
+Lista cheia? Veja como continuar
+
+### App Store (러시아어, ru)
+
+Закрытые функции объясняют, что они дают
+Список полон? Подскажем, как продолжить
+
+### App Store (태국어, th)
+
+ฟีเจอร์ที่ล็อกจะบอกก่อนว่าช่วยอะไรได้
+รายการเต็มแล้ว เราบอกวิธีใช้ต่อ
+
+### App Store (베트남어, vi)
+
+Tính năng bị khóa nay nói rõ giúp gì
+Danh sách đầy? Xem cách dùng tiếp
+
+### App Store (체코어, cs)
+
+Zamčené funkce řeknou, co vám přinesou
+Plný seznam? Ukážeme, jak pokračovat
+
+### App Store (덴마크어, da)
+
+Låste funktioner viser, hvad de kan
+Fuld liste? Se, hvordan du kommer videre
+
+### App Store (그리스어, el)
+
+Κάθε κλειδωμένη λειτουργία λέει τι κάνει
+Γεμάτη λίστα; Δείτε πώς συνεχίζετε
+
+### App Store (핀란드어, fi)
+
+Lukitut toiminnot kertovat hyötynsä
+Lista täynnä? Näet, miten jatkaa
+
+### App Store (인도네시아어, id)
+
+Fitur terkunci kini menjelaskan gunanya
+Daftar penuh? Lihat cara melanjutkan
+
+### App Store (노르웨이어, nb)
+
+Låste funksjoner viser hva de gir deg
+Full liste? Se hvordan du går videre
+
+### App Store (네덜란드어, nl)
+
+Vergrendelde functies tonen wat ze doen
+Lijst vol? Je ziet hoe je verdergaat
+
+### App Store (폴란드어, pl)
+
+Zablokowane funkcje mówią, co dają
+Pełna lista? Podpowiemy, jak dalej
+
+### App Store (스웨덴어, sv)
+
+Låsta funktioner visar vad de ger dig
+Full lista? Se hur du går vidare
+
+### App Store (튀르키예어, tr)
+
+Kilitli özellikler ne sağladığını söyler
+Liste dolunca nasıl devam edilir, görün
+
+### App Store (아랍어, ar)
+
+الميزات المقفلة توضّح الآن ما تقدّمه لك
+القائمة ممتلئة؟ نريك كيف تواصل
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어, ko)

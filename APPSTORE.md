@@ -44,7 +44,7 @@ https://m1zz.github.io/FireTracker/
 기간별 목표와 지나온 기록을 그래프 한 장에서 보고, 목표까지 하루, 한 주, 한 달에 얼마를 모아야 하는지 알려 줍니다. 자산이 바뀌면 그 주의 기록이 자동으로 남습니다.
 
 여섯 가지 계산기
-생애주기 자산 추이, 대출 상환, 예금과 적금, 투자, 월급의 구매력, 돈을 시간으로 바꿔 보는 계산기를 담았습니다. 계산한 조건은 이름을 붙여 저장해 두고 언제든 다시 불러와 이어서 바꿔 볼 수 있습니다.
+생애주기 자산 추이, 대출 상환, 예금과 적금, 투자, 월급의 구매력, 돈을 시간으로 바꿔 보는 계산기를 담았습니다. 계산한 조건은 이름을 붙여 저장해 두고 언제든 다시 불러와 이어서 바꿔 볼 수 있습니다. 투자, 월급의 구매력, 돈을 시간으로 바꿔 보는 계산기는 Plus에서 열리고, 계산 저장은 3개까지 무료입니다.
 
 내 목표는 내가 정한다
 원하는 월 지출, 안전 인출률, 예상 수익률을 넣으면 FIRE 목표 금액이 자동으로 계산됩니다.
@@ -105,7 +105,7 @@ Journey
 See goals by period and your past records on a single chart, along with how much to save per day, week or month to reach your goal. When your assets change, that week's record is saved automatically.
 
 Six calculators
-Lifecycle asset curve, loan repayment, savings and deposits, investing, the buying power of your salary, and a calculator that turns money into hours. Name and save the settings you used, then reload them any time to keep adjusting.
+Lifecycle asset curve, loan repayment, savings and deposits, investing, the buying power of your salary, and a calculator that turns money into hours. Name and save the settings you used, then reload them any time to keep adjusting. The investing, salary buying power and money-into-hours calculators open with Plus, and you can save up to 3 calculations for free.
 
 Your goal, your rules
 Enter your monthly spending, safe withdrawal rate and expected return, and your FIRE target is calculated automatically.
@@ -166,7 +166,7 @@ Journey
 See goals by period and your past records on a single chart, along with how much to put aside per day, week or month to reach your goal. When your assets change, that week's record is saved automatically.
 
 Six calculators
-Lifecycle asset curve, loan repayment, savings and deposits, investing, the buying power of your salary, and a calculator that turns money into hours. Name and save the settings you used, then reload them at any time to keep adjusting.
+Lifecycle asset curve, loan repayment, savings and deposits, investing, the buying power of your salary, and a calculator that turns money into hours. Name and save the settings you used, then reload them at any time to keep adjusting. The investing, salary buying power and money-into-hours calculators open with Plus, and you can save up to 3 calculations for free.
 
 Your goal, your rules
 Enter your monthly spending, safe withdrawal rate and expected return, and your FIRE target is calculated automatically.
@@ -227,7 +227,7 @@ Toesagakは、資産を記録すると、経済的自立（FIRE）の目標ま�
 期間別の目標とこれまでの記録を1つのグラフで見られ、目標まで1日・1週間・1か月にいくら貯めればよいかを教えてくれます。資産が変わると、その週の記録が自動で残ります。
 
 6つの計算機
-ライフサイクルの資産推移、ローン返済、預金と積立、投資、給料の購買力、お金を時間に換える計算機を搭載。計算した条件には名前を付けて保存でき、いつでも呼び出して続きから変えられます。
+ライフサイクルの資産推移、ローン返済、預金と積立、投資、給料の購買力、お金を時間に換える計算機を搭載。計算した条件には名前を付けて保存でき、いつでも呼び出して続きから変えられます。投資、給料の購買力、お金を時間に換える計算機はPlusで使えます。計算の保存は3件まで無料です。
 
 目標は自分で決める
 希望する月の支出、安全取り崩し率、期待リターンを入れると、FIRE目標金額が自動で計算されます。
@@ -288,7 +288,7 @@ Toesagak是一款退休计算器：记录资产后，会显示距离财务自由
 在一张图里查看分期目标和过往记录，并告诉你为达成目标，每天、每周、每月需要攒多少。资产发生变化时，当周的记录会自动保存。
 
 六款计算器
-包含生命周期资产走势、贷款还款、存款与定投、投资、月薪购买力，以及把钱换算成时间的计算器。计算过的条件可以命名保存，随时调出并接着修改。
+包含生命周期资产走势、贷款还款、存款与定投、投资、月薪购买力，以及把钱换算成时间的计算器。计算过的条件可以命名保存，随时调出并接着修改。投资、月薪购买力和把钱换算成时间的计算器需要 Plus，计算可免费保存 3 个。
 
 我的目标我来定
 填入想要的月支出、安全提取率和预期收益率，FIRE目标金额就会自动算出。
@@ -349,7 +349,7 @@ Toesagak是一款退休計算器：記錄資產後，會顯示距離財務自由
 在一張圖裡檢視分期目標和過往記錄，並告訴你為達成目標，每天、每週、每月需要攢多少。資產發生變化時，當週的記錄會自動儲存。
 
 六款計算器
-包含生命週期資產走勢、貸款還款、存款與定投、投資、月薪購買力，以及把錢換算成時間的計算器。計算過的條件可以命名儲存，隨時調出並接著修改。
+包含生命週期資產走勢、貸款還款、存款與定投、投資、月薪購買力，以及把錢換算成時間的計算器。計算過的條件可以命名儲存，隨時調出並接著修改。投資、月薪購買力和把錢換算成時間的計算器需要 Plus，計算可免費儲存 3 個。
 
 我的目標我來定
 填入想要的月支出、安全提取率和預期報酬率，FIRE目標金額就會自動算出。
@@ -410,7 +410,7 @@ Trayecto
 Consulta en un solo gráfico los objetivos por periodo y tus registros anteriores, y cuánto debes ahorrar al día, a la semana o al mes para llegar a tu objetivo. Cuando tus activos cambian, el registro de esa semana se guarda automáticamente.
 
 Seis calculadoras
-Evolución del patrimonio a lo largo de la vida, amortización de préstamos, depósitos y ahorro, inversión, poder adquisitivo del sueldo y una calculadora que convierte dinero en horas. Pon nombre a las condiciones que calculaste, guárdalas y vuelve a cargarlas cuando quieras para seguir ajustándolas.
+Evolución del patrimonio a lo largo de la vida, amortización de préstamos, depósitos y ahorro, inversión, poder adquisitivo del sueldo y una calculadora que convierte dinero en horas. Pon nombre a las condiciones que calculaste, guárdalas y vuelve a cargarlas cuando quieras para seguir ajustándolas. Las calculadoras de inversión, poder adquisitivo del sueldo y dinero en horas se abren con Plus, y puedes guardar hasta 3 cálculos gratis.
 
 Tu objetivo lo fijas tú
 Introduce el gasto mensual deseado, la tasa de retirada segura y la rentabilidad esperada, y el objetivo FIRE se calcula automáticamente.
@@ -471,7 +471,7 @@ Weg
 Ziele nach Zeitraum und bisherige Einträge in einem Diagramm, dazu wie viel du pro Tag, Woche oder Monat sparen musst, um dein Ziel zu erreichen. Ändert sich dein Vermögen, wird der Eintrag der Woche automatisch gespeichert.
 
 Sechs Rechner
-Vermögensverlauf über das Leben, Kredittilgung, Einlagen und Sparpläne, Geldanlage, Kaufkraft deines Gehalts und ein Rechner, der Geld in Stunden umrechnet. Benenne und speichere deine Berechnungen und lade sie jederzeit wieder, um weiterzuprobieren.
+Vermögensverlauf über das Leben, Kredittilgung, Einlagen und Sparpläne, Geldanlage, Kaufkraft deines Gehalts und ein Rechner, der Geld in Stunden umrechnet. Benenne und speichere deine Berechnungen und lade sie jederzeit wieder, um weiterzuprobieren. Die Rechner für Geldanlage, Kaufkraft des Gehalts und Geld in Stunden gehören zu Plus, bis zu 3 Berechnungen speicherst du kostenlos.
 
 Dein Ziel bestimmst du
 Gib deine gewünschten Monatsausgaben, die sichere Entnahmerate und die erwartete Rendite ein, und dein FIRE-Zielbetrag wird automatisch berechnet.
@@ -532,7 +532,7 @@ Parcours
 Voyez sur un seul graphique les objectifs par période et vos enregistrements passés, ainsi que ce qu’il faut épargner par jour, semaine ou mois pour atteindre votre objectif. Quand vos actifs changent, l’enregistrement de la semaine est créé automatiquement.
 
 Six calculateurs
-Évolution du patrimoine sur la vie, remboursement de prêt, dépôts et épargne, investissement, pouvoir d’achat du salaire, et un calculateur qui convertit l’argent en heures. Nommez et enregistrez vos conditions, puis rechargez-les à tout moment pour continuer à les ajuster.
+Évolution du patrimoine sur la vie, remboursement de prêt, dépôts et épargne, investissement, pouvoir d’achat du salaire, et un calculateur qui convertit l’argent en heures. Nommez et enregistrez vos conditions, puis rechargez-les à tout moment pour continuer à les ajuster. Les calculateurs d’investissement, de pouvoir d’achat du salaire et d’argent en heures s’ouvrent avec Plus, et vous pouvez enregistrer 3 calculs gratuitement.
 
 Votre objectif, vos règles
 Saisissez la dépense mensuelle souhaitée, le taux de retrait sûr et le rendement attendu : l’objectif FIRE est calculé automatiquement.
@@ -593,7 +593,7 @@ Percorso
 Gli obiettivi per periodo e le registrazioni passate in un solo grafico, con quanto mettere da parte al giorno, a settimana o al mese per arrivare all’obiettivo. Quando il patrimonio cambia, la registrazione della settimana si salva da sola.
 
 Sei calcolatori
-Andamento del patrimonio nel ciclo di vita, rimborso dei prestiti, depositi e risparmio, investimento, potere d’acquisto dello stipendio e un calcolatore che trasforma i soldi in ore. Dai un nome alle condizioni calcolate, salvale e ricaricale quando vuoi per continuare a modificarle.
+Andamento del patrimonio nel ciclo di vita, rimborso dei prestiti, depositi e risparmio, investimento, potere d’acquisto dello stipendio e un calcolatore che trasforma i soldi in ore. Dai un nome alle condizioni calcolate, salvale e ricaricale quando vuoi per continuare a modificarle. I calcolatori di investimento, potere d’acquisto dello stipendio e soldi in ore si aprono con Plus, e puoi salvare gratis fino a 3 calcoli.
 
 L’obiettivo lo decidi tu
 Inserisci la spesa mensile desiderata, il tasso di prelievo sicuro e il rendimento atteso e l’obiettivo FIRE si calcola da solo.
@@ -654,7 +654,7 @@ Jornada
 Veja num só gráfico as metas por período e seus registros anteriores, e quanto poupar por dia, semana ou mês para chegar à meta. Quando seus ativos mudam, o registro da semana é salvo automaticamente.
 
 Seis calculadoras
-Evolução do patrimônio ao longo da vida, pagamento de empréstimos, depósitos e poupança, investimento, poder de compra do salário e uma calculadora que transforma dinheiro em horas. Dê nome às condições calculadas, salve e recarregue quando quiser para continuar ajustando.
+Evolução do patrimônio ao longo da vida, pagamento de empréstimos, depósitos e poupança, investimento, poder de compra do salário e uma calculadora que transforma dinheiro em horas. Dê nome às condições calculadas, salve e recarregue quando quiser para continuar ajustando. As calculadoras de investimento, poder de compra do salário e dinheiro em horas abrem com o Plus, e você salva até 3 cálculos de graça.
 
 Você define a sua meta
 Informe o gasto mensal desejado, a taxa de retirada segura e o retorno esperado, e a meta FIRE é calculada automaticamente.
@@ -715,7 +715,7 @@ Toesagak — калькулятор выхода на пенсию: по зап�
 Цели по периодам и прошлые записи на одном графике, а также сколько откладывать в день, неделю или месяц, чтобы прийти к цели. При изменении активов запись за неделю сохраняется автоматически.
 
 Шесть калькуляторов
-Динамика капитала по жизненному циклу, погашение кредита, вклады и накопления, инвестиции, покупательная способность зарплаты и калькулятор, переводящий деньги в часы. Давайте рассчитанным условиям имена, сохраняйте и загружайте в любой момент, чтобы продолжить подбор.
+Динамика капитала по жизненному циклу, погашение кредита, вклады и накопления, инвестиции, покупательная способность зарплаты и калькулятор, переводящий деньги в часы. Давайте рассчитанным условиям имена, сохраняйте и загружайте в любой момент, чтобы продолжить подбор. Калькуляторы инвестиций, покупательной способности зарплаты и перевода денег в часы открываются с Plus, а бесплатно можно сохранить до 3 расчётов.
 
 Цель задаёте вы
 Укажите желаемые месячные расходы, безопасную ставку изъятия и ожидаемую доходность — цель FIRE посчитается автоматически.
@@ -776,7 +776,7 @@ Toesagak เป็นเครื่องคิดเลขเกษียณ �
 ดูเป้าหมายตามช่วงเวลาและบันทึกที่ผ่านมาในกราฟเดียว พร้อมบอกว่าต้องออมวันละ สัปดาห์ละ หรือเดือนละเท่าไรจึงจะถึงเป้า เมื่อสินทรัพย์เปลี่ยน บันทึกของสัปดาห์นั้นจะถูกเก็บอัตโนมัติ
 
 เครื่องคิดเลขหกแบบ
-เส้นสินทรัพย์ตลอดชีวิต การผ่อนเงินกู้ เงินฝากและเงินออม การลงทุน อำนาจซื้อของเงินเดือน และเครื่องคิดเลขที่แปลงเงินเป็นชั่วโมง ตั้งชื่อและบันทึกเงื่อนไขที่คำนวณ แล้วเรียกกลับมาปรับต่อได้ทุกเมื่อ
+เส้นสินทรัพย์ตลอดชีวิต การผ่อนเงินกู้ เงินฝากและเงินออม การลงทุน อำนาจซื้อของเงินเดือน และเครื่องคิดเลขที่แปลงเงินเป็นชั่วโมง ตั้งชื่อและบันทึกเงื่อนไขที่คำนวณ แล้วเรียกกลับมาปรับต่อได้ทุกเมื่อ เครื่องคิดเลขการลงทุน อำนาจซื้อของเงินเดือน และการแปลงเงินเป็นชั่วโมงเปิดใช้ได้ใน Plus และบันทึกการคำนวณได้ฟรี 3 รายการ
 
 เป้าหมายคุณกำหนดเอง
 ใส่รายจ่ายรายเดือนที่ต้องการ อัตราถอนที่ปลอดภัย และผลตอบแทนที่คาด เป้าหมาย FIRE จะคำนวณให้อัตโนมัติ
@@ -837,7 +837,7 @@ Hành trình
 Xem mục tiêu theo kỳ và các bản ghi trước đó trên một biểu đồ, cùng số tiền cần tiết kiệm mỗi ngày, tuần, tháng để đạt mục tiêu. Khi tài sản thay đổi, bản ghi của tuần đó tự được lưu.
 
 Sáu máy tính
-Diễn biến tài sản theo vòng đời, trả nợ vay, tiền gửi và tiết kiệm, đầu tư, sức mua của lương và máy tính đổi tiền thành giờ. Đặt tên và lưu các điều kiện đã tính, rồi tải lại bất cứ lúc nào để chỉnh tiếp.
+Diễn biến tài sản theo vòng đời, trả nợ vay, tiền gửi và tiết kiệm, đầu tư, sức mua của lương và máy tính đổi tiền thành giờ. Đặt tên và lưu các điều kiện đã tính, rồi tải lại bất cứ lúc nào để chỉnh tiếp. Các máy tính đầu tư, sức mua của lương và đổi tiền thành giờ mở với Plus, và bạn lưu miễn phí được 3 phép tính.
 
 Mục tiêu do bạn đặt
 Nhập chi tiêu hằng tháng mong muốn, tỷ lệ rút an toàn và lợi suất kỳ vọng, mục tiêu FIRE sẽ được tính tự động.
@@ -898,7 +898,7 @@ Cesta
 Cíle podle období a dosavadní záznamy na jednom grafu a také kolik odložit za den, týden nebo měsíc, abyste cíle dosáhli. Když se majetek změní, záznam daného týdne se uloží sám.
 
 Šest kalkulaček
-Vývoj majetku během života, splácení úvěru, vklady a spoření, investice, kupní síla mzdy a kalkulačka, která přepočítá peníze na hodiny. Zadané podmínky pojmenujte, uložte a kdykoli znovu načtěte a upravujte dál.
+Vývoj majetku během života, splácení úvěru, vklady a spoření, investice, kupní síla mzdy a kalkulačka, která přepočítá peníze na hodiny. Zadané podmínky pojmenujte, uložte a kdykoli znovu načtěte a upravujte dál. Kalkulačky investic, kupní síly mzdy a přepočtu peněz na hodiny se otevírají s Plus, zdarma uložíte až 3 výpočty.
 
 Cíl si určujete sami
 Zadejte požadované měsíční výdaje, bezpečnou míru čerpání a očekávaný výnos a cíl FIRE se spočítá automaticky.
@@ -959,7 +959,7 @@ Rejse
 Se mål pr. periode og dine tidligere registreringer i ét diagram og hvor meget, du skal spare op pr. dag, uge eller måned for at nå målet. Når dine aktiver ændrer sig, gemmes ugens registrering automatisk.
 
 Seks beregnere
-Formueudvikling gennem livet, lånebetaling, indskud og opsparing, investering, lønnens købekraft og en beregner, der omsætter penge til timer. Navngiv og gem de betingelser, du har regnet på, og indlæs dem igen, når du vil justere videre.
+Formueudvikling gennem livet, lånebetaling, indskud og opsparing, investering, lønnens købekraft og en beregner, der omsætter penge til timer. Navngiv og gem de betingelser, du har regnet på, og indlæs dem igen, når du vil justere videre. Beregnerne til investering, lønnens købekraft og penge til timer åbnes med Plus, og du kan gemme op til 3 beregninger gratis.
 
 Du bestemmer målet
 Indtast dit ønskede månedlige forbrug, den sikre udtrækningsrate og det forventede afkast, så beregnes dit FIRE-mål automatisk.
@@ -1020,7 +1020,7 @@ Toesagak: Υπολογιστής FIRE
 Δείτε τους στόχους ανά περίοδο και τις παλιές καταγραφές σε ένα γράφημα, καθώς και πόσα να βάζετε στην άκρη τη μέρα, την εβδομάδα ή τον μήνα για να φτάσετε στον στόχο. Όταν αλλάζουν τα περιουσιακά σας στοιχεία, η καταγραφή της εβδομάδας αποθηκεύεται αυτόματα.
 
 Έξι υπολογιστές
-Πορεία περιουσίας σε όλη τη ζωή, αποπληρωμή δανείου, καταθέσεις και αποταμίευση, επένδυση, αγοραστική δύναμη του μισθού και ένας υπολογιστής που μετατρέπει τα χρήματα σε ώρες. Δώστε όνομα και αποθηκεύστε τις συνθήκες που υπολογίσατε και φορτώστε τις ξανά όποτε θέλετε για να τις προσαρμόσετε.
+Πορεία περιουσίας σε όλη τη ζωή, αποπληρωμή δανείου, καταθέσεις και αποταμίευση, επένδυση, αγοραστική δύναμη του μισθού και ένας υπολογιστής που μετατρέπει τα χρήματα σε ώρες. Δώστε όνομα και αποθηκεύστε τις συνθήκες που υπολογίσατε και φορτώστε τις ξανά όποτε θέλετε για να τις προσαρμόσετε. Οι υπολογιστές για την επένδυση, την αγοραστική δύναμη του μισθού και τα χρήματα σε ώρες ανοίγουν με το Plus, ενώ δωρεάν αποθηκεύετε έως 3 υπολογισμούς.
 
 Τον στόχο τον ορίζετε εσείς
 Βάλτε τα μηνιαία έξοδα που θέλετε, τον ασφαλή ρυθμό ανάληψης και την αναμενόμενη απόδοση και ο στόχος FIRE υπολογίζεται αυτόματα.
@@ -1081,7 +1081,7 @@ Matka
 Jaksokohtaiset tavoitteet ja aiemmat merkinnät yhdessä kaaviossa sekä se, kuinka paljon sinun tulee säästää päivässä, viikossa tai kuukaudessa tavoitteeseen pääsemiseksi. Kun varasi muuttuvat, viikon merkintä tallentuu automaattisesti.
 
 Kuusi laskuria
-Varallisuuden kehitys elämänkaaren yli, lainanmaksu, talletukset ja säästäminen, sijoittaminen, palkan ostovoima sekä laskuri, joka muuntaa rahan tunneiksi. Nimeä ja tallenna laskemasi ehdot ja lataa ne uudelleen milloin tahansa jatkaaksesi säätämistä.
+Varallisuuden kehitys elämänkaaren yli, lainanmaksu, talletukset ja säästäminen, sijoittaminen, palkan ostovoima sekä laskuri, joka muuntaa rahan tunneiksi. Nimeä ja tallenna laskemasi ehdot ja lataa ne uudelleen milloin tahansa jatkaaksesi säätämistä. Sijoittamisen, palkan ostovoiman ja rahan tunneiksi muuntavat laskurit avautuvat Plusilla, ja ilmaiseksi voit tallentaa 3 laskelmaa.
 
 Tavoitteen päätät itse
 Syötä haluamasi kuukausimenot, turvallinen nostoaste ja odotettu tuotto, niin FIRE-tavoite lasketaan automaattisesti.
@@ -1142,7 +1142,7 @@ Perjalanan
 Lihat target per periode dan catatan sebelumnya dalam satu grafik, serta berapa yang harus ditabung per hari, minggu, atau bulan untuk mencapai target. Saat aset berubah, catatan minggu itu tersimpan otomatis.
 
 Enam kalkulator
-Tren aset sepanjang hidup, pelunasan pinjaman, deposito dan tabungan, investasi, daya beli gaji, dan kalkulator yang mengubah uang menjadi jam. Beri nama dan simpan kondisi yang sudah dihitung, lalu muat kembali kapan saja untuk terus disesuaikan.
+Tren aset sepanjang hidup, pelunasan pinjaman, deposito dan tabungan, investasi, daya beli gaji, dan kalkulator yang mengubah uang menjadi jam. Beri nama dan simpan kondisi yang sudah dihitung, lalu muat kembali kapan saja untuk terus disesuaikan. Kalkulator investasi, daya beli gaji, dan uang menjadi jam terbuka dengan Plus, dan Anda bisa menyimpan hingga 3 hitungan secara gratis.
 
 Target Anda yang tentukan
 Masukkan pengeluaran bulanan yang diinginkan, laju penarikan aman, dan imbal hasil yang diharapkan, dan target FIRE dihitung otomatis.
@@ -1203,7 +1203,7 @@ Reise
 Se mål per periode og tidligere registreringer i ett diagram, og hvor mye du må spare per dag, uke eller måned for å nå målet. Når eiendelene dine endrer seg, lagres ukens registrering automatisk.
 
 Seks kalkulatorer
-Formuesutvikling gjennom livet, lånebetaling, innskudd og sparing, investering, lønnens kjøpekraft og en kalkulator som gjør penger om til timer. Gi vilkårene du har regnet på et navn, lagre dem og last dem inn igjen når du vil justere videre.
+Formuesutvikling gjennom livet, lånebetaling, innskudd og sparing, investering, lønnens kjøpekraft og en kalkulator som gjør penger om til timer. Gi vilkårene du har regnet på et navn, lagre dem og last dem inn igjen når du vil justere videre. Kalkulatorene for investering, lønnens kjøpekraft og penger til timer åpnes med Plus, og du kan lagre opptil 3 beregninger gratis.
 
 Du bestemmer målet
 Skriv inn ønsket månedlig forbruk, trygt uttak og forventet avkastning, så beregnes FIRE-målet automatisk.
@@ -1264,7 +1264,7 @@ Reis
 Bekijk doelen per periode en je eerdere registraties in één grafiek, plus hoeveel je per dag, week of maand moet sparen om je doel te halen. Wijzigen je bezittingen, dan wordt de registratie van die week automatisch bewaard.
 
 Zes rekenmachines
-Vermogensverloop over de levenscyclus, aflossing van leningen, deposito’s en sparen, beleggen, koopkracht van je salaris en een rekenmachine die geld omzet in uren. Geef de voorwaarden die je berekende een naam, bewaar ze en laad ze op elk moment weer om verder te finetunen.
+Vermogensverloop over de levenscyclus, aflossing van leningen, deposito’s en sparen, beleggen, koopkracht van je salaris en een rekenmachine die geld omzet in uren. Geef de voorwaarden die je berekende een naam, bewaar ze en laad ze op elk moment weer om verder te finetunen. De rekenmachines voor beleggen, koopkracht van je salaris en geld in uren horen bij Plus, en je bewaart gratis tot 3 berekeningen.
 
 Je doel bepaal je zelf
 Voer je gewenste maandelijkse uitgaven, het veilige opnamepercentage en het verwachte rendement in, en je FIRE-doel wordt automatisch berekend.
@@ -1325,7 +1325,7 @@ Droga
 Cele według okresów i dotychczasowe zapisy na jednym wykresie oraz informacja, ile odkładać dziennie, tygodniowo lub miesięcznie, aby osiągnąć cel. Gdy aktywa się zmieniają, zapis z danego tygodnia zapisuje się automatycznie.
 
 Sześć kalkulatorów
-Przebieg majątku w cyklu życia, spłata kredytu, lokaty i oszczędzanie, inwestowanie, siła nabywcza pensji oraz kalkulator zamieniający pieniądze na godziny. Nazwij i zapisz obliczone warunki, a potem wczytuj je ponownie, kiedy zechcesz, i dopracowuj.
+Przebieg majątku w cyklu życia, spłata kredytu, lokaty i oszczędzanie, inwestowanie, siła nabywcza pensji oraz kalkulator zamieniający pieniądze na godziny. Nazwij i zapisz obliczone warunki, a potem wczytuj je ponownie, kiedy zechcesz, i dopracowuj. Kalkulatory inwestowania, siły nabywczej pensji i zamiany pieniędzy na godziny otwiera Plus, a za darmo zapiszesz do 3 obliczeń.
 
 Cel ustalasz ty
 Wpisz pożądane miesięczne wydatki, bezpieczną stopę wypłat i oczekiwany zwrot, a cel FIRE zostanie obliczony automatycznie.
@@ -1386,7 +1386,7 @@ Resa
 Se mål per period och tidigare registreringar i ett enda diagram, och hur mycket du behöver spara per dag, vecka eller månad för att nå målet. När dina tillgångar ändras sparas veckans registrering automatiskt.
 
 Sex räknare
-Förmögenhetsutveckling genom livet, lånebetalning, insättningar och sparande, investering, lönens köpkraft och en räknare som gör om pengar till timmar. Namnge och spara villkoren du räknat på och läs in dem igen när du vill justera vidare.
+Förmögenhetsutveckling genom livet, lånebetalning, insättningar och sparande, investering, lönens köpkraft och en räknare som gör om pengar till timmar. Namnge och spara villkoren du räknat på och läs in dem igen när du vill justera vidare. Räknarna för investering, lönens köpkraft och pengar till timmar öppnas med Plus, och du kan spara upp till 3 beräkningar gratis.
 
 Målet bestämmer du
 Ange önskade månatliga utgifter, säker uttagstakt och förväntad avkastning, så räknas FIRE-målet ut automatiskt.
@@ -1447,7 +1447,7 @@ Yolculuk
 Döneme göre hedefleri ve geçmiş kayıtlarınızı tek grafikte, ayrıca hedefe ulaşmak için günde, haftada veya ayda ne kadar biriktirmeniz gerektiğini görün. Varlıklarınız değiştiğinde o haftanın kaydı otomatik saklanır.
 
 Altı hesaplayıcı
-Yaşam boyu varlık seyri, kredi ödemesi, mevduat ve birikim, yatırım, maaşın satın alma gücü ve parayı saate çeviren bir hesaplayıcı. Hesapladığınız koşullara ad verip kaydedin, istediğiniz zaman yükleyip ayarlamaya devam edin.
+Yaşam boyu varlık seyri, kredi ödemesi, mevduat ve birikim, yatırım, maaşın satın alma gücü ve parayı saate çeviren bir hesaplayıcı. Hesapladığınız koşullara ad verip kaydedin, istediğiniz zaman yükleyip ayarlamaya devam edin. Yatırım, maaşın satın alma gücü ve parayı saate çeviren hesaplayıcılar Plus ile açılır; 3 hesaplamaya kadar ücretsiz kaydedebilirsiniz.
 
 Hedefi siz belirlersiniz
 İstediğiniz aylık harcamayı, güvenli çekim oranını ve beklenen getiriyi girin; FIRE hedef tutarı otomatik hesaplanır.
@@ -1508,7 +1508,7 @@ Toesagak حاسبة تقاعد تحوّل أصولك المسجّلة إلى ن�
 شاهد أهدافك حسب الفترة وسجلاتك السابقة في رسم بياني واحد، مع المبلغ الذي تحتاج إلى ادخاره يوميًا أو أسبوعيًا أو شهريًا لبلوغ هدفك. وعندما تتغيّر أصولك يُحفظ سجل ذلك الأسبوع تلقائيًا.
 
 ست حاسبات
-مسار الأصول عبر مراحل العمر، وسداد القروض، والودائع والادخار، والاستثمار، والقوة الشرائية لراتبك، وحاسبة تحوّل المال إلى ساعات. سمِّ الإعدادات التي استخدمتها واحفظها، ثم استرجعها متى شئت لمواصلة التعديل.
+مسار الأصول عبر مراحل العمر، وسداد القروض، والودائع والادخار، والاستثمار، والقوة الشرائية لراتبك، وحاسبة تحوّل المال إلى ساعات. سمِّ الإعدادات التي استخدمتها واحفظها، ثم استرجعها متى شئت لمواصلة التعديل. حاسبات الاستثمار والقوة الشرائية للراتب وتحويل المال إلى ساعات تُفتح مع Plus، ويمكنك حفظ حتى 3 حسابات مجانًا.
 
 هدفك بقواعدك
 أدخل إنفاقك الشهري المرغوب ومعدل السحب الآمن والعائد المتوقع، فيُحسب مبلغ هدف FIRE تلقائيًا.

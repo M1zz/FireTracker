@@ -79,7 +79,7 @@ struct FireTrackerApp: App {
                 .proMoments()
                 // 할인 기간이면 앱을 연 뒤 한 번 할인 배너를 띄운다. 단추는 요금제를 연다 (LeeoKit).
                 .leeoSaleBanner { showsSalePaywall = true }
-                .sheet(isPresented: $showsSalePaywall) { ProPaywallView(lead: nil).environmentObject(proStore) }
+                .sheet(isPresented: $showsSalePaywall) { ProPaywallView(lead: nil, source: "saleBanner").environmentObject(proStore) }
                 .environmentObject(proStore)
                 #if os(macOS)
                 // 맥의 기본 모양(두 단 폼 · 테두리 단추 · 체크 상자)을 아이폰 · 아이패드와 같은 모양으로.

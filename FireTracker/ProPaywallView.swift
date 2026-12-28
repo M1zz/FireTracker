@@ -15,6 +15,8 @@ import LeeoKit
 struct ProPaywallView: View {
     /// 방금 부딪힌 기능 — 그 기능을 여는 칸을 먼저 고른다. nil 이면 일반 소개.
     let lead: ProFeature?
+    /// 어디서 열렸는가. 잠긴 기능에서 왔으면 그 기능 키, 아니면 여는 쪽이 말한 자리(없으면 설정).
+    private let source: String
 
     @EnvironmentObject private var store: LeeoStore
     @Environment(\.dismiss) private var dismiss
@@ -25,8 +27,9 @@ struct ProPaywallView: View {
     @State private var showsShortTerms = false
     @State private var introEligible = false
 
-    init(lead: ProFeature?) {
+    init(lead: ProFeature?, source: String? = nil) {
         self.lead = lead
+        self.source = source ?? lead?.rawValue ?? "settings"
         _tier = State(initialValue: lead?.tier ?? .plus)
     }
 
@@ -64,6 +67,8 @@ struct ProPaywallView: View {
             }
             .onAppear {
                 if let owned = store.ownedTier, owned >= tier { tier = .pro }
+                // 어느 문턱이 페이월을 열었는지 남긴다(허브 사용 통계).
+                LeeoAnalyticsCenter.track(.paywallShown(reason: source))
             }
             .onChange(of: store.ownedTier) { _, owned in
                 // 다른 기기 구매·가족 공유·복원으로 필요한 칸이 들어오면 바로 닫는다.
@@ -94,6 +99,16 @@ struct ProPaywallView: View {
                 .foregroundStyle(Theme.textSecond)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            if let lead {
+                // 이름만이 아니라 열면 무엇을 얻는지. 저장 한도는 돈을 내지 않고 이어 쓰는 길도 말한다.
+                Text(lead == .unlimitedSaves
+                     ? lead.leeoDetail + "\n" + String(localized: "저장한 계산을 하나 지우면 그 자리에 새로 저장할 수 있어요.")
+                     : lead.leeoDetail)
+                    .font(.body)
+                    .foregroundStyle(Theme.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)

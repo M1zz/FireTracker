@@ -276640,6 +276640,161 @@
           }
         }
       }
+    },
+    "저장한 계산을 하나 지우면 그 자리에 새로 저장할 수 있어요." : {
+      "comment" : "Paywall header, shown when the free limit of saved calculations is reached: deleting one saved calculation frees a slot, so the person can keep going without paying",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أو احذف حسابًا محفوظًا لتفسح مكانًا لحساب جديد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo smažte jeden uložený výpočet a uvolněte místo pro nový."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slet en gemt beregning, så er der plads til en ny."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder lösche eine gespeicherte Berechnung, dann ist Platz für eine neue."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ή διαγράψτε έναν αποθηκευμένο υπολογισμό για να κάνετε χώρο για έναν νέο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete a saved calculation to make room for a new one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete a saved calculation to make room for a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O borra un cálculo guardado para hacer sitio a uno nuevo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai poista yksi tallennettu laskelma, niin uudelle on tilaa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou supprimez un calcul enregistré pour faire de la place à un nouveau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau hapus satu hitungan tersimpan untuk memberi tempat bagi yang baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure elimina un calcolo salvato per fare posto a uno nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した計算を1件削除すれば、その分だけ新しく保存できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장한 계산을 하나 지우면 그 자리에 새로 저장할 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slett en lagret beregning, så blir det plass til en ny."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of verwijder een bewaarde berekening, dan is er plek voor een nieuwe."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albo usuń jedno zapisane obliczenie, a zrobisz miejsce na nowe."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou apague um cálculo salvo para abrir espaço para um novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или удалите один сохранённый расчёт, чтобы освободить место для нового."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller ta bort en sparad beräkning, så finns det plats för en ny."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หรือลบการคำนวณที่บันทึกไว้หนึ่งรายการเพื่อบันทึกรายการใหม่แทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da kayıtlı bir hesaplamayı silip yenisine yer açabilirsiniz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc xóa một phép tính đã lưu để có chỗ cho phép tính mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除一个已保存的计算，就能再保存一个新的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除一個已儲存的計算，就能再儲存一個新的。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

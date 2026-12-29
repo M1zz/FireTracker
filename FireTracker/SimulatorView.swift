@@ -23,7 +23,13 @@ struct SimulatorView: View {
     @State private var paywallFeature: ProFeature?
     // 탭은 질문 목록으로 시작하고, 질문을 누르면 그 답을 내는 계산기가 열린다.
     // 스토어 스크린샷은 계산기를 찍는다(`-shotSheet calclist` 면 질문 목록).
-    @State private var path: [CalcRoute] = ShotMode.isOn && ShotMode.sheet != "calclist" ? [.calc(.lifecycle)] : []
+    @State private var path: [CalcRoute] = initialPath
+    private static var initialPath: [CalcRoute] {
+        #if DEBUG
+        if ShotMode.isOn && ShotMode.sheet != "calclist" { return [.calc(.lifecycle)] }
+        #endif
+        return []
+    }
 
     enum CalcRoute: Hashable {
         case calc(SimMode)

@@ -93,7 +93,8 @@ struct ProPaywallView: View {
                 .foregroundStyle(Theme.textPrimary)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Text(lead.map { String(localized: "\($0.leeoTitle) 기능은 \($0.tier.fullName)에서 열려요.") }
+            Text(lead.map { String(localized: "\($0.leeoTitle), \($0.tier.fullName)에서 열려요.",
+                                         comment: "Paywall subtitle when opened from a locked feature. First %@ = feature name, second %@ = the plan that unlocks it (e.g. 퇴사각 Plus)") }
                  ?? String(localized: "내 퇴사 날짜는 무료로. 더 깊이 파고들 도구를 연 구독이나 평생으로 고르세요."))
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
@@ -254,10 +255,18 @@ struct ProPaywallView: View {
                     .font(.title3)
                     .foregroundStyle(selected ? Theme.accentText : Theme.textSecond)
                     .accessibilityHidden(true)
+                // 설명은 값 옆 좁은 칸이 아니라 줄 온 너비를 쓴다. 옆에 두면 한 글자만 다음 줄로 떨어진다.
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(termTitle(t))
-                        .font(.headline)
-                        .foregroundStyle(Theme.textPrimary)
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(termTitle(t))
+                            .font(.headline)
+                            .foregroundStyle(Theme.textPrimary)
+                        Spacer(minLength: 8)
+                        Text(termPrice(t))
+                            .font(.body.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.textPrimary)
+                    }
                     if let note = termNote(t) {
                         Text(note)
                             .font(.body)
@@ -265,11 +274,6 @@ struct ProPaywallView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                Spacer(minLength: 8)
-                Text(termPrice(t))
-                    .font(.body.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.textPrimary)
             }
             .padding(14)
             .background(selected ? Theme.accentSoft : Theme.surface)

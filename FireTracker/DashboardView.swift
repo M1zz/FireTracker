@@ -422,6 +422,8 @@ struct DashboardView: View {
                     }
                 }
             }
+            // 조명 변화 — 목표 자산을 다 채운 날부터 첫 화면에 따뜻한 빛이 든다.
+            .leeoWarmth(settings.goalConfigured && outlook.progress >= 1)
             .navigationDestination(isPresented: $showingSellSignals) {
                 SellSignalsView().toolbar(.visible, for: .navigationBar)
             }

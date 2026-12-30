@@ -126,6 +126,8 @@ struct AssetsView: View {
                     catalogList
                 }
             }
+            // 피사계 심도 — 편집 · 추가 시트가 뜬 동안 목록이 뒤로 물러난다.
+            .leeoDepth(showingNew || editing != nil || showingCategoryPicker || showingImport || showingBreakdown)
             .background(Theme.bg.ignoresSafeArea())
             // 자산 탭에 들어올 때마다 최신화(15분 쓰로틀로 과도한 호출 방지).
             .task {

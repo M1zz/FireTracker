@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import SwiftData
 
 // History of recorded net-worth snapshots. Records accumulate automatically
@@ -27,6 +28,8 @@ struct SnapshotsView: View {
                     .scrollIndicators(.hidden)
                 }
             }
+            // 피사계 심도 — 기록 하나를 고치는 동안 목록이 뒤로 물러난다.
+            .leeoDepth(editing != nil)
             .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("기록")
             .sheet(item: $editing) { s in

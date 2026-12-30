@@ -62,39 +62,53 @@ struct FireWidgetView: View {
         }
     }
 
+    /// 이름표. 앱 이름이 한 줄에 들어가지 않는 언어에서는 줄이거나 자르지 않고 그림만 둔다.
+    private func nameTag(_ icon: String) -> some View {
+        ViewThatFits(in: .horizontal) {
+            Label("퇴사각", systemImage: icon).lineLimit(1)
+            Image(systemName: icon)
+        }
+        .font(.body.weight(.semibold))
+        .foregroundStyle(accent)
+    }
+
+    /// 퇴사일이 주인공이다. 글자를 줄이지 않고, 긴 날짜는 한 단계씩 작은 글꼴(본문까지)로 바꿔 한 줄에 넣는다.
     private func small(_ s: FireSummary) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("퇴사각", systemImage: "flame.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(accent)
+        let date = s.fireDateText ?? String(localized: "아직 멀어요")
+        return VStack(alignment: .leading, spacing: 6) {
+            nameTag("flame.fill")
             Spacer(minLength: 0)
-            Text(s.fireDateText ?? String(localized: "아직 멀어요"))
-                .font(.system(.title3, design: .rounded, weight: .bold))
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
-            if let age = s.ageAtFire {
-                Text("\(age)세에 그만둘 수 있어요")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+            ViewThatFits(in: .horizontal) {
+                ForEach([Font.TextStyle.title2, .title3, .body], id: \.self) { style in
+                    Text(date)
+                        .font(.system(style, design: .rounded, weight: .bold))
+                        .lineLimit(1)
+                }
+                Text(date)
+                    .font(.system(.body, design: .rounded, weight: .bold))
+                    .fixedSize(horizontal: false, vertical: true)
             }
             ProgressView(value: min(s.progress, 1))
                 .tint(accent)
             Text("목표의 \(percent(s.progress))")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
+        .dynamicTypeSize(.large)
     }
 
     private func rectangular(_ s: FireSummary) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label("퇴사각", systemImage: "flame.fill")
-                .font(.caption2.weight(.semibold))
-            Text(s.fireDateText ?? String(localized: "아직 멀어요"))
+            Label(s.fireDateText ?? String(localized: "아직 멀어요"), systemImage: "flame.fill")
                 .font(.headline)
+                .lineLimit(1)
             Text("목표의 \(percent(s.progress))")
-                .font(.caption2)
+                .font(.body)
+                .lineLimit(1)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dynamicTypeSize(.large)
     }
 
     private func circular(_ s: FireSummary) -> some View {
@@ -107,15 +121,19 @@ struct FireWidgetView: View {
     }
 
     private func placeholderView(locked: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("퇴사각", systemImage: locked ? "lock.fill" : "flame.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(accent)
-            Spacer(minLength: 0)
-            Text(locked ? "앱 잠금 중이라 숫자를 가렸어요" : "앱에서 목표를 정하면 여기에 퇴사일이 떠요")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        let message = Text(locked ? "앱 잠금 중이라 숫자를 가렸어요" : "앱에서 목표를 정하면 여기에 퇴사일이 떠요")
+            .font(.body)
+            .foregroundStyle(.secondary)
+        // 긴 언어에서 안내가 다 들어가지 않으면 이름표를 빼고 안내만 둔다
+        return ViewThatFits(in: .vertical) {
+            VStack(alignment: .leading, spacing: 6) {
+                nameTag(locked ? "lock.fill" : "flame.fill")
+                message.fixedSize(horizontal: false, vertical: true)
+            }
+            message
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .dynamicTypeSize(.large)
     }
 
     /// 위젯은 퇴사각 Pro 에서 열린다. 누르면 앱이 그 페이월을 연다.
@@ -126,23 +144,23 @@ struct FireWidgetView: View {
             Image(systemName: "lock.fill")
                 .widgetURL(ProWidgetLink.url)
         case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 2) {
-                Label("퇴사각", systemImage: "lock.fill")
-                    .font(.caption2.weight(.semibold))
-                Text("Pro로 열기")
-                    .font(.headline)
-            }
+            Label("Pro로 열기", systemImage: "lock.fill")
+                .font(.headline)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            .dynamicTypeSize(.large)
             .widgetURL(ProWidgetLink.url)
         default:
             VStack(alignment: .leading, spacing: 6) {
-                Label("퇴사각", systemImage: "lock.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(accent)
+                nameTag("lock.fill")
                 Spacer(minLength: 0)
                 Text("Pro로 열기")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(accent)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .dynamicTypeSize(.large)
             .widgetURL(ProWidgetLink.url)
         }
     }

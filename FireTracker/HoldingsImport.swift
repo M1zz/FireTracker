@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import LeeoKit
 
 // 캡처 말고 보유 종목을 가져오는 두 갈래 — 증권사에서 내려받은 표(CSV·엑셀 복사)와
 // 한국투자증권 잔고. 둘 다 `ParsedHolding` 을 내고, 맞추기·적용은 ScreenshotImportView 가 한다.
@@ -314,6 +315,7 @@ struct KISImportSheet: View {
     @State private var account = ""
     @State private var loading = false
     @State private var error: String?
+    @State private var failures = 0
 
     private var ready: Bool {
         !appKey.trimmingCharacters(in: .whitespaces).isEmpty
@@ -357,6 +359,7 @@ struct KISImportSheet: View {
                             if loading { ProgressView() } else { Text("잔고 불러오기").bold() }
                             Spacer()
                         }
+                        .leeoShake(trigger: failures)
                     }
                     .disabled(!ready || loading)
                 }
@@ -400,6 +403,7 @@ struct KISImportSheet: View {
             dismiss()
         } catch {
             self.error = error.localizedDescription
+            failures += 1
         }
     }
 }

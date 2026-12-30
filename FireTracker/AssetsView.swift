@@ -287,14 +287,8 @@ struct AssetsView: View {
     private var actionRow: some View {
         HStack(spacing: 8) {
             Button { refreshNow() } label: {
-                Group {
-                    if refresher.isRefreshing {
-                        ProgressView()
-                    } else {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                }
-                .topActionChip()
+                LeeoPhaseIcon(refresher.isRefreshing ? .loading : .idle, idle: "arrow.clockwise")
+                    .topActionChip()
             }
             .disabled(refresher.isRefreshing || assets.isEmpty)
             .accessibilityLabel("시세·배당 새로고침")
@@ -354,6 +348,7 @@ struct AssetsView: View {
             Text(Fmt.money(liquidTotal))
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(Theme.positive)
+                .leeoRolling(liquidTotal)
             Text("지금 바로 현금화해 쓸 수 있는 자산(현금·주식·코인 등)이에요. 실거주 부동산·전세보증금·연금처럼 묶인 돈과 부채는 빠집니다.")
                 .font(.body)
                 .foregroundStyle(Theme.textSecond)
@@ -372,6 +367,7 @@ struct AssetsView: View {
                 HStack(spacing: 4) {
                     Text("순자산 \(Fmt.money(total))")
                         .font(.body)
+                        .leeoRolling(total)
                     Image(systemName: "chevron.forward").font(.caption2)
                     Spacer()
                 }
@@ -550,6 +546,7 @@ struct AssetsView: View {
             Text(value)
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(tint)
+                .leeoRolling(value)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -2463,8 +2460,9 @@ struct AssetEditor: View {
             .buttonStyle(.borderless)
             .disabled(fetching)
             Spacer()
-            if fetching { ProgressView() }
+            LeeoPhaseIcon(fetching ? .loading : .idle)
         }
+        .leeoShake(trigger: fetching, when: failed)
     }
 
     private var historyChart: some View {

@@ -53,7 +53,7 @@ struct InfoPopoverButton: View {
         .accessibilityInputLabels(["설명", "정보"])
         .popover(isPresented: $show) {
             Text(text)
-                .font(.callout)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
                 .multilineTextAlignment(.leading)
                 .lineLimit(nil)
@@ -279,11 +279,11 @@ struct DashboardView: View {
         if let d = delta {
             if d > 0 {
                 out.append(.init(title: String(localized: "자산 추세"),
-                                 detail: String(localized: "지난주보다 +\(Fmt.money(d)) — 늘고 있어요"),
+                                 detail: String(localized: "지난주보다 +\(Fmt.money(d)), 늘고 있어요"),
                                  level: .good, symbol: "arrow.up.right"))
             } else if d < 0 {
                 out.append(.init(title: String(localized: "자산 추세"),
-                                 detail: String(localized: "지난주보다 \(Fmt.money(d)) — 줄고 있어요"),
+                                 detail: String(localized: "지난주보다 \(Fmt.money(d)), 줄고 있어요"),
                                  level: .bad, symbol: "arrow.down.right"))
             } else {
                 out.append(.init(title: String(localized: "자산 추세"),
@@ -323,7 +323,7 @@ struct DashboardView: View {
             let level: SignalLevel = debtRatio < 0.4 ? .good : (debtRatio < 0.7 ? .caution : .bad)
             let tail = debtRatio < 0.4 ? String(localized: "적정 수준") : (debtRatio < 0.7 ? String(localized: "다소 높아요") : String(localized: "부담이 커요"))
             out.append(.init(title: String(localized: "부채 비중"),
-                             detail: String(localized: "총자산의 \(pct) — \(tail)"), level: level, symbol: "creditcard.trianglebadge.exclamationmark"))
+                             detail: String(localized: "총자산의 \(pct), \(tail)"), level: level, symbol: "creditcard.trianglebadge.exclamationmark"))
         }
 
         return out
@@ -464,7 +464,7 @@ struct DashboardView: View {
                         .foregroundStyle(Theme.textPrimary)
                     Text("질문 네 개면 내 퇴사일이 나와요.\n자산은 그다음에 하나씩 적어도 돼요.")
                         .multilineTextAlignment(.center)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
                 .padding(.top, 24)
@@ -473,7 +473,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "flame.fill")
                         Text("내 퇴사일 계산하기")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
@@ -485,7 +485,7 @@ struct DashboardView: View {
 
                 Button { showingAddAsset = true } label: {
                     Text("바로 자산부터 적을래요")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -503,11 +503,11 @@ struct DashboardView: View {
     private func kvRow(_ label: String, _ value: String, color: Color) -> some View {
         AdaptiveRow {
             Text(label)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         } trailing: {
             Text(value)
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(color)
         }
     }
@@ -593,11 +593,11 @@ struct DashboardView: View {
                                 .fill(it.isDebt ? Theme.negative : Theme.positive)
                                 .frame(width: 6, height: 6)
                             Text(it.name)
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundStyle(Theme.textPrimary)
                                 .lineLimit(2)
                             Text(it.isDebt ? "부채" : "자산")
-                                .font(.caption2)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                                 .fixedSize()
                         }
@@ -609,7 +609,7 @@ struct DashboardView: View {
                 }
                 if items.count > 6 {
                     Text("외 \(items.count - 6)개")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -654,10 +654,10 @@ struct DashboardView: View {
     private func changeLegendItem(_ bar: AssetChangeBar) -> some View {
         HStack(spacing: 4) {
             Text(bar.label)
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Text(signedShort(bar.value))
-                .font(.system(.caption2, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(changeBarColor(bar))
         }
     }
@@ -667,11 +667,11 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 6) {
             AdaptiveRow(alignment: .firstTextBaseline) {
                 Text(title)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } trailing: {
                 Text(Fmt.percent(min(progress, 1), fraction: 1))
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(progress >= 1 ? Theme.positive : Theme.accentText)
             }
             GeometryReader { geo in
@@ -683,7 +683,7 @@ struct DashboardView: View {
             }
             .frame(height: 8)
             Text(detail)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -704,7 +704,7 @@ struct DashboardView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     // 무엇과 견준 것인지를 먼저 말한다 — "당겨졌어요"만 보면 언제보다인지 오해한다.
                     Text("순자산 \(signedMoney(net)) · \(recordDateText(last.date)) 기록 대비")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textSecond)
                     Text(changeHeadline)
                         .font(.title2.weight(.bold))
@@ -719,10 +719,10 @@ struct DashboardView: View {
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("아직 비교할 기록이 없어요")
-                        .font(.subheadline.weight(.bold))
+                        .font(.body.weight(.bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("자산은 자동으로 기록돼요. 한 주가 지나면 지난주 대비 변화가 여기 표시됩니다.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -754,13 +754,13 @@ struct DashboardView: View {
                         .font(.title2.weight(.bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("아직 내 목표가 없어요. 은퇴 후 생활비와 매달 모으는 돈만 알려 주면 바로 계산해 드려요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .multilineTextAlignment(.leading)
                     HStack {
                         Image(systemName: "flame.fill")
                         Text("30초 만에 내 퇴사일 보기")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                         Spacer()
                         Image(systemName: "arrow.forward")
                     }
@@ -796,7 +796,7 @@ struct DashboardView: View {
                 Text("내 목표")
                 Image(systemName: "chevron.forward")
             }
-            .font(.caption)
+            .font(.body)
             .foregroundStyle(Theme.accentText)
             .frame(maxWidth: .infinity, alignment: .trailing)
             if let date = o.date {
@@ -806,11 +806,11 @@ struct DashboardView: View {
                     .contentTransition(.numericText())
                 Text(o.ageAtFire.map { "지금 속도면 \(Fmt.years(o.years)) 뒤 · \($0)세" }
                      ?? "지금 속도면 \(Fmt.years(o.years)) 뒤")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.accentText)
                 if let gap = retireGapText(o) {
                     Text(gap)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             } else {
@@ -818,7 +818,7 @@ struct DashboardView: View {
                     .font(.system(.title, design: .rounded, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                 Text("지금 모으는 속도로는 80년 안에 목표에 닿지 않아요. 월 저축을 늘리거나 생활비 목표를 줄여 보세요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -852,7 +852,7 @@ struct DashboardView: View {
                 .foregroundStyle(Theme.textPrimary)
                 .fixedSize()
             Text("남은 금액")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize()
         }
@@ -873,7 +873,7 @@ struct DashboardView: View {
                 .foregroundStyle(Theme.textPrimary)
                 .fixedSize()
             Text("목표 달성")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize()
             GoalBar(progress: o.progress)
@@ -907,7 +907,7 @@ struct DashboardView: View {
                     .foregroundStyle(Theme.textPrimary)
                 if let purpose {
                     Text(purpose)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -980,7 +980,7 @@ struct DashboardView: View {
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.textPrimary)
                 Text("하나만 골라 바꿔 보고, 다음 기록에서 확인하세요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -993,7 +993,7 @@ struct DashboardView: View {
                      effect: leverEffect(yearsIf(expenseDelta: -step)))
             Divider().overlay(Theme.hairline)
             Text("월 저축 \(Fmt.money(outlook.monthlySavings)) · 연 수익 \(Fmt.percent(outlook.annualReturn, fraction: 0)) 가정")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1008,10 +1008,10 @@ struct DashboardView: View {
                 .frame(width: 26)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Text(String(localized: "퇴사일이 ") + effect)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             // 링크 안의 글은 높이를 다 받지 못해 '…'로 잘리곤 한다 — 필요한 만큼 줄을 쓴다.
@@ -1025,7 +1025,7 @@ struct DashboardView: View {
         } label: {
             HStack {
                 Text(showMore ? "접기" : "자세히 보기 · 신호등 · 시장 분위기 · 연말 예상")
-                    .font(.subheadline)
+                    .font(.body)
                 Spacer()
                 Image(systemName: showMore ? "chevron.up" : "chevron.down")
             }
@@ -1067,7 +1067,7 @@ struct DashboardView: View {
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
                     Text(overallHeadline)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(overallSignal.color)
                 }
                 Spacer()
@@ -1089,10 +1089,10 @@ struct DashboardView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(sig.title)
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(.body.weight(.semibold))
                                     .foregroundStyle(Theme.textPrimary)
                                 Text(sig.detail)
-                                    .font(.caption2)
+                                    .font(.body)
                                     .foregroundStyle(Theme.textSecond)
                             }
                             Spacer(minLength: 8)
@@ -1113,7 +1113,7 @@ struct DashboardView: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
-                InfoPopoverButton(text: String(localized: "지금 받고 있는 패시브 인컴이에요(목표 아님) — 자산 탭에 등록한 월세·배당·이자·연금·스테이킹에서 자동으로 합산해요. 주 수입은 월÷4.345로 환산했고, 막대는 은퇴 후 월 생활비를 얼마나 커버하는지 보여줘요. 목표 대비 달성률은 아래 ‘패시브 인컴 목표 달성률’에 있어요."))
+                InfoPopoverButton(text: String(localized: "지금 받고 있는 패시브 인컴이에요(목표 아님). 자산 탭에 등록한 월세·배당·이자·연금·스테이킹에서 자동으로 합산해요. 주 수입은 월÷4.345로 환산했고, 막대는 은퇴 후 월 생활비를 얼마나 커버하는지 보여줘요. 목표 대비 달성률은 아래 ‘패시브 인컴 목표 달성률’에 있어요."))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -1124,23 +1124,23 @@ struct DashboardView: View {
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(Theme.positive)
                     Text("주 \(Fmt.money(weeklyPassiveIncome)) · 연 \(Fmt.money(monthlyPassiveIncome * 12))")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
 
                 if monthlyDebtCost > 0 {
                     AdaptiveRow {
                         Text("부채가 가져가는 돈")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     } trailing: {
                         Text("월 −\(Fmt.money(monthlyDebtCost))")
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .font(.system(.body, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.negative)
                     }
                     let net = monthlyPassiveIncome - monthlyDebtCost
                     Text("월 순현금흐름 \(net >= 0 ? "+" : "−")\(Fmt.money(abs(net))) (수입 − 부채)")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(net >= 0 ? Theme.positive : Theme.negative)
                 }
 
@@ -1157,11 +1157,11 @@ struct DashboardView: View {
                     .frame(height: 10)
                     if incomeShortfall > 0 {
                         Text("은퇴 후 월 생활비 \(Fmt.money(targetMonthlyExpense))의 \(Fmt.percent(incomeCoverage, fraction: 0)) 커버 · 월 \(Fmt.money(incomeShortfall)) 부족")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     } else {
                         Text(String(localized: "은퇴 후 월 생활비 \(Fmt.money(targetMonthlyExpense))을 모두 커버 · 월 \(Fmt.money(incomeSurplus)) 여유 🎉").josa)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.positive)
                     }
                 }
@@ -1171,25 +1171,25 @@ struct DashboardView: View {
                     if monthlyDebtCost > 0 {
                         AdaptiveRow {
                             Text("부채가 가져가는 돈")
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                         } trailing: {
                             Text("월 −\(Fmt.money(monthlyDebtCost))")
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.negative)
                         }
                     }
                     Text("아직 수입이 잡히는 자산이 없어요")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("자산 탭에서 주식의 배당률, 부동산의 월세, 예금의 이자율을 넣으면 여기에 월·주 수입이 표시됩니다.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     Button {
                         AppRouter.shared.selectedTab = AppRouter.Tab.assets
                     } label: {
                         Label("자산 탭으로", systemImage: "arrow.forward.circle")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.accentText)
                     }
                     .buttonStyle(.plain)
@@ -1211,7 +1211,7 @@ struct DashboardView: View {
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
                     Text("지금 전략(실제 수익률) 기준")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
                 Spacer()
@@ -1225,31 +1225,31 @@ struct DashboardView: View {
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(Theme.accentText)
                     Text("월 \(Fmt.money(targetMonthlyIncome)) 패시브 인컴을 만들려면 · 현재 전략 수익률 연 \(Fmt.percent(strategyYield, fraction: 1))")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
 
                 // 커버율 막대는 위 '내 패시브 인컴' 카드가 그린다. 여기서는 모자란 금액만 말한다.
                 if capitalGap > 0 {
                     Text("현재 투자 자본 \(Fmt.money(strategyCapitalBase)) · 약 \(Fmt.money(capitalGap)) 더 필요")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 } else {
                     Text("이미 목표 패시브 인컴을 낼 만큼 자본이 충분해요 🎉")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.positive)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("아직 현재 전략 수익률을 계산할 수 없어요")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("배당·이자·월세 등 수입이 잡혀야 ‘내 전략의 수익률’이 계산돼요. 자산 탭에서 배당률·월세·이자율을 넣어 보세요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     if fireNumber > 0 {
                         Text(String(localized: "참고: 내 목표 기준 필요 자금은 \(Fmt.money(fireNumber))이에요.").josa)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
@@ -1272,7 +1272,7 @@ struct DashboardView: View {
                     Text("근거 보기")
                     Image(systemName: "chevron.forward")
                 }
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.accentText)
             }
             Text(Fmt.money(projectedYearEnd))
@@ -1283,11 +1283,11 @@ struct DashboardView: View {
                 Text(String(localized: "현재 \(Fmt.money(projectionBase)) + (월 저축 \(Fmt.money(plannedSavings))")
                      + (monthlyPassiveIncome > 0 ? String(localized: " + 월 패시브 인컴 \(Fmt.money(monthlyPassiveIncome))") : "")
                      + String(localized: ") × 남은 \(monthsLeftInYear)개월. 자산 가치 상승은 반영하지 않아요."))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else {
                 Text("여정 탭 ‘내 목표’에 월 저축을 넣으면 예정된 수입으로 올해 말 자산을 예측합니다.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -1342,11 +1342,11 @@ struct DashboardView: View {
                 .background(Theme.accentSoft)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
-                Text("만약에 — 빚 갚기 vs 투자하기")
-                    .font(.subheadline.weight(.semibold))
+                Text("만약에: 빚 갚기 vs 투자하기")
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Text("같은 돈으로 빚을 갚을 때 아낄 이자와 투자 기대 수익을 비교")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer(minLength: 4)
@@ -1389,7 +1389,7 @@ struct DeltaChip: View {
             Image(systemName: up ? "arrow.up" : "arrow.down")
                 .font(.system(size: 10, weight: .bold))
             Text(text)
-                .font(.system(.caption, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .monospacedDigit()
         }
         .foregroundStyle(tint)
@@ -1426,7 +1426,7 @@ struct ProjectionDetailView: View {
                 resultRow(String(localized: "올해 말 예상 자산"), projected, tint: Theme.accent, big: true)
             } footer: {
                 Text("예정된 수입만 더한 값입니다. 주식·부동산 등 자산 가치가 오를 거라는 가정은 넣지 않았어요.")
-                    .font(.caption)
+                    .font(.body)
             }
 
             Section("계산 가정") {
@@ -1455,16 +1455,16 @@ struct ProjectionDetailView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         AdaptiveRow {
                             Text(monthName(step.date))
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                         } trailing: {
                             Text(Fmt.money(step.end))
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.accentText)
                         }
                         Text(String(localized: "시작 \(Fmt.short(step.start)) + 저축 \(Fmt.short(step.savings))")
                              + (step.passiveIncome >= 1 ? String(localized: " + 수입 \(Fmt.short(step.passiveIncome))") : ""))
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                     .padding(.vertical, 2)
@@ -1484,7 +1484,7 @@ struct ProjectionDetailView: View {
             Text(title).foregroundStyle(Theme.textSecond)
         } trailing: {
             Text(value)
-                .font(.system(.subheadline, design: .rounded))
+                .font(.system(.body, design: .rounded))
                 .foregroundStyle(tint)
         }
     }
@@ -1582,7 +1582,7 @@ struct WhatIfView: View {
                     noteCard
                 } else {
                     Text("투입할 금액을 입력하면 두 선택의 결과를 비교해드려요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .cardStyle()
@@ -1594,7 +1594,7 @@ struct WhatIfView: View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("투입 금액")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                 HStack(spacing: 6) {
                     TextField("예: 10,000,000", text: $amountText.commaGrouped)
@@ -1610,7 +1610,7 @@ struct WhatIfView: View {
                 .inputBox()
                 if defaultAmount > 0 {
                     Text(String(localized: "현재 총부채 \(Fmt.money(defaultAmount))이 기본값으로 들어가 있어요.").josa)
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -1621,11 +1621,11 @@ struct WhatIfView: View {
             VStack(alignment: .leading, spacing: 6) {
                 AdaptiveRow {
                     Text("기간")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                 } trailing: {
                     Text("\(yearsInt)년")
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .font(.system(.body, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -1644,11 +1644,11 @@ struct WhatIfView: View {
         VStack(alignment: .leading, spacing: 6) {
             AdaptiveRow {
                 Text(title)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text("연 \(Fmt.percent(value.wrappedValue / 100, fraction: 1))")
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(tint)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
@@ -1667,12 +1667,12 @@ struct WhatIfView: View {
                 .font(.title3.weight(.bold))
                 .foregroundStyle(investWins ? Theme.accentText : Theme.positive)
             Text("\(yearsInt)년 후 약 \(Fmt.money(abs(diff))) \(investWins ? String(localized: "더 벌 수 있어요") : String(localized: "더 아낄 수 있어요")).")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
             Text(investWins
                  ? "투자 수익률(\(Fmt.percent(rInvest, fraction: 1)))이 부채 이자율(\(Fmt.percent(rDebt, fraction: 1)))보다 높기 때문이에요. 단, 투자는 손실 위험이 있어요."
                  : "부채 이자율(\(Fmt.percent(rDebt, fraction: 1)))이 투자 수익률(\(Fmt.percent(rInvest, fraction: 1)))보다 높아요. 빚 상환은 위험 없는 확정 이득이에요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1684,11 +1684,11 @@ struct WhatIfView: View {
         VStack(alignment: .leading, spacing: 8) {
             AdaptiveRow {
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text(tag)
-                    .font(.caption2.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(tint)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
@@ -1696,7 +1696,7 @@ struct WhatIfView: View {
                     .clipShape(Capsule())
             }
             Text(subtitle)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Text("+\(Fmt.money(value))")
                 .font(.system(.title3, design: .rounded, weight: .bold))
@@ -1717,10 +1717,10 @@ struct WhatIfView: View {
     private var noteCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("비교 기준", systemImage: "info.circle")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textSecond)
             Text("빚 갚기 = 투입금에 부채 이자율을 \(yearsInt)년 복리로 적용해 ‘안 내도 되는 이자’를 계산해요. 투자하기 = 같은 돈을 투자 수익률로 \(yearsInt)년 복리 운용한 수익이에요. 세금·중도상환수수료·추가 납입은 빼고 단순 비교한 값입니다.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

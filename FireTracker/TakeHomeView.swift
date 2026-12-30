@@ -21,7 +21,7 @@ struct TakeHomeRow: View {
             if !choices.isEmpty {
                 HStack {
                     Text("세금 기준 나라")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                     Spacer(minLength: 8)
                     Picker("세금 기준 나라", selection: Binding(get: { country?.region ?? TakeHome.off }, set: { saved = $0 })) {
@@ -36,7 +36,7 @@ struct TakeHomeRow: View {
             if let country {
                 let net = country.breakdown(gross).net
                 Text("세후 연 \(Fmt.money(net)) · 월 \(Fmt.money(net / 12))")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let caveat = country.caveat { TakeHomeCaveat(caveat: caveat) }
@@ -44,12 +44,12 @@ struct TakeHomeRow: View {
                     TakeHomeBasisView(country: country, gross: gross)
                 } label: {
                     Label("계산 근거", systemImage: "list.bullet.rectangle")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
             } else {
                 Text("세금을 계산하지 않아요. 연봉 칸에 세후 금액을 적어 주세요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -63,7 +63,7 @@ private struct TakeHomeCaveat: View {
 
     var body: some View {
         Label(caveat.text, systemImage: "exclamationmark.circle")
-            .font(.caption.weight(.medium))
+            .font(.body.weight(.medium))
             .foregroundStyle(Color("OrangeText"))
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -81,7 +81,7 @@ struct TakeHomeBasisView: View {
             VStack(alignment: .leading, spacing: 20) {
                 SimInfoCard(title: String(localized: "\(country.name) · \(country.year) 기준")) {
                     Text("독신 · 부양가족 없음 · 일반 근로자 · 표준 공제만 넣어 계산했어요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                     if let caveat = country.caveat { TakeHomeCaveat(caveat: caveat) }
@@ -103,7 +103,7 @@ struct TakeHomeBasisView: View {
                     ForEach(country.basis) { group in
                         VStack(alignment: .leading, spacing: 6) {
                             Text(group.title)
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                             ForEach(group.rows) { r in
                                 row(r.name, r.value, tint: Theme.textSecond)
@@ -117,7 +117,7 @@ struct TakeHomeBasisView: View {
                     SimInfoCard(title: String(localized: "넣지 않은 것")) {
                         ForEach(country.excluded, id: \.self) { item in
                             Label(item.text, systemImage: "minus")
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -129,7 +129,7 @@ struct TakeHomeBasisView: View {
                         if let url = URL(string: s.url) {
                             Link(destination: url) {
                                 Label(s.title, systemImage: "arrow.up.forward.square")
-                                    .font(.subheadline)
+                                    .font(.body)
                                     .foregroundStyle(Theme.accentText)
                                     .multilineTextAlignment(.leading)
                             }
@@ -139,7 +139,7 @@ struct TakeHomeBasisView: View {
 
                 Button { showFeedback = true } label: {
                     Label("숫자가 맞지 않나요? 알려 주세요", systemImage: "exclamationmark.bubble")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .cardStyle()
@@ -163,12 +163,12 @@ struct TakeHomeBasisView: View {
     private func row(_ label: String, _ value: String, tint: Color = Theme.textPrimary, bold: Bool = false) -> some View {
         AdaptiveRow {
             Text(label)
-                .font(.subheadline.weight(bold ? .semibold : .regular))
+                .font(.body.weight(bold ? .semibold : .regular))
                 .foregroundStyle(tint)
                 .fixedSize(horizontal: false, vertical: true)
         } trailing: {
             Text(value)
-                .font(.system(.subheadline, design: .rounded).weight(bold ? .bold : .regular))
+                .font(.system(.body, design: .rounded).weight(bold ? .bold : .regular))
                 .foregroundStyle(tint)
         }
     }

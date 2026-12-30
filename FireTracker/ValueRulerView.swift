@@ -325,20 +325,20 @@ struct RulerSimSection: View {
                 ProgressView().controlSize(.mini)
                 Text("금 · 달러 · 주가지수 시세를 불러오는 중이에요.")
             }
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(Theme.textSecond)
         } else if list.contains(where: { $0.rel == nil }) && !prices.isComplete {
             Button {
                 Task { await prices.refresh() }
             } label: {
                 Label("일부 잣대의 시세가 없어요. 다시 불러오기", systemImage: "arrow.clockwise")
-                    .font(.caption2.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.accentText)
             }
             .buttonStyle(.plain)
         } else if list.contains(where: { $0.rel == nil }) {
             Text("이 해에는 자료가 없는 잣대가 있어요. 금 · 달러 · S&P500은 2003년부터 볼 수 있어요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         } else {
             HStack(spacing: 12) {
@@ -356,7 +356,7 @@ struct RulerSimSection: View {
                 .foregroundStyle(Theme.textSecond)
             Text("자산의 그때 값과 지금 값을 넣으면\n물가 · 금 · 달러 · 주가지수보다 더 올랐는지 보여 줘요.")
                 .multilineTextAlignment(.center)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             HStack(spacing: 8) {
                 capsuleButton(String(localized: "예시로 채워보기")) { fillExample() }
@@ -429,16 +429,16 @@ struct RulerSimSection: View {
                     VStack(alignment: .leading, spacing: 3) {
                         HStack {
                             Text(r.ruler.title)
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                             Spacer()
-                            Text(r.rulerMultiple.map { "×" + Fmt.fixed($0, 2) } ?? "—")
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            Text(r.rulerMultiple.map { "×" + Fmt.fixed($0, 2) } ?? "-")
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                                 .monospacedDigit()
                         }
                         Text(r.ruler.question)
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -447,15 +447,15 @@ struct RulerSimSection: View {
         }
         SimInfoCard(title: String(localized: "읽는 법")) {
             Text("잣대 대비 = (지금 값 + 받은 돈) ÷ 그때 값 ÷ 잣대가 오른 배수")
-                .font(.system(.caption, design: .formula))
+                .font(.system(.body, design: .formula))
                 .foregroundStyle(Theme.accentText)
                 .fixedSize(horizontal: false, vertical: true)
             Text("원화로 두 배가 됐어도 같은 기간 금이 세 배가 됐다면, 그 자산을 팔아 살 수 있는 금은 오히려 줄었어요. 잣대마다 결과가 다르면 자산보다 잣대 쪽이 크게 움직인 거예요. 여러 잣대에서 모두 능가했다면 확실히 잘 오른 자산이에요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
             Text("받은 돈에는 들고 있는 동안 받은 배당 · 월세 · 이자를 더해요. 주가지수는 배당을 뺀 값이라 지수 쪽이 조금 불리해요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -464,7 +464,7 @@ struct RulerSimSection: View {
                         detail: String(localized: "\(Fmt.year(item.year))년부터 · 원화 \(signed((item.multiple ?? 1) - 1))"))
         }
         Text("물가는 한국 소비자물가지수(World Bank), 금 · 달러 · 주가지수는 Yahoo Finance 월별 가격이에요. 지난 해는 그해 평균, 지금은 최근 가격으로 계산하고 모두 원화로 바꿔 비교해요. 올해 물가는 확정 전이라 작년 값을 써요.")
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(Theme.textSecond)
             .frame(maxWidth: .infinity, alignment: .leading)
         simDisclaimer
@@ -474,33 +474,33 @@ struct RulerSimSection: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(item.name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
                 Text(String(localized: "\(Fmt.year(item.year))년부터 · 원화 \(signed((item.multiple ?? 1) - 1))"))
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             ForEach(rows(item)) { r in
                 HStack {
                     Text(r.ruler.title)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     Spacer()
                     if let rel = r.rel {
                         let v = RulerVerdict(rel, band: band)
                         Text(signed(rel - 1))
-                            .font(.system(.caption, design: .rounded).weight(.semibold))
+                            .font(.system(.body, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                             .monospacedDigit()
                         Text(v.label)
-                            .font(.caption2.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
                             .background(v.tint.opacity(0.15), in: Capsule())
                             .foregroundStyle(v.tint)
                     } else {
-                        Text(verbatim: "—").font(.caption).foregroundStyle(Theme.textSecond)
+                        Text(verbatim: "-").font(.body).foregroundStyle(Theme.textSecond)
                     }
                 }
             }
@@ -516,7 +516,7 @@ struct RulerSimSection: View {
     private var listCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("산 해, 그때 값, 지금 값을 적어요. 받은 돈은 들고 있는 동안 받은 배당 · 월세 · 이자의 합계예요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -531,7 +531,7 @@ struct RulerSimSection: View {
                     selectedID = item.id.uuidString
                 } label: {
                     Label("자산 추가", systemImage: "plus.circle.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
                 .buttonStyle(.plain)
@@ -543,14 +543,14 @@ struct RulerSimSection: View {
                         }
                     } label: {
                         Label("내 자산에서 가져오기", systemImage: "square.and.arrow.down")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.accentText)
                     }
                 }
             }
             if !importable.isEmpty {
                 Text("내 자산에서 가져오면 투자 원금이 그때 값, 지금 평가액이 지금 값이 돼요. 여러 번 나눠 샀다면 첫 매수한 해로 잡아요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -564,7 +564,7 @@ struct RulerSimSection: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 TextField("이름", text: item.name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Picker("산 해", selection: item.year) {
                     ForEach((Self.firstYear...Self.thisYear).reversed(), id: \.self) {
@@ -597,15 +597,15 @@ struct RulerSimSection: View {
         )
         return HStack {
             Text(label)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             TextField("0", text: text.commaGrouped)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.trailing)
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .accessibilityLabel(label)
             Text(Fmt.unit)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -649,10 +649,10 @@ struct RulerSimSection: View {
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Text(value)
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -665,13 +665,13 @@ struct RulerSimSection: View {
             Circle().fill(color).frame(width: 7, height: 7)
             Text(text).foregroundStyle(Theme.textSecond)
         }
-        .font(.caption2)
+        .font(.body)
     }
 
     private func capsuleButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Theme.surfaceHigh)

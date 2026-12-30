@@ -336,7 +336,7 @@ struct KISImportSheet: View {
                             Link("KIS Developers 열기", destination: url)
                         }
                     }
-                    .font(.footnote)
+                    .font(.body)
                 }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

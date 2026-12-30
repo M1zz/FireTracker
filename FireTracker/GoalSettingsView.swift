@@ -94,7 +94,7 @@ struct GoalSettingsView: View {
             let target = annualExp / max(swr, 0.0001)
             AdaptiveRow {
                 Text("FIRE 목표 금액")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text(Fmt.money(target))
@@ -112,7 +112,7 @@ struct GoalSettingsView: View {
             if let cur = Int(currentAge), let ret = Int(retireAge), ret > cur {
                 AdaptiveRow {
                     Text("은퇴까지")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                 } trailing: {
                     Text("\(ret - cur)년")
@@ -123,8 +123,8 @@ struct GoalSettingsView: View {
         } header: {
             Text("FIRE 목표")
         } footer: {
-            Text("은퇴 후 월 생활비는 일을 그만둔 뒤 매달 쓰고 싶은 돈이에요.\n안전 인출률은 모은 돈에서 해마다 꺼내 써도 원금이 오래 버티는 비율이에요. 흔히 4%를 써요(‘4% 룰’ — 30년 동안 버틴다는 미국 연구에서 나온 값). 낮출수록 안전하지만 목표 금액이 커져요.\n목표 금액 = 한 해 생활비(월×12) ÷ 안전 인출률. 나이를 넣으면 여정 탭에 기간별 목표가 표시돼요.")
-                .font(.caption)
+            Text("은퇴 후 월 생활비는 일을 그만둔 뒤 매달 쓰고 싶은 돈이에요.\n안전 인출률은 모은 돈에서 해마다 꺼내 써도 원금이 오래 버티는 비율이에요. 흔히 4%를 써요(‘4% 룰’, 30년 동안 버틴다는 미국 연구에서 나온 값). 낮출수록 안전하지만 목표 금액이 커져요.\n목표 금액 = 한 해 생활비(월×12) ÷ 안전 인출률. 나이를 넣으면 여정 탭에 기간별 목표가 표시돼요.")
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -134,7 +134,7 @@ struct GoalSettingsView: View {
         Section {
             goalMoneyField(title: String(localized: "월 저축 (수입 − 지출)"), hint: String(localized: "차액만 입력"), text: $netSavingsPlan)
         } header: {
-            Text("올해 말 예측 — 월 저축")
+            Text("올해 말 예측: 월 저축")
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 // 대시보드 퇴사각 카드의 ! 표시가 가리키는 까닭 — 월 저축이 비어 있을 때만.
@@ -144,7 +144,7 @@ struct GoalSettingsView: View {
                         .foregroundStyle(Theme.accentText)
                 }
                 Text("매달 얼마를 모으는지(수입 − 지출)를 직접 넣으면 올해 말 자산을 예측합니다. 수입·지출을 따로 관리하려면 아래에 적으세요. 직접 넣은 월 저축이 우선합니다.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -170,7 +170,7 @@ struct GoalSettingsView: View {
             Text("수입 · 지출 따로 (선택)")
         } footer: {
             Text("세후 월급에서 월 지출을 뺀 값으로 월 저축을 계산해요(위 칸을 비워둔 경우). 기록 저장 시 수입·지출에 자동으로 채워집니다.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -192,7 +192,7 @@ struct GoalSettingsView: View {
             Text("패시브 인컴 목표")
         } footer: {
             Text("은퇴 후 받고 싶은 ‘목표’ 패시브 인컴(배당·월세·이자 등)이에요. 여정 탭 ‘패시브 인컴 목표 달성률’의 기준이 됩니다. 비워두면 ‘은퇴 후 월 생활비’로 자동으로 맞춰요. 지금 실제로 받는 패시브 인컴은 자산 탭에 등록한 배당주·월세 부동산 등에서 자동 합산됩니다.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -249,7 +249,7 @@ private func goalMoneyRow(title: String, placeholder: String,
                           text: Binding<String>) -> some View {
     HStack(spacing: 6) {
         Text(title)
-            .font(.subheadline)
+            .font(.body)
             .foregroundStyle(Theme.textPrimary)
         Spacer()
         TextField(placeholder, text: text.commaGrouped)
@@ -265,7 +265,7 @@ private func goalMoneyRow(title: String, placeholder: String,
 private func goalAgeRow(title: String, text: Binding<String>) -> some View {
     HStack(spacing: 6) {
         Text(title)
-            .font(.subheadline)
+            .font(.body)
             .foregroundStyle(Theme.textPrimary)
         Spacer()
         TextField("0", text: text)
@@ -284,12 +284,12 @@ private func goalMoneyField(title: String, hint: String, text: Binding<String>) 
     VStack(alignment: .leading, spacing: 6) {
         HStack {
             Text(title)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
             if let v = Double(text.wrappedValue), v > 0 {
                 Text("= \(Fmt.money(v))")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -316,11 +316,11 @@ private func goalSliderRow(title: String, value: Binding<Double>,
     VStack(alignment: .leading, spacing: 6) {
         AdaptiveRow {
             Text(title)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
         } trailing: {
             Text(Fmt.percent(value.wrappedValue, fraction: 1))
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.accentText)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)

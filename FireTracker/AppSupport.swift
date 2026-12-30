@@ -476,7 +476,7 @@ enum SellWatch {
             let rise = Fmt.number((((price / a.reentryBasePrice) - 1) * 1000).rounded() / 10)
             body = String(localized: "1차 신호 \(Fmt.money(a.reentryBasePrice))보다 \(rise)% 더 올랐어요(지금 \(Fmt.money(price))). 정해 둔 대로 3분의 1을 더 사 주세요.")
         }
-        notify(a, id: "buy\(n)", title: String(localized: "\(a.name) — 다시 살 때예요(\(n)/3)"), body: body,
+        notify(a, id: "buy\(n)", title: String(localized: "\(a.name): 다시 살 때예요(\(n)/3)"), body: body,
                lockedBody: String(localized: "정해 둔 매수 원칙에 닿았어요. 앱에서 확인해 주세요."))
     }
 
@@ -496,15 +496,15 @@ enum SellWatch {
         if let floor = stopPrice(a), price <= floor, a.stopAlertedPeak != a.peakUnitPrice {
             a.stopAlertedPeak = a.peakUnitPrice
             let avg = a.averagePrice
-            let title = avg <= 0 ? String(localized: "\(a.name) — 지금 팔 때예요")
-                : price >= avg ? String(localized: "\(a.name) — 익절할 때예요")
-                : String(localized: "\(a.name) — 손절할 때예요")
+            let title = avg <= 0 ? String(localized: "\(a.name): 지금 팔 때예요")
+                : price >= avg ? String(localized: "\(a.name): 익절할 때예요")
+                : String(localized: "\(a.name): 손절할 때예요")
             notify(a, id: "stop", title: title,
                    body: String(localized: "고점 \(Fmt.money(a.peakUnitPrice))에서 \(Fmt.trimNumber(a.trailingStopPct))% 넘게 빠졌어요(지금 \(Fmt.money(price))). 정해 둔 원칙대로 팔아 주세요."))
         }
         if a.sellTargetPrice > 0, price >= a.sellTargetPrice, a.targetAlertedFor != a.sellTargetPrice {
             a.targetAlertedFor = a.sellTargetPrice
-            notify(a, id: "target", title: String(localized: "\(a.name) — 목표가에 닿았어요"),
+            notify(a, id: "target", title: String(localized: "\(a.name): 목표가에 닿았어요"),
                    body: String(localized: "살 때 정한 \(Fmt.money(a.sellTargetPrice))에 닿았어요(지금 \(Fmt.money(price))). 팔기로 한 가격이에요."))
         }
     }

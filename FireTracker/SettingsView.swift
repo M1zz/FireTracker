@@ -304,7 +304,7 @@ struct SettingsView: View {
             Toggle(isOn: $amountNumbersOnly) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("금액을 숫자로만 표시")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                     Group {
                         if Currency.current.isKRW {
@@ -313,7 +313,7 @@ struct SettingsView: View {
                             Text(verbatim: Fmt.money(Currency.current.sized(600_000_000)))
                         }
                     }
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -324,7 +324,7 @@ struct SettingsView: View {
                 }
             } label: {
                 Text("통화")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
             }
             .tint(Theme.accentText)
@@ -342,7 +342,7 @@ struct SettingsView: View {
         Section {
             Toggle(isOn: $lockEnabled) {
                 Text("앱 잠금")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
             }
             .tint(Theme.accent)
@@ -350,7 +350,7 @@ struct SettingsView: View {
             Text("보안")
         } footer: {
             Text("켜면 앱을 열거나 다시 돌아올 때마다 \(biometryName)(또는 기기 암호)로 인증해야 자산이 보입니다. 앱을 전환할 때도 화면이 가려져요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -378,10 +378,10 @@ struct SettingsView: View {
             )) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("매달 퇴사각 알림")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                     Text("매달 1일 오전 9시")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -390,7 +390,7 @@ struct SettingsView: View {
             Text("알림")
         } footer: {
             Text("지금 속도면 언제 그만둘 수 있는지 한 달에 한 번 알려 드려요. 앱 잠금을 켜 두면 알림에도 숫자를 보여 주지 않아요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -404,14 +404,14 @@ struct SettingsView: View {
             // 정확한 데이터셋 주소는 바뀔 수 있어 검색 결과로 보낸다.
             Link(destination: URL(string: "https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=%EC%95%84%ED%8C%8C%ED%8A%B8%20%EB%A7%A4%EB%A7%A4%20%EC%8B%A4%EA%B1%B0%EB%9E%98%EA%B0%80")!) {
                 Label("공공데이터포털에서 ‘아파트 매매 실거래가’ 신청하기", systemImage: "arrow.up.right.square")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.accentText)
             }
         } header: {
             Text("아파트 시세 자동 (선택)")
         } footer: {
             Text("국내·미국 주식, 암호화폐, 환율은 아무것도 넣지 않아도 시세를 자동으로 불러와요. 이 키는 아파트 시세를 자동으로 받고 싶을 때만 필요해요(국토교통부 실거래가, 무료).")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -448,7 +448,7 @@ struct SettingsView: View {
             Text("데이터 백업 · 복원")
         } footer: {
             Text("‘내보내기’로 만든 백업 파일엔 API 키가 들어가지 않아요(공유해도 안전하게). 이 백업 파일을 파일 앱·iCloud Drive에 저장하거나 메일로 보내두면 기기를 바꿔도 그대로 복원할 수 있어요. 앱은 켜질 때마다 자동으로 최근 \(BackupManager.maxAutoBackups)개의 백업을 기기에 보관합니다.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -549,20 +549,20 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
                 if !text.wrappedValue.isEmpty {
                     Label("입력됨", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(Theme.positive)
-                        .font(.caption2)
+                        .font(.body)
                 }
             }
             HStack(spacing: 6) {
                 SecureField(hint, text: text)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .font(.system(.footnote, design: .monospaced))
+                    .font(.system(.body, design: .monospaced))
                 Image(systemName: "pencil")
                     .font(.caption)
                     .foregroundStyle(Theme.accentText)
@@ -748,7 +748,7 @@ private struct AutoBackupListView: View {
         List {
             if files.isEmpty {
                 Text("아직 자동 백업이 없어요. 앱을 켤 때마다 자동으로 백업이 쌓입니다.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else {
                 Section {
@@ -759,10 +759,10 @@ private struct AutoBackupListView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(dateFormatter.string(from: file.createdAt))
-                                        .font(.subheadline)
+                                        .font(.body)
                                         .foregroundStyle(Theme.textPrimary)
                                     Text(BackupManager.kindLabel(file))
-                                        .font(.caption2)
+                                        .font(.body)
                                         .foregroundStyle(Theme.textSecond)
                                 }
                                 Spacer()
@@ -773,7 +773,7 @@ private struct AutoBackupListView: View {
                     }
                 } footer: {
                     Text("가장 최근 백업이 맨 위예요. 복원하면 현재 데이터가 그 시점으로 교체되고, 바로 전 상태는 ‘복원 직전 상태’로 이 목록에 남습니다.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }

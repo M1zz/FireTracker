@@ -45,12 +45,12 @@ struct CalcSaveRow: View {
                     .foregroundStyle(justSaved ? Theme.positive : Theme.accentText)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(justSaved ? "저장했어요" : "이 계산 저장하기")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text(justSaved
                          ? "계산 탭 오른쪽 위 책갈피에서 다시 볼 수 있어요."
                          : "지금 넣은 조건을 그대로 담아 둬요. 나중에 불러와 이어서 고칠 수 있어요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -65,7 +65,7 @@ struct CalcSaveRow: View {
                     }
                 } label: {
                     Text("저장")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .background(Theme.accent)
@@ -172,7 +172,7 @@ struct SavedCalcsView: View {
                         .onDelete { pendingDelete = $0 }
                     } footer: {
                         Text("탭하면 그때 넣었던 조건을 계산기로 되돌려요. 지금 계산기에 있는 값은 덮어써집니다.")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
@@ -223,7 +223,7 @@ struct SavedCalcsView: View {
     private func chip(label: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
                 .background(active ? Theme.accent : Theme.surfaceHigh)
@@ -246,10 +246,10 @@ struct SavedCalcsView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(calc.displayTitle)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text(calc.kind.label)
-                        .font(.caption2.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(Theme.surfaceHigh)
@@ -258,18 +258,18 @@ struct SavedCalcsView: View {
                 }
                 if !calc.headline.isEmpty {
                     Text(calc.headline)
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if !calc.detail.isEmpty {
                     Text(calc.detail)
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(Fmt.date(calc.savedAt))
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer(minLength: 0)
@@ -287,7 +287,7 @@ struct SavedCalcsView: View {
                 .foregroundStyle(Theme.textPrimary)
             Text("계산기를 돌린 뒤 결과 아래 ‘저장’을 누르면\n그때 넣은 조건이 그대로 여기 쌓여요.")
                 .multilineTextAlignment(.center)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -333,7 +333,7 @@ struct UsageDiagnosticsSection: View {
             Text("사용 통계 전송 (개발자)")
         } footer: {
             Text("허브 레코드 이름은 usage-\(AppUsage.installID) 예요. 마지막 전송이 ‘아직 없음’이면 이 기기는 한 번도 허브에 닿지 못한 거고, 원인은 대부분 iCloud 로그인입니다. 전송은 12시간에 한 번으로 제한돼요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .task { cloudStatus = await AppUsage.iCloudStatus() }
@@ -342,11 +342,11 @@ struct UsageDiagnosticsSection: View {
     private func row(_ label: String, _ value: String, warn: Bool = false) -> some View {
         AdaptiveRow {
             Text(label)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
         } trailing: {
             Text(value)
-                .font(.system(.subheadline, design: .rounded))
+                .font(.system(.body, design: .rounded))
                 .foregroundStyle(warn ? Theme.negative : Theme.textSecond)
                 .multilineTextAlignment(.trailing)
         }

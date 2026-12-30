@@ -67,7 +67,7 @@ enum TakeHome {
         var text: String {
             switch self {
             case .regional: return String(localized: "주 · 지방 정부가 따로 걷는 소득세")
-            case .municipality: return String(localized: "사는 곳의 실제 지방세율 — 전국 평균으로 계산했어요")
+            case .municipality: return String(localized: "사는 곳의 실제 지방세율: 전국 평균으로 계산했어요")
             case .family:   return String(localized: "배우자 · 자녀 · 부양가족 공제")
             case .personal: return String(localized: "의료비 · 기부금 · 주택 같은 개인별 공제")
             case .pension:  return String(localized: "회사 연금 · 개인연금에 넣는 돈")
@@ -268,7 +268,7 @@ extension TakeHome {
             sources: [
                 Source("Einkommensteuergesetz § 32a", "https://www.gesetze-im-internet.de/estg/__32a.html"),
                 Source("Einkommensteuergesetz § 39b", "https://www.gesetze-im-internet.de/estg/__39b.html"),
-                Source("Deutsche Rentenversicherung — Rechengrößen 2026", "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html"),
+                Source("Deutsche Rentenversicherung: Rechengrößen 2026", "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html"),
                 Source("BMF Lohn- und Einkommensteuerrechner", "https://www.bmf-steuerrechner.de"),
             ],
             lines: { g in
@@ -310,10 +310,10 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .pension, .bonus],
             sources: [
-                Source("URSSAF — Taux de cotisations du secteur privé", "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"),
-                Source("Service-Public — Barème de l’impôt sur le revenu", "https://www.service-public.gouv.fr/particuliers/vosdroits/F34328"),
-                Source("Service-Public — Déduction de 10 %", "https://www.service-public.gouv.fr/particuliers/vosdroits/F1989"),
-                Source("impots.gouv.fr — Simulateur", "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/simplifie/index.htm"),
+                Source("URSSAF: Taux de cotisations du secteur privé", "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"),
+                Source("Service-Public: Barème de l’impôt sur le revenu", "https://www.service-public.gouv.fr/particuliers/vosdroits/F34328"),
+                Source("Service-Public: Déduction de 10 %", "https://www.service-public.gouv.fr/particuliers/vosdroits/F1989"),
+                Source("impots.gouv.fr: Simulateur", "https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/simplifie/index.htm"),
             ],
             lines: { g in
                 let retraite = vieillesseCapped.amount(g) + vieillesse.amount(g)
@@ -361,9 +361,9 @@ extension TakeHome {
             ],
             excluded: [.pension, .family, .personal, .bonus],
             sources: [
-                Source("Belastingdienst — Tabel arbeidskorting 2026", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026"),
-                Source("Belastingdienst — Tabel algemene heffingskorting 2026", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"),
-                Source("Rijksoverheid — Inkomstenbelasting", "https://www.rijksoverheid.nl/onderwerpen/inkomstenbelasting/soorten-inkomstenbelasting"),
+                Source("Belastingdienst: Tabel arbeidskorting 2026", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026"),
+                Source("Belastingdienst: Tabel algemene heffingskorting 2026", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"),
+                Source("Rijksoverheid: Inkomstenbelasting", "https://www.rijksoverheid.nl/onderwerpen/inkomstenbelasting/soorten-inkomstenbelasting"),
             ],
             lines: { g in
                 [Line(name: "Loonheffing (box 1)", amount: max(0, box1.tax(g) - generalCredit(g) - labourCredit(g)))]
@@ -411,9 +411,9 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .pension, .bonus],
             sources: [
-                Source("Agencia Tributaria — Algoritmo de retenciones 2026", "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf"),
-                Source("Agencia Tributaria — Real Decreto-ley 5/2026", "https://sede.agenciatributaria.gob.es/static_files/Sede/Actualidad/Novedades/2026/BOLINFORM%20_RDL_5_2026.pdf"),
-                Source("Seguridad Social — Bases y tipos de cotización 2026", "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537"),
+                Source("Agencia Tributaria: Algoritmo de retenciones 2026", "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf"),
+                Source("Agencia Tributaria: Real Decreto-ley 5/2026", "https://sede.agenciatributaria.gob.es/static_files/Sede/Actualidad/Novedades/2026/BOLINFORM%20_RDL_5_2026.pdf"),
+                Source("Seguridad Social: Bases y tipos de cotización 2026", "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537"),
             ],
             lines: { g in
                 let ss = social.amount(g) + solidarity.reduce(0) { $0 + $1.amount(g) }
@@ -462,8 +462,8 @@ extension TakeHome {
             ],
             excluded: [.regional, .family, .personal, .pension, .bonus],
             sources: [
-                Source("INPS — Circolare n. 6 del 30/01/2026", "https://www.inps.it"),
-                Source("Ministero del Lavoro — Legge di Bilancio 2026", "https://lavoro.gov.it/notizie/pagine/legge-di-bilancio-2026-le-principali-misure-lavoratori-imprese-e-famiglie"),
+                Source("INPS: Circolare n. 6 del 30/01/2026", "https://www.inps.it"),
+                Source("Ministero del Lavoro: Legge di Bilancio 2026", "https://lavoro.gov.it/notizie/pagine/legge-di-bilancio-2026-le-principali-misure-lavoratori-imprese-e-famiglie"),
                 Source("Agenzia delle Entrate", "https://www.agenziaentrate.gov.it"),
             ],
             lines: { g in
@@ -499,9 +499,9 @@ extension TakeHome {
             ],
             excluded: [.age, .bonus, .family, .personal],
             sources: [
-                Source("IRAS — Individual income tax rates", "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"),
-                Source("IRAS — Earned income relief", "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/earned-income-relief"),
-                Source("CPF Board — Changes in 2026", "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know"),
+                Source("IRAS: Individual income tax rates", "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"),
+                Source("IRAS: Earned income relief", "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/earned-income-relief"),
+                Source("CPF Board: Changes in 2026", "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know"),
             ],
             lines: { g in
                 [cpf.line(g), Line(name: "Income tax", amount: rates.tax(max(0, g - relief - cpf.amount(g))))]
@@ -527,9 +527,9 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .bonus],
             sources: [
-                Source("IRD — Allowances, deductions and tax rate table", "https://www.ird.gov.hk/eng/pdf/pam61e.pdf"),
-                Source("IRD — 2026/27 examples", "https://www.ird.gov.hk/eng/pdf/2026/example2627.pdf"),
-                Source("MPFA — Mandatory contributions", "https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees"),
+                Source("IRD: Allowances, deductions and tax rate table", "https://www.ird.gov.hk/eng/pdf/pam61e.pdf"),
+                Source("IRD: 2026/27 examples", "https://www.ird.gov.hk/eng/pdf/2026/example2627.pdf"),
+                Source("MPFA: Mandatory contributions", "https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees"),
             ],
             lines: { g in
                 let mpf = g < mpfFloor ? 0 : min(mpfCap, g * mpfRate)
@@ -594,11 +594,11 @@ extension TakeHome {
             ],
             excluded: [.bonus, .family, .personal, .pension],
             sources: [
-                Source("국세청 — 근로소득공제", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6435&cntntsId=7871"),
-                Source("국세청 — 세율", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667"),
-                Source("국세청 — 근로소득세액공제", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875"),
-                Source("국민연금공단 — 보험료율 · 기준소득월액", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do"),
-                Source("국민건강보험공단 — 2026년 보험료율", "https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html"),
+                Source("국세청: 근로소득공제", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6435&cntntsId=7871"),
+                Source("국세청: 세율", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667"),
+                Source("국세청: 근로소득세액공제", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875"),
+                Source("국민연금공단: 보험료율 · 기준소득월액", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do"),
+                Source("국민건강보험공단: 2026년 보험료율", "https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html"),
             ],
             lines: { g in
                 let np = pension.amount(g), hi = health.amount(g), care = hi * careRatio, ei = employment.amount(g)
@@ -658,12 +658,12 @@ extension TakeHome {
             ],
             excluded: [.age, .bonus, .family, .personal, .pension],
             sources: [
-                Source("国税庁 — 令和8年分 基礎控除・給与所得控除の見直し", "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf"),
-                Source("国税庁 — 所得税の税率", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"),
-                Source("協会けんぽ — 令和8年度 保険料率", "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08"),
-                Source("日本年金機構 — 厚生年金保険料額表", "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html"),
-                Source("厚生労働省 — 令和8年度 雇用保険料率", "https://www.mhlw.go.jp/content/001692566.pdf"),
-                Source("総務省 — 個人住民税", "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html"),
+                Source("国税庁: 令和8年分 基礎控除・給与所得控除の見直し", "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf"),
+                Source("国税庁: 所得税の税率", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"),
+                Source("協会けんぽ: 令和8年度 保険料率", "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08"),
+                Source("日本年金機構: 厚生年金保険料額表", "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html"),
+                Source("厚生労働省: 令和8年度 雇用保険料率", "https://www.mhlw.go.jp/content/001692566.pdf"),
+                Source("総務省: 個人住民税", "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html"),
             ],
             lines: { g in
                 let social = pension.amount(g) + health.amount(g) + employment.amount(g)
@@ -702,11 +702,11 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .pension],
             sources: [
-                Source("Skatteetaten — Trinnskatt", "https://www.skatteetaten.no/satser/trinnskatt/"),
-                Source("Skatteetaten — Minstefradrag", "https://www.skatteetaten.no/satser/minstefradrag/"),
-                Source("Skatteetaten — Personfradrag", "https://www.skatteetaten.no/satser/personfradrag/"),
-                Source("Skatteetaten — Trygdeavgift", "https://www.skatteetaten.no/satser/trygdeavgift/"),
-                Source("Skatteetaten — Skattekalkulator", "https://skattekalkulator.formueinntekt.skatt.skatteetaten.no/"),
+                Source("Skatteetaten: Trinnskatt", "https://www.skatteetaten.no/satser/trinnskatt/"),
+                Source("Skatteetaten: Minstefradrag", "https://www.skatteetaten.no/satser/minstefradrag/"),
+                Source("Skatteetaten: Personfradrag", "https://www.skatteetaten.no/satser/personfradrag/"),
+                Source("Skatteetaten: Trygdeavgift", "https://www.skatteetaten.no/satser/trygdeavgift/"),
+                Source("Skatteetaten: Skattekalkulator", "https://skattekalkulator.formueinntekt.skatt.skatteetaten.no/"),
             ],
             lines: { g in
                 let general = max(0, g - min(minsteMax, g * minsteRate) - personfradrag) * flat
@@ -739,8 +739,8 @@ extension TakeHome {
             ],
             excluded: [.pension, .family, .personal, .age],
             sources: [
-                Source("ZUS — Wysokość składek na ubezpieczenia społeczne", "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne"),
-                Source("podatki.gov.pl — Dochody z pracy", "https://www.podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-pracy"),
+                Source("ZUS: Wysokość składek na ubezpieczenia społeczne", "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne"),
+                Source("podatki.gov.pl: Dochody z pracy", "https://www.podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-pracy"),
             ],
             lines: { g in
                 let social = emerytalne.amount(g) + rentowe.amount(g) + chorobowe.amount(g)
@@ -765,8 +765,8 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .pension],
             sources: [
-                Source("ČSSZ — Přehled nejdůležitějších údajů 2026", "https://www.cssz.gov.cz/web/cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2026"),
-                Source("MPSV — Sociální pojištění", "https://mpsv.gov.cz/web/cz/socialni-pojisteni"),
+                Source("ČSSZ: Přehled nejdůležitějších údajů 2026", "https://www.cssz.gov.cz/web/cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2026"),
+                Source("MPSV: Sociální pojištění", "https://mpsv.gov.cz/web/cz/socialni-pojisteni"),
                 Source("Finanční správa", "https://financnisprava.gov.cz"),
             ],
             lines: { g in
@@ -797,9 +797,9 @@ extension TakeHome {
             excluded: [.regional, .pension, .family, .personal],
             caveat: .stateTax,
             sources: [
-                Source("IRS — Tax inflation adjustments for tax year 2026", "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"),
-                Source("IRS — Topic no. 751, Social Security and Medicare", "https://www.irs.gov/taxtopics/tc751"),
-                Source("IRS — Publication 15-T", "https://www.irs.gov/publications/p15t"),
+                Source("IRS: Tax inflation adjustments for tax year 2026", "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"),
+                Source("IRS: Topic no. 751, Social Security and Medicare", "https://www.irs.gov/taxtopics/tc751"),
+                Source("IRS: Publication 15-T", "https://www.irs.gov/publications/p15t"),
             ],
             lines: { g in
                 [socialSecurity.line(g),
@@ -833,10 +833,10 @@ extension TakeHome {
             excluded: [.regional, .pension, .family, .personal],
             caveat: .stateTax,
             sources: [
-                Source("CRA — Federal tax rates and brackets", "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"),
-                Source("CRA — CPP contribution rates, maximums and exemptions", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"),
-                Source("CRA — EI premium rates and maximums", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html"),
-                Source("CRA — Payroll Deductions Online Calculator", "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html"),
+                Source("CRA: Federal tax rates and brackets", "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"),
+                Source("CRA: CPP contribution rates, maximums and exemptions", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"),
+                Source("CRA: EI premium rates and maximums", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html"),
+                Source("CRA: Payroll Deductions Online Calculator", "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html"),
             ],
             lines: { g in
                 // CPP 5.95% 가운데 4.95% 몫은 세액공제, 1% 몫과 CPP2 는 소득공제.
@@ -864,9 +864,9 @@ extension TakeHome {
             ],
             excluded: [.pension, .family, .personal],
             sources: [
-                Source("GOV.UK — Rates and thresholds for employers 2026 to 2027", "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"),
-                Source("GOV.UK — Income Tax rates and Personal Allowances", "https://www.gov.uk/income-tax-rates"),
-                Source("GOV.UK — Estimate your Income Tax", "https://www.gov.uk/estimate-income-tax"),
+                Source("GOV.UK: Rates and thresholds for employers 2026 to 2027", "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"),
+                Source("GOV.UK: Income Tax rates and Personal Allowances", "https://www.gov.uk/income-tax-rates"),
+                Source("GOV.UK: Estimate your Income Tax", "https://www.gov.uk/estimate-income-tax"),
             ],
             lines: { g in
                 let personal = max(0, allowance - max(0, g - taperFrom) / 2)
@@ -897,10 +897,10 @@ extension TakeHome {
             ],
             excluded: [.pension, .family, .personal],
             sources: [
-                Source("ATO — Tax rates: Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"),
-                Source("ATO — Medicare levy reduction for low-income earners", "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"),
-                Source("ATO — Low income tax offset", "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset"),
-                Source("ATO — Standard deduction for work-related expenses", "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses"),
+                Source("ATO: Tax rates: Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"),
+                Source("ATO: Medicare levy reduction for low-income earners", "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"),
+                Source("ATO: Low income tax offset", "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset"),
+                Source("ATO: Standard deduction for work-related expenses", "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses"),
             ],
             lines: { g in
                 let taxable = max(0, g - standardDeduction)
@@ -930,9 +930,9 @@ extension TakeHome {
             ],
             excluded: [.age, .family, .personal, .pension],
             sources: [
-                Source("ΑΑΔΕ — Ο 3068/18-11-2025 (Ν. 5246/2025)", "https://www.aade.gr/egkyklioi-kai-apofaseis/o-3068-18-11-2025"),
-                Source("e-ΕΦΚΑ — Εγκύκλιος 5/2026", "https://www.taxheaven.gr/circulars/52016/egkyklios-e-efka-5-2026"),
-                Source("PwC Tax Summaries — Greece", "https://taxsummaries.pwc.com/greece/individual/taxes-on-personal-income"),
+                Source("ΑΑΔΕ: Ο 3068/18-11-2025 (Ν. 5246/2025)", "https://www.aade.gr/egkyklioi-kai-apofaseis/o-3068-18-11-2025"),
+                Source("e-ΕΦΚΑ: Εγκύκλιος 5/2026", "https://www.taxheaven.gr/circulars/52016/egkyklios-e-efka-5-2026"),
+                Source("PwC Tax Summaries: Greece", "https://taxsummaries.pwc.com/greece/individual/taxes-on-personal-income"),
             ],
             lines: { g in
                 let taxable = g - efka.amount(g)
@@ -963,9 +963,9 @@ extension TakeHome {
             ],
             excluded: [.family, .personal, .pension, .bonus],
             sources: [
-                Source("Resmî Gazete — Gelir Vergisi Genel Tebliği (2026 tarifesi)", "https://www.alomaliye.com/?p=176555"),
+                Source("Resmî Gazete: Gelir Vergisi Genel Tebliği (2026 tarifesi)", "https://www.alomaliye.com/?p=176555"),
                 Source("SGK Genelgesi 2026/2", "https://www.alomaliye.com/2026/01/08/sgk-genelgesi-2026-2/"),
-                Source("EY — 2026 gelir vergisi tarifesi", "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"),
+                Source("EY: 2026 gelir vergisi tarifesi", "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"),
             ],
             lines: { g in
                 let social = sgk.amount(g) + unemployment.amount(g)
@@ -984,8 +984,8 @@ extension TakeHome {
             basis: [Basis("НДФЛ (ст. 224 НК РФ)", scale.rows)],
             excluded: [.regional, .family, .personal],
             sources: [
-                Source("ФНС России — Налоговые ставки по НДФЛ", "https://www.nalog.gov.ru/html/sites/www.rn54.nalog.ru/deklar/stavki_NDFL_2025.pdf"),
-                Source("ФНС России — Прогрессивная шкала НДФЛ", "https://www.nalog.gov.ru/rn05/news/activities_fts/16606654/"),
+                Source("ФНС России: Налоговые ставки по НДФЛ", "https://www.nalog.gov.ru/html/sites/www.rn54.nalog.ru/deklar/stavki_NDFL_2025.pdf"),
+                Source("ФНС России: Прогрессивная шкала НДФЛ", "https://www.nalog.gov.ru/rn05/news/activities_fts/16606654/"),
             ],
             lines: { g in [Line(name: "НДФЛ", amount: scale.tax(g).rounded())] })
     }()
@@ -1013,8 +1013,8 @@ extension TakeHome {
             ],
             excluded: [.bonus, .family, .personal, .pension],
             sources: [
-                Source("Receita Federal — Tabelas 2026", "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"),
-                Source("Portaria Interministerial MPS/MF nº 13/2026 — Tabela do INSS", "https://documentacao.senior.com.br/exigenciaslegais/noticias/trabalhista-previdenciaria/2026/2026-01-12-trabalhista-portaria-interministerial-mps-mf-n-13-nova-tabela-de-contribuicao-do-inss-para-2026/"),
+                Source("Receita Federal: Tabelas 2026", "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"),
+                Source("Portaria Interministerial MPS/MF nº 13/2026: Tabela do INSS", "https://documentacao.senior.com.br/exigenciaslegais/noticias/trabalhista-previdenciaria/2026/2026-01-12-trabalhista-portaria-interministerial-mps-mf-n-13-nova-tabela-de-contribuicao-do-inss-para-2026/"),
             ],
             lines: { g in
                 let social = inss.tax(g)
@@ -1046,8 +1046,8 @@ extension TakeHome {
             ],
             excluded: [.bonus, .family, .personal, .pension],
             sources: [
-                Source("SAT — Anexo 8 de la RMF 2026", "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf"),
-                Source("INEGI — UMA 2026", "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"),
+                Source("SAT: Anexo 8 de la RMF 2026", "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf"),
+                Source("INEGI: UMA 2026", "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"),
                 Source("Cuotas IMSS 2026", "https://www.elcontribuyente.mx/indicadores/cuotas-imss/"),
             ],
             lines: { g in
@@ -1078,10 +1078,10 @@ extension TakeHome {
             ],
             excluded: [.pension, .family, .personal],
             sources: [
-                Source("กรมสรรพากร — อัตราภาษีเงินได้บุคคลธรรมดา", "https://www.rd.go.th/59670.html"),
-                Source("กรมสรรพากร — การหักค่าใช้จ่าย", "https://www.rd.go.th/556.html"),
-                Source("กรมสรรพากร — การหักลดหย่อน", "https://www.rd.go.th/557.html"),
-                Source("KPMG — Social Security wage ceiling 2026", "https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html"),
+                Source("กรมสรรพากร: อัตราภาษีเงินได้บุคคลธรรมดา", "https://www.rd.go.th/59670.html"),
+                Source("กรมสรรพากร: การหักค่าใช้จ่าย", "https://www.rd.go.th/556.html"),
+                Source("กรมสรรพากร: การหักลดหย่อน", "https://www.rd.go.th/557.html"),
+                Source("KPMG: Social Security wage ceiling 2026", "https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html"),
             ],
             lines: { g in
                 let taxable = g - min(expenseMax, g * expenseRate) - allowance - fund.amount(g)
@@ -1110,9 +1110,9 @@ extension TakeHome {
             excluded: [.regional, .family, .personal, .bonus],
             sources: [
                 Source("Luật Thuế thu nhập cá nhân số 109/2025/QH15", "https://cms.luatvietnam.vn/uploaded/Others/2025/12/30/Luat-109-2025-QH15_3012143156.pdf"),
-                Source("Cổng Thông tin Chính phủ — Biểu thuế lũy tiến từng phần", "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm"),
-                Source("Báo Chính phủ — Thời điểm áp dụng biểu thuế mới", "https://baochinhphu.vn/thoi-diem-ap-dung-bieu-thue-thu-nhap-ca-nhan-moi-102260324150030818.htm"),
-                Source("Nhân Dân — Mức đóng BHXH, BHYT theo lương cơ sở mới", "https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html"),
+                Source("Cổng Thông tin Chính phủ: Biểu thuế lũy tiến từng phần", "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm"),
+                Source("Báo Chính phủ: Thời điểm áp dụng biểu thuế mới", "https://baochinhphu.vn/thoi-diem-ap-dung-bieu-thue-thu-nhap-ca-nhan-moi-102260324150030818.htm"),
+                Source("Nhân Dân: Mức đóng BHXH, BHYT theo lương cơ sở mới", "https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html"),
             ],
             lines: { g in
                 let insurance = social.amount(g) + health.amount(g) + unemployment.amount(g)
@@ -1140,8 +1140,8 @@ extension TakeHome {
             ],
             excluded: [.bonus, .family, .personal, .pension],
             sources: [
-                Source("Kementerian Keuangan — PMK 168/2023", "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf"),
-                Source("BPJS Ketenagakerjaan — Besaran iuran", "https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht,-jkk,-jkm,-jp-dan-jkp.bpjs"),
+                Source("Kementerian Keuangan: PMK 168/2023", "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf"),
+                Source("BPJS Ketenagakerjaan: Besaran iuran", "https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht,-jkk,-jkm,-jp-dan-jkp.bpjs"),
                 Source("Batas upah Jaminan Pensiun 2026", "https://www.legal500.com/intelligence/indonesia/employment-and-hr/socialization-of-pension-wage-limit-regulations-for-the-year-2026-indonesia"),
             ],
             lines: { g in
@@ -1200,9 +1200,9 @@ extension TakeHome {
             excluded: [.municipality, .church, .age, .personal, .pension],
             caveat: .localAverage,
             sources: [
-                Source("Skatteverket — Belopp och procent, inkomstår 2026", "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba89.html"),
-                Source("Skatteverket — Teknisk beskrivning SKV 433 (2026)", "https://skatteverket.se/download/18.1522bf3f19aea8075ba55c/1766385913260/teknisk-beskrivning-skv-433-2026-utgava-36.pdf"),
-                Source("SCB — Kommunalskatterna 2026", "https://www.scb.se/hitta-statistik/statistik-efter-amne/offentlig-ekonomi/finanser-for-den-kommunala-sektorn/kommunalskatterna/"),
+                Source("Skatteverket: Belopp och procent, inkomstår 2026", "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba89.html"),
+                Source("Skatteverket: Teknisk beskrivning SKV 433 (2026)", "https://skatteverket.se/download/18.1522bf3f19aea8075ba55c/1766385913260/teknisk-beskrivning-skv-433-2026-utgava-36.pdf"),
+                Source("SCB: Kommunalskatterna 2026", "https://www.scb.se/hitta-statistik/statistik-efter-amne/offentlig-ekonomi/finanser-for-den-kommunala-sektorn/kommunalskatterna/"),
                 Source("Begravningsavgiften 2026", "https://www.svenskakyrkan.se/gbs/nyheter/begravningsavgiften-for-2026-faststalld"),
             ],
             lines: { g in
@@ -1252,10 +1252,10 @@ extension TakeHome {
             excluded: [.municipality, .church, .pension, .personal],
             caveat: .localAverage,
             sources: [
-                Source("Skatteministeriet — Personskatteloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven"),
-                Source("Skatteministeriet — Ligningsloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/ligningsloven"),
-                Source("Skatteministeriet — Kommuneskatter, gennemsnitsprocenter", "https://skm.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-siden-2007"),
-                Source("borger.dk — ATP-satser 2026", "https://www.borger.dk/pension-og-efterloen/atp-livslang-pension-oversigt/atp-bidraget/atp-satser-for-privat-virksomhed"),
+                Source("Skatteministeriet: Personskatteloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven"),
+                Source("Skatteministeriet: Ligningsloven, satser 2026", "https://skm.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/ligningsloven"),
+                Source("Skatteministeriet: Kommuneskatter, gennemsnitsprocenter", "https://skm.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-siden-2007"),
+                Source("borger.dk: ATP-satser 2026", "https://www.borger.dk/pension-og-efterloen/atp-livslang-pension-oversigt/atp-bidraget/atp-satser-for-privat-virksomhed"),
             ],
             lines: { g in
                 let own = min(atp, g)
@@ -1298,10 +1298,10 @@ extension TakeHome {
             excluded: [.municipality, .church, .age, .family, .personal],
             caveat: .localAverage,
             sources: [
-                Source("Verohallinto — Ennakonpidätyksen laskentaperusteet 2026", "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/"),
-                Source("Verohallinto — Sosiaalivakuutusmaksut 2026", "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/"),
-                Source("Kuntaliitto — Kuntien veroprosentit", "https://www.kuntaliitto.fi/talous/verotus/kuntien-veroprosentit"),
-                Source("Veronmaksajat — Palkansaajan veroprosentit 2026", "https://www.veronmaksajat.fi/tutkimus-ja-tilastot/tuloverot/palkansaajan-veroprosentit/"),
+                Source("Verohallinto: Ennakonpidätyksen laskentaperusteet 2026", "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/"),
+                Source("Verohallinto: Sosiaalivakuutusmaksut 2026", "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/"),
+                Source("Kuntaliitto: Kuntien veroprosentit", "https://www.kuntaliitto.fi/talous/verotus/kuntien-veroprosentit"),
+                Source("Veronmaksajat: Palkansaajan veroprosentit 2026", "https://www.veronmaksajat.fi/tutkimus-ja-tilastot/tuloverot/palkansaajan-veroprosentit/"),
             ],
             lines: { g in
                 let daily = g >= dailyFrom ? g * dailyRate : 0
@@ -1345,10 +1345,10 @@ extension TakeHome {
             ],
             excluded: [.bonus, .family, .personal, .pension],
             sources: [
-                Source("財政部 — 115年度綜合所得稅免稅額、扣除額及課稅級距", "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139"),
-                Source("財政部稅務入口網 — 綜合所得稅試算", "https://www.etax.nat.gov.tw/etwmain/etw158w/15"),
-                Source("衛生福利部中央健康保險署 — 保險費負擔金額表", "https://www.nhi.gov.tw/ch/dl-93508-d686c1e5bad442a08382e5eb648ae512-1.pdf"),
-                Source("勞動部 — 勞工保險投保薪資分級表", "https://www.mol.gov.tw/1607/1632/1640/86680/"),
+                Source("財政部: 115年度綜合所得稅免稅額、扣除額及課稅級距", "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139"),
+                Source("財政部稅務入口網: 綜合所得稅試算", "https://www.etax.nat.gov.tw/etwmain/etw158w/15"),
+                Source("衛生福利部中央健康保險署: 保險費負擔金額表", "https://www.nhi.gov.tw/ch/dl-93508-d686c1e5bad442a08382e5eb648ae512-1.pdf"),
+                Source("勞動部: 勞工保險投保薪資分級表", "https://www.mol.gov.tw/1607/1632/1640/86680/"),
             ],
             lines: { g in
                 // 보험료는 표준공제를 쓰면 따로 공제되지 않는다.
@@ -1381,10 +1381,10 @@ extension TakeHome {
             excluded: [.regional, .family, .personal, .pension, .bonus],
             caveat: .shanghai,
             sources: [
-                Source("上海市人力资源和社会保障局 — 2026年度社会保险缴费基数", "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html"),
-                Source("上海市人力资源和社会保障局 — 社会保险缴费比例", "https://rsj.sh.gov.cn/tdjjf_17554/20200828/t0035_1393484.html"),
-                Source("上海市住房公积金管理委员会 — 沪公积金管委会〔2026〕3号", "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435"),
-                Source("国家税务总局 — 个人所得税预扣率表", "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200946/content.html"),
+                Source("上海市人力资源和社会保障局: 2026年度社会保险缴费基数", "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html"),
+                Source("上海市人力资源和社会保障局: 社会保险缴费比例", "https://rsj.sh.gov.cn/tdjjf_17554/20200828/t0035_1393484.html"),
+                Source("上海市住房公积金管理委员会: 沪公积金管委会〔2026〕3号", "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435"),
+                Source("国家税务总局: 个人所得税预扣率表", "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200946/content.html"),
             ],
             lines: { g in
                 let levies = [pension, medical, unemployment, housing]
@@ -1425,9 +1425,9 @@ extension TakeHome {
             ],
             excluded: [.pension, .regional, .family, .personal],
             sources: [
-                Source("Income Tax Department — Salaried individuals", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
-                Source("Income Tax Department — Income-tax Act, 2025", "https://www.incometaxindia.gov.in/w/section-156-88"),
-                Source("Finance Bill 2026 — Memorandum", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+                Source("Income Tax Department: Salaried individuals", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+                Source("Income Tax Department: Income-tax Act, 2025", "https://www.incometaxindia.gov.in/w/section-156-88"),
+                Source("Finance Bill 2026: Memorandum", "https://www.indiabudget.gov.in/doc/memo.pdf"),
             ],
             lines: { g in [Line(name: "Income tax + cess", amount: tax(max(0, g - standard)))] })
     }()
@@ -1450,8 +1450,8 @@ extension TakeHome {
         excluded: [],
         caveat: .expatriate,
         sources: [
-            Source("UAE Government — Taxation", "https://u.ae/en/information-and-services/finance-and-investment/taxation"),
-            Source("GPSSA — Distribution of contributions", "https://gpssa.gov.ae/pages/en/help/faq/what-distribution-contributions-due-insured-individuals"),
+            Source("UAE Government: Taxation", "https://u.ae/en/information-and-services/finance-and-investment/taxation"),
+            Source("GPSSA: Distribution of contributions", "https://gpssa.gov.ae/pages/en/help/faq/what-distribution-contributions-due-insured-individuals"),
             Source("Federal Decree-Law 57 of 2023", "https://uaelegislation.gov.ae/en/legislations/2254"),
             Source("ILOE", "https://iloe.ae/"),
         ],
@@ -1471,10 +1471,10 @@ extension TakeHome {
         excluded: [],
         caveat: .expatriate,
         sources: [
-            Source("GOSI — Contribution rates", "https://awareness.gosi.gov.sa/businessJourney.html"),
-            Source("GOSI — Gradual increase of contributions", "https://awareness.gosi.gov.sa/pdf/Contributions.pdf"),
+            Source("GOSI: Contribution rates", "https://awareness.gosi.gov.sa/businessJourney.html"),
+            Source("GOSI: Gradual increase of contributions", "https://awareness.gosi.gov.sa/pdf/Contributions.pdf"),
             Source("Social Insurance Law", "https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf"),
-            Source("PwC Tax Summaries — Saudi Arabia", "https://taxsummaries.pwc.com/saudi-arabia/individual/taxes-on-personal-income"),
+            Source("PwC Tax Summaries: Saudi Arabia", "https://taxsummaries.pwc.com/saudi-arabia/individual/taxes-on-personal-income"),
         ],
         lines: { _ in [] })
 }

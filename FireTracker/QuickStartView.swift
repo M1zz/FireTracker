@@ -132,7 +132,7 @@ struct QuickStartView: View {
                     .foregroundStyle(Theme.textSecond)
                     .multilineTextAlignment(.center)
                 Text("대략적인 숫자면 충분해요. 나중에 언제든 고칠 수 있어요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .multilineTextAlignment(.center)
 
@@ -160,7 +160,7 @@ struct QuickStartView: View {
                     }
                 } label: {
                     Text("통화")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                 }
                 .tint(Theme.accentText)
@@ -201,7 +201,7 @@ struct QuickStartView: View {
                     .listRowBackground(Color.clear)
                 if firstRun {
                     Button("이전") { go(.currency) }
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .frame(maxWidth: .infinity)
                         .listRowBackground(Color.clear)
@@ -234,7 +234,7 @@ struct QuickStartView: View {
                     .disabled(!canSubmit)
                     .listRowBackground(Color.clear)
                 Button("이전") { go(.me) }
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .frame(maxWidth: .infinity)
                     .listRowBackground(Color.clear)
@@ -258,7 +258,7 @@ struct QuickStartView: View {
                     .accessibilityAddTraits(.isHeader)
                 if let note {
                     Text(note)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -288,7 +288,7 @@ struct QuickStartView: View {
                         .font(.system(.largeTitle))
                         .foregroundStyle(Theme.accentText)
                     Text("지금 속도라면")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     if let date = o.date {
                         Text(Self.monthText(date))
@@ -301,7 +301,7 @@ struct QuickStartView: View {
                             .multilineTextAlignment(.center)
                         if let gap = retireGapText(o) {
                             Text(gap)
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                                 .multilineTextAlignment(.center)
                         }
@@ -310,7 +310,7 @@ struct QuickStartView: View {
                             .font(.system(.title, design: .rounded, weight: .bold))
                             .foregroundStyle(Theme.textPrimary)
                         Text("지금 모으는 속도로는 80년 안에 목표에 닿지 않아요. 매달 모으는 돈을 늘리거나 생활비 목표를 줄여 보세요.")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                             .multilineTextAlignment(.center)
                     }
@@ -322,7 +322,7 @@ struct QuickStartView: View {
                     row(String(localized: "지금 순자산"), Fmt.money(o.netWorth))
                     row(String(localized: "매달 모으는 돈"), Fmt.money(o.monthlySavings))
                     Text("목표 금액은 한 해 생활비를 \(Fmt.percent(settingsList.first?.safeWithdrawalRate ?? 0.04, fraction: 1))로 나눈 값이에요(해마다 이만큼 꺼내 써도 원금이 오래 버티는 수준). 모은 돈은 연 \(Fmt.percent(o.annualReturn, fraction: 0))로 불어난다고 가정했어요. 여정 탭 ‘내 목표’에서 바꿀 수 있어요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
                 .cardStyle()
@@ -336,7 +336,7 @@ struct QuickStartView: View {
                             }
                         } label: {
                             Label("매달 1일에 퇴사각 알려 주기", systemImage: "bell.badge")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
                                 .background(Theme.surfaceHigh)
@@ -345,7 +345,7 @@ struct QuickStartView: View {
                         }
                     } else {
                         Label("매달 1일에 알려 드릴게요", systemImage: "checkmark.circle.fill")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Theme.positive)
                     }
 
@@ -354,7 +354,7 @@ struct QuickStartView: View {
                         dismiss()
                     } label: {
                         Text("자산을 하나씩 적어 더 정확하게")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .background(Theme.accent)
@@ -363,7 +363,7 @@ struct QuickStartView: View {
                     }
 
                     Button("대시보드에서 보기") { dismiss() }
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .padding(.top, 2)
                 }
@@ -375,10 +375,10 @@ struct QuickStartView: View {
 
     private func row(_ title: String, _ value: String) -> some View {
         AdaptiveRow {
-            Text(title).font(.subheadline).foregroundStyle(Theme.textSecond)
+            Text(title).font(.body).foregroundStyle(Theme.textSecond)
         } trailing: {
             Text(value)
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
         }
     }
@@ -462,12 +462,12 @@ struct QuickStartView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
                 if let v = Double(text.wrappedValue), v > 0 {
                     Text("= \(Fmt.money(v))")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -488,7 +488,7 @@ struct QuickStartView: View {
     private func ageField(_ title: String, text: Binding<String>) -> some View {
         HStack {
             Text(title)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
             TextField("0", text: text)

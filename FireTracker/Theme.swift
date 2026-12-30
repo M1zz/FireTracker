@@ -173,7 +173,7 @@ extension View {
 extension View {
     func topActionChip() -> some View {
         self
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
             .padding(.horizontal, 12)
             .frame(minWidth: 36, minHeight: 36)
             .background(Theme.surfaceHigh, in: Capsule())

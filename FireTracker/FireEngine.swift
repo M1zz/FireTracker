@@ -201,7 +201,7 @@ enum Fmt {
     }
 
     static func years(_ value: Double?) -> String {
-        guard let value, value.isFinite else { return "—" }
+        guard let value, value.isFinite else { return "-" }
         if value < 1.0 / 12.0 { return String(localized: "달성!") }
         let whole = Int(value)
         let months = Int((value - Double(whole)) * 12)

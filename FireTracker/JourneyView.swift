@@ -57,10 +57,10 @@ struct JourneyGoalsSection: View {
                     .foregroundStyle(Theme.accentText)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("기간별 목표를 켜보세요")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("현재 나이와 목표 은퇴 나이를 넣으면 은퇴까지 필요한 속도로 이번달·올해·5년·은퇴 목표를 나눠서 보여드려요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -120,11 +120,11 @@ struct JourneyGoalsSection: View {
         return VStack(alignment: .leading, spacing: 5) {
             AdaptiveRow {
                 Text(label)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text(isAsset ? Fmt.money(target) : String(localized: "월 \(Fmt.money(target))"))
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.accentText)
             }
             GeometryReader { geo in
@@ -138,7 +138,7 @@ struct JourneyGoalsSection: View {
             Text(gap < 1
                  ? "이미 달성 🎉 · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(current)) (목표 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(target)))"
                  : "\(Fmt.percent(progress, fraction: 0)) · 현재 \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(current)) · \(isAsset ? "" : String(localized: "월 "))\(Fmt.money(gap)) 더 필요")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(gap < 1 ? Theme.positive : Theme.textSecond)
         }
     }
@@ -299,11 +299,11 @@ struct JourneyGoalsSection: View {
                    abs($0.date.timeIntervalSince(sel)) < abs($1.date.timeIntervalSince(sel))
                }) {
                 Text("\(recordDateText(hit.date)) 기록 · \(metric == .assets ? "" : String(localized: "월 "))\(Fmt.money(hit.value))")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.accentText)
             } else if !records.isEmpty {
                 Text("옅은 점은 그 시점에 저장된 기록이에요. 점 근처를 탭하면 날짜와 값이 보여요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             // 수정·삭제 경로 안내는 팁킷으로 — 점을 탭한 뒤 한 번만 보여주고,
@@ -351,7 +351,7 @@ struct JourneyGoalsSection: View {
             Text(sel.months == settings.monthsToRetire
                  ? "내가 정한 \(settings.targetRetireAge)세까지 · \(horizonRemainText(sel.months))"
                  : "\(sel.label) 목표까지 · \(horizonRemainText(sel.months))")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
 
             Divider().overlay(Theme.hairline)

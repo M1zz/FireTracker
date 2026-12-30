@@ -91,7 +91,7 @@ struct BalanceEntryView: View {
                 Text(asset.name.isEmpty ? asset.displayClassLabel : asset.name)
                 if !asset.name.isEmpty {
                     Text(asset.displayClassLabel)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }

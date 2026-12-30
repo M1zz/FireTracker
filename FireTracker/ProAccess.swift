@@ -495,7 +495,7 @@ struct FuturePreviewEntry: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Text(Currency.koreanRules ? LocalizedStringKey("건보료·연금·세금까지 넣은 퇴사 후의 삶") : LocalizedStringKey("퇴사 후 내 돈이 몇 살까지 버틸까"))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }

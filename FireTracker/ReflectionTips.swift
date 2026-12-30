@@ -59,7 +59,7 @@ struct EnoughAnchorTip: Tip {
 
     var title: Text { Text("이게 ‘충분한 삶’의 값이에요") }
     var message: Text? {
-        Text("이 숫자는 정답이 아니라 방향을 잡는 닻이에요. 매일 쫓을 필요는 없어요 — 방향만 맞으면, 나머지는 이번 주 한 칸씩이면 돼요.")
+        Text("이 숫자는 정답이 아니라 방향을 잡는 닻이에요. 매일 쫓을 필요는 없어요. 방향만 맞으면, 나머지는 이번 주 한 칸씩이면 돼요.")
     }
     var image: Image? { Image(systemName: "scope") }
 

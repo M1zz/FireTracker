@@ -69,7 +69,7 @@ struct TrendView: View {
 
     private var periodLabel: some View {
         Text("기준")
-            .font(.caption)
+            .font(.body)
             .foregroundStyle(Theme.textSecond)
     }
 
@@ -204,13 +204,13 @@ struct TrendView: View {
                 .foregroundStyle(Theme.textSecond)
             Text("자산을 등록하면 지금까지의 추이가\n자동으로 표시됩니다.")
                 .multilineTextAlignment(.center)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Button {
                 AppRouter.shared.selectedTab = AppRouter.Tab.assets
             } label: {
                 Text("자산 탭으로")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                     .background(Theme.accent)
@@ -343,7 +343,7 @@ struct TrendView: View {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(shownIdx == count - 1 ? "현재 순자산" : "\(periodLabelFull(s.date)) 순자산")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     Text("\(s.netWorth < 0 ? "−" : "")\(Fmt.money(abs(s.netWorth)))")
                         .font(.system(.title2, design: .rounded, weight: .bold))
@@ -352,7 +352,7 @@ struct TrendView: View {
                         .minimumScaleFactor(0.6)
                         .contentTransition(.numericText())
                     headerSummaryLine(s, prev: prev)
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -485,16 +485,16 @@ struct TrendView: View {
                 Spacer()
                 if count >= 2 {
                     Text("기록 \(count - 1)개 + 오늘")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(thisMonthDayLabel(s.date)) 기준")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 thisMonthSummaryLine(s)
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -549,7 +549,7 @@ struct TrendView: View {
             .frame(height: 150)
             if count < 2 {
                 Text("기록을 저장할수록 이번 달 안의 변화가 촘촘하게 그려져요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -611,7 +611,7 @@ struct TrendView: View {
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text(periodLabelFull(date))
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             ForEach(groups, id: \.cls) { g in
@@ -622,25 +622,25 @@ struct TrendView: View {
                             .fill(Color(hexCode: g.cls.colorHex))
                             .frame(width: 8, height: 8)
                         Text(g.cls.label)
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
                         arrowText(g.total)
-                            .font(.system(.caption, design: .rounded).weight(.semibold))
+                            .font(.system(.body, design: .rounded).weight(.semibold))
                     }
                     ForEach(g.items.prefix(5)) { it in
                         HStack(spacing: 8) {
                             Text(it.name)
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                                 .lineLimit(1)
                                 .padding(.leading, 14)
                             Spacer()
                             arrowText(it.net)
-                                .font(.system(.caption2, design: .rounded).weight(.semibold))
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .lineLimit(1)
                             Text("\(it.current < 0 ? "−" : "")\(Fmt.money(abs(it.current)))")
-                                .font(.system(.caption, design: .rounded).weight(.semibold))
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                                 .frame(minWidth: 76, alignment: .trailing)
                                 .lineLimit(1)
@@ -649,7 +649,7 @@ struct TrendView: View {
                     }
                     if g.items.count > 5 {
                         Text("외 \(g.items.count - 5)개")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                             .padding(.leading, 22)
                     }
@@ -720,14 +720,14 @@ struct TrendView: View {
     private func legendSquare(_ label: String, _ color: Color) -> some View {
         HStack(spacing: 4) {
             RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 9, height: 9)
-            Text(label).font(.caption2).foregroundStyle(Theme.textSecond)
+            Text(label).font(.body).foregroundStyle(Theme.textSecond)
         }
     }
 
     private func legendDot(_ label: String, _ color: Color) -> some View {
         HStack(spacing: 4) {
             Circle().stroke(color, lineWidth: 2).frame(width: 9, height: 9)
-            Text(label).font(.caption2).foregroundStyle(Theme.textSecond)
+            Text(label).font(.body).foregroundStyle(Theme.textSecond)
         }
     }
 
@@ -749,14 +749,14 @@ struct TrendView: View {
                 if let s = shown {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text("\(periodLabelFull(s.date))")
-                            .font(.caption2).foregroundStyle(Theme.textSecond)
+                            .font(.body).foregroundStyle(Theme.textSecond)
                         Text("월 \(Fmt.money(s.monthlyPassiveIncome))")
-                            .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            .font(.system(.body, design: .rounded).weight(.bold))
                             .foregroundStyle(Theme.positive)
                             .contentTransition(.numericText())
                         if monthlyTargetExpense > 0 {
                             Text("목표의 \(Fmt.percent(s.monthlyPassiveIncome / monthlyTargetExpense, fraction: 0))")
-                                .font(.caption2).foregroundStyle(Theme.textSecond)
+                                .font(.body).foregroundStyle(Theme.textSecond)
                         }
                     }
                 }
@@ -827,7 +827,7 @@ struct TrendView: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Text("각 기록 시점에 ‘내 목표’에 적어 둔 월급·지출로 계산했어요. 실제와 다르면 기록을 눌러 수입·지출을 고쳐 주세요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Chart(sorted) { s in
@@ -873,9 +873,9 @@ struct TrendView: View {
                 if let s = shown {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(periodLabelFull(s.date))
-                            .font(.caption2).foregroundStyle(Theme.textSecond)
+                            .font(.body).foregroundStyle(Theme.textSecond)
                         Text("순자산 \(Fmt.money(s.netWorth))")
-                            .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            .font(.system(.body, design: .rounded).weight(.bold))
                             .foregroundStyle(Theme.accentText)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -894,8 +894,8 @@ struct TrendView: View {
                             ForEach(comp, id: \.0) { item in
                                 HStack(spacing: 4) {
                                     Circle().fill(Color(hexCode: item.0.colorHex)).frame(width: 7, height: 7)
-                                    Text(item.0.label).font(.caption2).foregroundStyle(Theme.textSecond)
-                                    Text(Fmt.money(item.1)).font(.caption2.weight(.semibold)).foregroundStyle(Theme.textPrimary)
+                                    Text(item.0.label).font(.body).foregroundStyle(Theme.textSecond)
+                                    Text(Fmt.money(item.1)).font(.body.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                                 }
                                 .padding(.horizontal, 8).padding(.vertical, 5)
                                 .background(Theme.surfaceHigh)

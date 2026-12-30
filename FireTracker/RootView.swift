@@ -228,12 +228,12 @@ struct RootView: View {
                 .foregroundStyle(Theme.accentText)
             VStack(alignment: .leading, spacing: 1) {
                 Text(demoActive ? "데모 데이터로 보는 중" : "처음이신가요?")
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Text(demoActive
                      ? "데모 중에 넣은 내용은 끄면 사라져요. 끄면 내 데이터로 돌아가요."
                      : "켜면 가상 인물의 자산으로 앱을 둘러볼 수 있어요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer()
@@ -426,7 +426,7 @@ struct AppLockGate<Content: View>: View {
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text("인증 후 자산이 표시됩니다.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
                 // Only offer the unlock button while the app is actually active;
@@ -436,7 +436,7 @@ struct AppLockGate<Content: View>: View {
                         HStack(spacing: 8) {
                             Image(systemName: "faceid")
                             Text("잠금 해제")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                         }
                         .padding(.horizontal, 22)
                         .padding(.vertical, 13)

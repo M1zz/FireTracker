@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import LeeoKit
 
 // 시장 공포 나침반 — "공포에 사고 탐욕에 판다"는 규칙을 지킬 때 볼 지금의 시장 분위기.
 // 바늘은 VIX(미국 S&P500 옵션에 들어 있는 공포) 하나. Yahoo 차트 API(키 불필요).
@@ -105,6 +106,7 @@ struct MarketMoodCard: View {
 
             if let snap {
                 MoodGauge(vix: snap.vix)
+                    .transition(.leeoBlur)
                 VStack(spacing: 6) {
                     Text(snap.mood.label)
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
@@ -126,7 +128,7 @@ struct MarketMoodCard: View {
                 .buttonStyle(.plain)
                 .frame(maxWidth: .infinity, minHeight: 120)
             } else {
-                ProgressView()
+                LeeoSkeletonRows(count: 2)
                     .frame(maxWidth: .infinity, minHeight: 120)
             }
             // VIX 하나보다 넓게 — 여러 지표를 합친 0~100 공포·탐욕 지수로.
@@ -438,11 +440,14 @@ struct FearGreedView: View {
         ScrollView {
             VStack(spacing: Theme.gutter) {
                 if let result {
-                    headerCard(result)
-                    historyCard(result)
-                    chartCard(result)
-                    componentsCard(result)
-                    methodCard
+                    Group {
+                        headerCard(result)
+                        historyCard(result)
+                        chartCard(result)
+                        componentsCard(result)
+                        methodCard
+                    }
+                    .transition(.leeoBlur)
                 } else if failed {
                     Button {
                         Task { await load(force: true) }
@@ -454,7 +459,7 @@ struct FearGreedView: View {
                     }
                     .buttonStyle(.plain)
                 } else {
-                    ProgressView()
+                    LeeoSkeletonRows()
                         .frame(maxWidth: .infinity, minHeight: 200)
                 }
             }

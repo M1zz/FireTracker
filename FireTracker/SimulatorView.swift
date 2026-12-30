@@ -3012,13 +3012,14 @@ private struct ForecastAICard: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
-                if loading { ProgressView() }
+                LeeoPhaseIcon(loading ? .loading : .idle)
             }
             if let summary {
                 Text(summary)
                     .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .transition(.leeoBlur)
             } else if !loading {
                 Button {
                     generate()
@@ -3050,7 +3051,8 @@ private struct ForecastAICard: View {
             defer { loading = false }
             do {
                 let session = LanguageModelSession()
-                summary = try await session.respond(to: request).content
+                let text = try await session.respond(to: request).content
+                withAnimation(.easeOut(duration: 0.45)) { summary = text }
             } catch {
                 failed = true
             }

@@ -200,7 +200,7 @@ struct ProPaywallView: View {
         VStack(spacing: 10) {
             if shownTerms.isEmpty {
                 if store.isLoadingProducts {
-                    ProgressView()
+                    LeeoSkeletonRows(count: 2)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
                 } else {

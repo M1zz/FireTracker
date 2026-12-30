@@ -246,7 +246,7 @@ struct SettingsView: View {
                     HStack {
                         Label("구매 복원", systemImage: "arrow.clockwise")
                         Spacer()
-                        if pro.isRestoring { ProgressView() }
+                        LeeoPhaseIcon(pro.isRestoring ? .loading : .idle)
                     }
                 }
                 .disabled(pro.isRestoring)

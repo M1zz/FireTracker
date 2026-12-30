@@ -12,6 +12,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 import Charts
 
@@ -228,14 +229,15 @@ struct FuturePreviewView: View {
                     let mc = c.monteCarlo()
                     // 건강보험료 · 국민연금 · 실업급여 · 연금계좌 인출 순서는 한국 제도라 원화일 때만 보인다.
                     let korean = Currency.koreanRules
-                    header(c)
-                    if korean { monthlyCard(c, costs) }
-                    survivalCard(c, mc)
-                    if korean { withdrawalCard(c) }
-                    scenarioCard(c)
-                    if korean { severanceCard(c, costs) }
-                    if costs.unemploymentTotal > 0 { unemploymentCard(costs) }
-                    assumptionsCard
+                    // 컷의 호흡 — 그날(제목) → 한 달 살림 · 버틸 확률 → 나머지 순서로 드러난다.
+                    header(c).leeoStagger(0)
+                    if korean { monthlyCard(c, costs).leeoStagger(1) }
+                    survivalCard(c, mc).leeoStagger(2)
+                    if korean { withdrawalCard(c).leeoStagger(3) }
+                    scenarioCard(c).leeoStagger(3)
+                    if korean { severanceCard(c, costs).leeoStagger(3) }
+                    if costs.unemploymentTotal > 0 { unemploymentCard(costs).leeoStagger(3) }
+                    assumptionsCard.leeoStagger(3)
                 }
             }
             .padding(20)

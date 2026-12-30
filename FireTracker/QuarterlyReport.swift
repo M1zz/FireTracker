@@ -183,9 +183,10 @@ struct QuarterlyReportView: View {
                     quarterPicker
                     if let q = current,
                        let r = QuarterlyReport.make(for: q, snapshots: snapshots, settings: settings) {
-                        headline(r)
-                        breakdown(r)
-                        if !r.movers.isEmpty { movers(r) }
+                        // 컷의 호흡 — 결산 한 줄 → 내역 → 움직인 자산 순서로 드러난다.
+                        headline(r).leeoStagger(0)
+                        breakdown(r).leeoStagger(1)
+                        if !r.movers.isEmpty { movers(r).leeoStagger(2) }
                     }
                 }
                 reminderCard

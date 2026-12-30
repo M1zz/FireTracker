@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import SwiftData
 import Charts
 
@@ -111,6 +112,8 @@ struct TrendView: View {
                 .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
+            // 피사계 심도 — 기록 시트가 뜬 동안 여정 화면이 뒤로 물러난다.
+            .leeoDepth(showingHistory)
             .background(Theme.bg.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showingHistory) { SnapshotsView() }

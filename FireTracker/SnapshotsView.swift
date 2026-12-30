@@ -55,7 +55,7 @@ struct SnapshotsView: View {
                     .foregroundStyle(Theme.textPrimary)
                 Text(String(localized: "저축률 \(Fmt.percent(s.savingsRate, fraction: 0)) · 자산 \(s.entryList.count)개")
                      + (s.note.isEmpty ? "" : " · \(s.note == "자동 기록" ? String(localized: "자동 기록") : s.note)"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Spacer()
@@ -76,7 +76,7 @@ struct SnapshotsView: View {
                 .foregroundStyle(Theme.textPrimary)
             Text("자산 탭에서 자산을 등록하면\n변동이 생길 때마다 자동으로 기록이 쌓입니다.")
                 .multilineTextAlignment(.center)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -133,7 +133,7 @@ struct SnapshotDetail: View {
                     Text("패시브 인컴 (\(Fmt.unit))")
                 } footer: {
                     Text("이 기록 시점의 월 배당·이자·월세 합계예요. 여정 탭 ‘패시브 인컴’ 차트의 점이 이 값입니다. 잘못 기록됐다면 고쳐서 저장하세요.")
-                        .font(.caption)
+                        .font(.body)
                 }
                 Section("저장된 자산 내역") {
                     ForEach(snapshot.entryList.sorted { $0.amount > $1.amount }) { entry in
@@ -143,21 +143,21 @@ struct SnapshotDetail: View {
                                 .frame(width: 8, height: 8)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.name.isEmpty ? entry.assetClass.label : entry.name)
-                                    .font(.subheadline)
+                                    .font(.body)
                                     .foregroundStyle(Theme.textPrimary)
                                 Text(entry.assetClass.label)
-                                    .font(.caption2)
+                                    .font(.body)
                                     .foregroundStyle(Theme.textSecond)
                             }
                             Spacer()
                             Text(Fmt.money(entry.amount))
-                                .font(.subheadline.monospacedDigit())
+                                .font(.body.monospacedDigit())
                                 .foregroundStyle(Theme.textSecond)
                         }
                     }
                     if snapshot.entryList.isEmpty {
                         Text("저장된 자산이 없습니다.")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
@@ -176,7 +176,7 @@ struct SnapshotDetail: View {
                         }
                 } footer: {
                     Text("이 기록만 지워지고 자산 목록에는 영향이 없어요. 여정 탭 그래프에서도 빠집니다.")
-                        .font(.caption)
+                        .font(.body)
                 }
             }
             .navigationTitle(Fmt.date(snapshot.date))

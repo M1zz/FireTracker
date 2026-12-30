@@ -688,10 +688,10 @@ struct MarketMoodRow: View {
                         ProgressView().controlSize(.mini)
                     }
                 }
-                .font(.subheadline)
+                .font(.body)
                 if let snap {
                     Text(snap.mood.guide)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }

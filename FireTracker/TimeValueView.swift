@@ -197,7 +197,7 @@ struct TimeSimSection: View {
             } footer: {
                 Text(String(localized: "지금 1시간을 팔면 \(horizon)년 뒤 \(tvHours(usableBoughtBack))으로 돌아와요")
                      + (boughtHours > 0 ? String(localized: " · 하루 순증 \(netGain >= 0 ? "+" : "−")\(tvHours(abs(netGain)))") : ""))
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(usableBoughtBack < 1 ? Theme.negative : Theme.textSecond)
             }
         }
@@ -232,7 +232,7 @@ struct TimeSimSection: View {
             }
             return String(localized: "지금은 시급에 투자할 때")
         }
-        return String(localized: "저장이 유리한 구간 — 전환점을 지났어요")
+        return String(localized: "저장이 유리한 구간: 전환점을 지났어요")
     }
 
     // 조작 패널 — 예전 카드마다 흩어져 있던 입력칸을 한곳에.
@@ -284,7 +284,7 @@ struct TimeSimSection: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Text("같은 '시급'이라도 셋이 다 달라요. 뭘 할지 정할 땐 평균이 아니라 한계 시급을 봐야 해요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -295,7 +295,7 @@ struct TimeSimSection: View {
                 Text("주 투입시간엔 근무만이 아니라 출퇴근·준비·업무 생각까지 넣어야 정직한 시급이 나와요.")
                 Text("한계 시급은 지금 1시간을 더 넣으면 실제로 더 들어오는 돈이에요. 따로 정하지 않으면 회계적 시급을 그대로 써요.")
             }
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(Theme.textSecond)
             .fixedSize(horizontal: false, vertical: true)
 
@@ -313,7 +313,7 @@ struct TimeSimSection: View {
                 // 시급은 '일하는 시간'에만 적용되는 국소 밀도라, 하루 전체로 펴면 3분의 1 수준으로 내려간다.
                 let localShare = monthlyHours / (30.44 * 24)
                 Text("시급은 일하는 시간에만 붙는 국소 밀도예요. 하루 24시간 전체로 펴면 시간당 \(tvWon(accountingWage * localShare)) 수준이에요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -330,7 +330,7 @@ struct TimeSimSection: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Text("하루는 누구나 24시간이지만 두께는 달라요. 저가치 시간을 돈으로 사서 없애면 하루가 두꺼워져요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -340,10 +340,10 @@ struct TimeSimSection: View {
             Divider().overlay(Theme.hairline)
 
             Text("시간을 돌려받는 지출")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
             Text("외식·쇼핑처럼 시간이 돌아오지 않는 지출은 여기 넣지 않아요. 밀도와 상관이 없거든요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -357,7 +357,7 @@ struct TimeSimSection: View {
 
             if buys.isEmpty {
                 Text("위 칩을 눌러 시간을 사는 지출을 넣어 보세요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else {
                 densityResult
@@ -366,7 +366,7 @@ struct TimeSimSection: View {
             Divider().overlay(Theme.hairline)
 
             Text("예시로 확인하기")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textSecond)
             scenarioChips
         }
@@ -379,7 +379,7 @@ struct TimeSimSection: View {
         return VStack(spacing: 6) {
             HStack(spacing: 8) {
                 TextField("이름", text: nameBinding(idx))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Spacer(minLength: 4)
                 Picker("", selection: cycleBinding(idx)) {
@@ -401,27 +401,27 @@ struct TimeSimSection: View {
                     .keyboardType(.numberPad)
                     .accessibilityLabel("가격")
                     .multilineTextAlignment(.trailing)
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 Text("\(Fmt.unit) →")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 TextField("0", text: hoursBinding(idx).asciiNumber)
                     .keyboardType(.decimalPad)
                     .accessibilityLabel("시간")
                     .multilineTextAlignment(.trailing)
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .frame(maxWidth: 70)
                 Text("시간")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             // 이 줄만 놓고 본 산 시급 — 번 시급보다 싸야 남는 장사다.
             if buys[idx].boughtWage > 0 {
                 let cheap = buys[idx].boughtWage < earnWage
                 Text("산 시급 \(tvWon(buys[idx].boughtWage)) · 내 시급보다 \(cheap ? String(localized: "싸요") : String(localized: "비싸요"))")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(cheap ? Theme.positive : Theme.negative)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -440,7 +440,7 @@ struct TimeSimSection: View {
                         buys.append(TimeBuy(name: p.name, cost: p.cost, hours: p.hours, cycle: p.cycle))
                     } label: {
                         Text("+ \(p.name)")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
                             .background(Theme.surfaceHigh)
@@ -478,7 +478,7 @@ struct TimeSimSection: View {
                         buys = s.buys()
                     } label: {
                         Text(s.label)
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
                             .background(Theme.accentSoft)
@@ -528,26 +528,26 @@ struct TimeSimSection: View {
                         .foregroundStyle(Theme.textPrimary)
                 } trailing: {
                     Text("밀도 ×\(Fmt.fixed(density, 2))")
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .font(.system(.body, design: .rounded).weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
                 densityBar
                 Text("하루 24시간 + 돈으로 되찾은 \(tvHours(boughtHours))")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
 
             // 밀도는 빌려서도 오른다. 진짜로 늘었는지는 순증이 답한다.
             VStack(alignment: .leading, spacing: 6) {
                 Text("순증")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 Text("\(gain >= 0 ? "+" : "−")\(tvHours(abs(gain)))")
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .foregroundStyle(up ? Theme.positive : (flat ? Theme.textSecond : Theme.negative))
                     .contentTransition(.numericText())
                 Text(densityVerdict)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -555,12 +555,12 @@ struct TimeSimSection: View {
             HStack(alignment: .top, spacing: 10) {
                 tvStat(String(localized: "번 시급"), tvWon(earnWage), sub: String(localized: "내 시간을 판 값"))
                 tvStat(String(localized: "산 시급"), tvWon(boughtWage), sub: String(localized: "남의 시간을 산 값"))
-                tvStat(String(localized: "환율 배율"), wageRatio > 0 ? "×\(Fmt.fixed(wageRatio, 2))" : "—",
+                tvStat(String(localized: "환율 배율"), wageRatio > 0 ? "×\(Fmt.fixed(wageRatio, 2))" : "-",
                        sub: String(localized: "번 ÷ 산"), tint: up ? Theme.positive : (flat ? Theme.textSecond : Theme.negative))
             }
 
             Text("하루 기준으로 지출 \(tvWon(boughtCost)) · 되찾은 시간 \(tvHours(boughtHours))")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
     }
@@ -605,14 +605,14 @@ struct TimeSimSection: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Text("자산 수익은 내 시간을 한 시간도 팔지 않고 들어온 돈이에요. 번 시급이 사실상 무한대라, 이 돈으로 산 시간은 전부 순증이 돼요. 부피 없는 질량인 셈이에요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .top, spacing: 10) {
                 tvStat(String(localized: "FIRE 시급"), tvWon(fireWage), sub: String(localized: "자산 \(Fmt.money(netWorth)) 기준"),
                        tint: Theme.positive)
                 tvStat(String(localized: "월 자산수익"), tvWon(monthlyAssetIncome), sub: String(localized: "연 \(Fmt.percent(annualReturn)) 가정"))
-                tvStat(String(localized: "살 수 있는 시간"), hoursFromAssets > 0 ? String(localized: "월 \(tvHours(hoursFromAssets))") : "—",
+                tvStat(String(localized: "살 수 있는 시간"), hoursFromAssets > 0 ? String(localized: "월 \(tvHours(hoursFromAssets))") : "-",
                        sub: String(localized: "지금 산 시급 기준"), tint: Theme.accent)
             }
             if fireWage > 0 && marginalWage > 0 {
@@ -620,7 +620,7 @@ struct TimeSimSection: View {
                 Text(share >= 1
                      ? "자산이 버는 시급이 내 한계 시급을 넘었어요. 시간을 팔지 않아도 되는 구간이에요."
                      : "자산이 내 한계 시급의 \(Fmt.percent(share))만큼을 대신 벌고 있어요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -637,12 +637,12 @@ struct TimeSimSection: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Text("돈은 내 시급이 아니라 시장 시급으로 저장돼요. 시급이 오르는 동안 판 시간은 나중에 헐값이 되죠. 자산수익률 r과 시급성장률 g의 싸움이에요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("성장 둔화는 시급이 오르는 속도가 해마다 얼마씩 꺾이는지예요. 8%면 올해 9%였던 성장률이 내년엔 8.3%가 돼요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -651,7 +651,7 @@ struct TimeSimSection: View {
                     .font(.system(.title3, design: .rounded).weight(.bold))
                     .foregroundStyle(g0 > annualReturn ? Theme.accentText : Theme.positive)
                 Text(crossoverBody)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -717,7 +717,7 @@ struct TimeSimSection: View {
             tvLegend(Theme.accent, String(localized: "시급성장률 g"))
             tvLegend(Theme.positive, String(localized: "자산수익률 r"))
         }
-        .font(.caption2)
+        .font(.body)
     }
 
     private var crossoverHeadline: String {
@@ -728,7 +728,7 @@ struct TimeSimSection: View {
             }
             return String(localized: "지금은 시급에 투자할 때")
         }
-        return String(localized: "이미 저장이 유리한 구간 — FIRE 전환점을 지났어요")
+        return String(localized: "이미 저장이 유리한 구간: FIRE 전환점을 지났어요")
     }
 
     private var crossoverBody: String {
@@ -748,12 +748,12 @@ struct TimeSimSection: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
             Text("미래의 1시간은 팔 때 비싸고, 지금의 1시간은 팔지 않을 때 비싸요. 시급과 기회비용이 다르기 때문이에요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("나이가 들수록 같은 1시간을 실제로 쓸 수 있는 몫이 줄어요. 그만큼 미래 시간을 깎아서 봐요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -763,13 +763,13 @@ struct TimeSimSection: View {
                 // 판 경우 — 돈은 r로 불지만, 되살 때 값은 g로 더 빨리 오른다.
                 VStack(alignment: .leading, spacing: 4) {
                     Text("지금 1시간을 팔면")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     Text("\(horizon)년 뒤 \(tvHours(usable))으로 돌아와요")
                         .font(.system(.title3, design: .rounded).weight(.bold))
                         .foregroundStyle(usable < 1 ? Theme.negative : Theme.positive)
                     Text(String(localized: "\(tvWon(marginalWage))을 받아 연 \(Fmt.percent(annualReturn))로 굴리면 \(tvWon(marginalWage * pow(1 + annualReturn, Double(horizon))))이 되지만, 그때 시급은 \(tvWon(futureWage))이에요. 되사면 \(tvHours(back)), 체력 할인까지 넣으면 \(tvHours(usable))이에요.").josa)
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -777,14 +777,14 @@ struct TimeSimSection: View {
                 // 안 판 경우 — 그 시간을 시급에 넣으면 1시간은 그대로 남고, 가격만 오른다.
                 VStack(alignment: .leading, spacing: 4) {
                     Text("팔지 않고 시급에 투자하면")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                     Text("1시간이 \(tvWon(futureWage))짜리로 남아요")
                         .font(.system(.title3, design: .rounded).weight(.bold))
                         .foregroundStyle(Theme.accentText)
                     if marginalWage > 0 {
                         Text("지금 시급의 \(Fmt.fixed(futureWage / marginalWage, 1))배예요. 지금 1시간의 진짜 가격은 오늘 시급이 아니라, 그 시간이 올려 줄 미래 시급이에요.")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -809,14 +809,14 @@ struct TimeSimSection: View {
     private var conclusionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("두 줄 결론", systemImage: "quote.opening")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textSecond)
             Text("시급이 오르는 동안엔 시간을 팔지 말고 시급에 투자할 것.")
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
             Text("팔아서 만든 돈은 내 시간이 아니라 남의 시간을 사는 데만 쓸 것.")
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -903,7 +903,7 @@ struct TimeSimSection: View {
         VStack(alignment: .trailing, spacing: 2) {
             HStack(spacing: 8) {
                 Text(label)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 Spacer()
                 TextField(placeholder, text: money ? text.commaGrouped : text.asciiNumber)
@@ -913,13 +913,13 @@ struct TimeSimSection: View {
                     .foregroundStyle(Theme.textPrimary)
                     .frame(maxWidth: 150)
                 Text(suffix)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             // 큰 금액은 콤마만으론 안 읽혀서 한글 단위를 아래에 붙인다.
             if money, !Fmt.numbersOnly, let v = Double(text.wrappedValue), v > 0 {
                 Text("= \(Fmt.money(v))")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -929,15 +929,15 @@ struct TimeSimSection: View {
                         tint: Color = Theme.textPrimary) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Text(value)
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(tint)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(sub)
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond.opacity(0.8))
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -956,10 +956,10 @@ struct TimeSimSection: View {
                               color: Color, caption: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             AdaptiveRow {
-                Text(label).font(.caption).foregroundStyle(Theme.textSecond)
+                Text(label).font(.body).foregroundStyle(Theme.textSecond)
             } trailing: {
                 Text(caption)
-                    .font(.system(.caption, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             }
             GeometryReader { geo in

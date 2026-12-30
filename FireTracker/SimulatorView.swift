@@ -255,7 +255,7 @@ struct SimulatorView: View {
 // 모든 계산의 [해석·저장] 시트 맨 아래에 붙는 안내.
 var simDisclaimer: some View {
     Text("입력값을 바탕으로 계산한 참고용 결과예요. 세금·수수료·시장 변동에 따라 실제와 다를 수 있습니다.")
-        .font(.caption2)
+        .font(.body)
         .foregroundStyle(Theme.textSecond)
         .frame(maxWidth: .infinity, alignment: .leading)
 }
@@ -268,7 +268,7 @@ private func simActionButton(title: String, done: Bool,
     Button { isPresented.wrappedValue = true } label: {
         HStack(spacing: 8) {
             Image(systemName: done ? "checkmark.circle.fill" : "plus.circle.fill")
-            Text(title).font(.subheadline.weight(.semibold))
+            Text(title).font(.body.weight(.semibold))
             Spacer()
             if !done { Image(systemName: "arrow.forward") }
         }
@@ -290,10 +290,10 @@ private func simActionButton(title: String, done: Bool,
 func simStat(_ label: String, _ value: String, tint: Color = Theme.textPrimary) -> some View {
     VStack(alignment: .leading, spacing: 3) {
         Text(label)
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(Theme.textSecond)
         Text(value)
-            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+            .font(.system(.body, design: .rounded).weight(.semibold))
             .foregroundStyle(tint)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -479,7 +479,7 @@ struct SimLeverPanel<Trailing: View, Footer: View>: View {
                             withAnimation { proxy.scrollTo(l.id, anchor: .center) }
                         } label: {
                             Text(LocalizedStringKey(l.name))
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(on ? Theme.textPrimary : Theme.surfaceHigh)
@@ -504,7 +504,7 @@ struct SimLeverPanel<Trailing: View, Footer: View>: View {
                         o.action()
                     } label: {
                         Text(LocalizedStringKey(o.id))
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 7)
                             .background(o.selected ? Theme.accent.opacity(0.2) : Theme.surface)
@@ -549,7 +549,7 @@ struct SimPanelButton: View {
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: icon)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textSecond)
         }
         .buttonStyle(.plain)
@@ -570,14 +570,14 @@ struct SimResultHeader: View {
                     Image(systemName: icon).foregroundStyle(tint)
                 }
                 Text(title)
-                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .font(.system(.body, design: .rounded, weight: .bold))
                     .foregroundStyle(tint)
             }
         } trailing: {
             // 해석·가정·저장은 따로 띄워 차트 자리를 지킨다.
             Button(action: onInfo) {
                 Label("해석·저장", systemImage: "doc.text")
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(Theme.surfaceHigh, in: Capsule())
@@ -644,7 +644,7 @@ private func simLegend(_ color: Color, _ text: String) -> some View {
         Circle().fill(color).frame(width: 7, height: 7)
         Text(text).foregroundStyle(Theme.textSecond)
     }
-    .font(.caption2)
+    .font(.body)
 }
 
 // MARK: - 생애주기 자산 시뮬레이션
@@ -1071,12 +1071,12 @@ private struct LifecycleSimSection: View {
                         } icon: {
                             Image(systemName: icon)
                         }
-                        .font(.system(.subheadline, design: .rounded, weight: .bold))
+                        .font(.system(.body, design: .rounded, weight: .bold))
                         .foregroundStyle(tint)
                         Spacer(minLength: 0)
                         Button { showInfo = true } label: {
                             Label("해석·저장", systemImage: "doc.text")
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(Theme.surface, in: Capsule())
@@ -1107,24 +1107,24 @@ private struct LifecycleSimSection: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Text(v.reason)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                 // A — 분기점 설명: 곡선이 왜 휘는지.
                 if let cross = result.crossoverAge, cross < a.retire {
-                    Text("\(cross)세부터는 한 해 투자수익이 저축보다 커져요 — 여기서부터 돈이 당신 대신 법니다. 곡선이 직선에서 지수로 휘는 지점이에요.")
-                        .font(.caption)
+                    Text("\(cross)세부터는 한 해 투자수익이 저축보다 커져요. 여기서부터 돈이 당신 대신 법니다. 곡선이 직선에서 지수로 휘는 지점이에요.")
+                        .font(.body)
                         .foregroundStyle(Theme.positive)
                 }
                 // C — 밴드 설명: 단일 선은 환상, 띠가 현실.
-                Text("음영은 수익률이 해마다 출렁일 때의 ‘가운데 50%’ 범위예요(연 변동성 \(volatilityPct.isEmpty ? "0" : volatilityPct)% 가정). 미래는 선 하나가 아니라 이 폭 안에서 움직여요 — 시간이 갈수록 넓어지죠.")
-                    .font(.caption)
+                Text("음영은 수익률이 해마다 출렁일 때의 ‘가운데 50%’ 범위예요(연 변동성 \(volatilityPct.isEmpty ? "0" : volatilityPct)% 가정). 미래는 선 하나가 아니라 이 폭 안에서 움직여요, 시간이 갈수록 넓어지죠.")
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 Text("파란 선은 모으는 시기, 주황 선은 쓰는 시기예요. 값을 바꾸면 바꾸기 전 곡선이 회색 점선으로 남아요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 if scaleReturns {
-                    Text("‘규모별 수익률’ 가정이 켜져 있어요 — 자산이 클수록 연 수익률을 +0.5~1.5%p 더해 계산한 낙관 시나리오예요(Fagereng 2020·Piketty). 실제로 그 초과수익엔 더 큰 리스크가 따라요.")
-                        .font(.caption)
+                    Text("‘규모별 수익률’ 가정이 켜져 있어요. 자산이 클수록 연 수익률을 +0.5~1.5%p 더해 계산한 낙관 시나리오예요(Fagereng 2020·Piketty). 실제로 그 초과수익엔 더 큰 리스크가 따라요.")
+                        .font(.body)
                         .foregroundStyle(Color("OrangeText"))
                 }
             }
@@ -1136,17 +1136,17 @@ private struct LifecycleSimSection: View {
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
                 Text("수익률 변동성")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 volatilityPresets
                 // B — 규모별 수익률 토글(낙관 가정).
                 Toggle(isOn: $scaleReturns) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("규모별 수익률 가정")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Theme.textPrimary)
                         Text("자산이 클수록 연 수익률 +0.5~1.5%p (낙관)")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
@@ -1155,7 +1155,7 @@ private struct LifecycleSimSection: View {
                 // 세후 값이 어느 나라 규칙에서 나왔는지, 근거는 무엇인지.
                 TakeHomeRow(gross: Double(grossSalary) ?? 0, saved: $taxRegion)
                 Text("나이·자산·수익률·패시브 인컴은 설정과 등록한 자산에서 처음 한 번 채워지고, 여기서 바꾸면 이 계산에만 반영됩니다.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1274,7 +1274,7 @@ private struct LifecycleSimSection: View {
             Text("\(ages.end)세에 \(endText(b.end, b.depletionAge)) → \(endText(r.end, r.depletionAge))")
                 .foregroundStyle(better ? Theme.positive : Theme.negative)
         }
-        .font(.caption.weight(.medium))
+        .font(.body.weight(.medium))
         .foregroundStyle(Theme.textPrimary)
         .monospacedDigit()
     }
@@ -1285,7 +1285,7 @@ private struct LifecycleSimSection: View {
             ForEach([(String(localized: "보수 8%"), "8"), (String(localized: "균형 12%"), "12"), (String(localized: "공격 18%"), "18")], id: \.0) { label, value in
                 Button { volatilityPct = value } label: {
                     Text(label)
-                        .font(.caption.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
                         .background(volatilityPct == value ? Theme.accent.opacity(0.25) : Theme.surfaceHigh)
@@ -1306,7 +1306,7 @@ private struct LifecycleSimSection: View {
                 HStack(spacing: 8) {
                     Image(systemName: reflected ? "checkmark.circle.fill" : "target")
                     Text(reflected ? "내 목표에 반영됨" : "이 값을 내 목표에 반영")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                     Spacer()
                     if !reflected { Image(systemName: "arrow.forward") }
                 }
@@ -1546,7 +1546,7 @@ private struct MortgageSimSection: View {
                 // 총 이자 · 총 상환액 · 월 상환액은 바로 뒤 본 화면에 있다 — 여기서는 방식의 뜻만 푼다.
                 SimInfoCard(title: String(localized: "상환 방식")) {
                     Text(methodNote)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -1579,9 +1579,9 @@ private struct MortgageSimSection: View {
 
     private var methodNote: String {
         switch method {
-        case .equalPayment:   return String(localized: "원리금균등 — 매달 같은 금액을 내요. 초반엔 이자 비중이 크고, 갈수록 원금 비중이 커져요.")
-        case .equalPrincipal: return String(localized: "원금균등 — 원금을 매달 같은 만큼 갚아 첫 달 부담이 크지만, 총 이자는 원리금균등보다 적어요.")
-        case .bullet:         return String(localized: "만기일시 — 매달 이자만 내고 원금은 마지막에 한 번에 갚아요. 총 이자가 가장 커요.")
+        case .equalPayment:   return String(localized: "원리금균등: 매달 같은 금액을 내요. 초반엔 이자 비중이 크고, 갈수록 원금 비중이 커져요.")
+        case .equalPrincipal: return String(localized: "원금균등: 원금을 매달 같은 만큼 갚아 첫 달 부담이 크지만, 총 이자는 원리금균등보다 적어요.")
+        case .bullet:         return String(localized: "만기일시: 매달 이자만 내고 원금은 마지막에 한 번에 갚아요. 총 이자가 가장 커요.")
         }
     }
 
@@ -1786,7 +1786,7 @@ private struct SavingsSimSection: View {
             } footer: {
                 if goalValue > 0, maturity < goalValue {
                     Text("목표까지 \(Fmt.money(goalValue - maturity)) 부족해요. 기간·납입액·이자율을 올려보세요.")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -1805,7 +1805,7 @@ private struct SavingsSimSection: View {
                     // 한글 단위 모드에서만 전체 숫자를 보조로. ('숫자만' 모드면 위와 중복이라 생략)
                     if !Fmt.numbersOnly {
                         Text("= \(Fmt.moneyFull(maturity))")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                     // 원금 vs 이자 구성 — 한 막대.
@@ -1832,7 +1832,7 @@ private struct SavingsSimSection: View {
                     }
                     if kind == .parking {
                         Text("파킹·CMA는 매일 이자가 붙어 월 복리로 근사해서 계산해요.")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
@@ -2146,7 +2146,7 @@ private struct InvestForecastSection: View {
                         .foregroundStyle(Theme.textSecond)
                     Text("자산 탭에 자산을 등록하면\n앞으로의 흐름을 예측해드려요.")
                         .multilineTextAlignment(.center)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -2166,7 +2166,7 @@ private struct InvestForecastSection: View {
                     EmptyView()
                 } footer: {
                     Text("음영은 열에 여덟이 들어오는 범위예요. 기간이 길수록 넓어져요.")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -2180,14 +2180,14 @@ private struct InvestForecastSection: View {
                             .font(.system(.title2, design: .rounded, weight: .bold))
                             .foregroundStyle(Theme.accentText)
                         Text("보수적 \(Fmt.money(last.low)) ~ 낙관적 \(Fmt.money(last.high))")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                     if let year1 = band.first(where: { $0.month >= 12 }) {
                         simStat(String(localized: "1년 후 (중앙값)"), Fmt.money(year1.mid))
                     }
                     Text("지금 자산을 종류별로 나눠, 해마다 출렁이는 수익률로 200번 굴려 본 결과예요. 가운데 선은 중앙값, 음영은 하위 10% ~ 상위 10% 범위예요. 정확한 예언이 아니라 ‘이 정도 범위’ 감각용이에요.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -2305,11 +2305,11 @@ private struct InvestForecastSection: View {
                         .fill(Color(hexCode: a.assetClass.colorHex))
                         .frame(width: 8, height: 8)
                     Text(a.assetClass.label)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                     if a.fromHistory {
                         Text("기록 기반")
-                            .font(.caption2.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(Theme.accent.opacity(0.15))
@@ -2319,16 +2319,16 @@ private struct InvestForecastSection: View {
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(Fmt.money(a.current))
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .font(.system(.body, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                         Text("연 \(pct2(a.mu))% ± \(pct2(a.sigma))%")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                     }
                 }
             }
             Text("‘기록 기반’은 여정 탭에 쌓인 기록으로 수익률을 보정한 종류예요. 기록에는 저축 입금도 섞여 있어 실제 수익률보다 높게 잡힐 수 있고, 그래서 종류별 일반값과 반반 섞어 계산합니다.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -2481,7 +2481,7 @@ private struct WageSimSection: View {
                     singleEntryCard(only)
                 }
                 Text(sourceNote)
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 simDisclaimer
@@ -2508,13 +2508,13 @@ private struct WageSimSection: View {
         if rows.count == 1, let only = rows.first {
             VStack(spacing: 8) {
                 Text("\(yearLabel(only.year))년 \(country.money(only.nominal))은")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 Text("지금 \(country.money(only.realToday))")
                     .font(.system(.title2, design: .rounded, weight: .bold))
                     .foregroundStyle(Theme.accentText)
                 Text("다른 해의 월급도 한 줄 더 넣으면 구매력 변화가 보여요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                     .multilineTextAlignment(.center)
             }
@@ -2525,7 +2525,7 @@ private struct WageSimSection: View {
                     .foregroundStyle(Theme.textSecond)
                 Text("기억나는 해의 월급을 두 개 이상 넣으면\n물가를 뺀 구매력 변화가 보여요.")
                     .multilineTextAlignment(.center)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
                 HStack(spacing: 8) {
                     if country.code == "KR" {
@@ -2540,7 +2540,7 @@ private struct WageSimSection: View {
     private func capsuleButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Theme.surfaceHigh)
@@ -2617,7 +2617,7 @@ private struct WageSimSection: View {
                 .tint(Theme.accent)
             }
             Text("기억나는 해의 월급만 적어도 돼요. 세전·세후 중 하나로만 통일하면 비교는 정확해요. 금액은 \(country.name) 통화 기준이에요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
 
             ForEach(entries.sorted { $0.year < $1.year }) { entry in
@@ -2639,7 +2639,7 @@ private struct WageSimSection: View {
                     addYear(newYear)
                 } label: {
                     Label("추가", systemImage: "plus.circle.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.accentText)
                 }
                 .buttonStyle(.plain)
@@ -2650,7 +2650,7 @@ private struct WageSimSection: View {
                     fillExample()
                 } label: {
                     Text("예시로 채워보기")
-                        .font(.caption.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
                         .background(Theme.surfaceHigh)
@@ -2661,11 +2661,11 @@ private struct WageSimSection: View {
                 .buttonStyle(.plain)
             } else if entries.isEmpty {
                 Text("연도를 고르고 그때 받던 월급을 적어보세요. 두 해 이상이면 구매력 변화가 보여요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } else if !entries.contains(where: { $0.year >= baseYear }) {
                 Text("지금 월급도 넣으면 최근 물가(\(yearLabel(baseYear))년)까지 이어서 볼 수 있어요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
         }
@@ -2678,7 +2678,7 @@ private struct WageSimSection: View {
         let rowID = entries[idx].id
         return HStack(spacing: 10) {
             Text("\(yearLabel(entries[idx].year))년")
-                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textSecond)
                 .frame(width: 62, alignment: .leading)
             TextField("0", text: amountBinding(idx).commaGrouped)
@@ -2688,7 +2688,7 @@ private struct WageSimSection: View {
                 .font(.system(.body, design: .rounded).weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
             Text(country.symbol.trimmingCharacters(in: .whitespaces))
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Button {
                 entries.removeAll { $0.id == rowID }
@@ -2765,7 +2765,7 @@ private struct WageSimSection: View {
                     .foregroundStyle(Theme.textPrimary)
             } trailing: {
                 Text("\(yearLabel(span.first.year)) → \(yearLabel(span.last.year))년")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             }
             Text("\(up ? "▲" : "▼") \(Fmt.percent(abs(change)))")
@@ -2775,7 +2775,7 @@ private struct WageSimSection: View {
             Text(up
                  ? "물가를 빼고 봐도 \(span.years)년 동안 실제 살 수 있는 양이 늘었어요."
                  : "월급은 올랐어도 물가가 더 올라서, 실제 살 수 있는 양은 줄었어요.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -2795,11 +2795,11 @@ private struct WageSimSection: View {
         VStack(alignment: .leading, spacing: 5) {
             AdaptiveRow {
                 Text(label)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Theme.textSecond)
             } trailing: {
                 Text(country.money(value))
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
             }
             GeometryReader { geo in
@@ -2872,38 +2872,38 @@ private struct WageSimSection: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text("\(yearLabel(r.year))년")
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .font(.system(.body, design: .rounded).weight(.semibold))
                             .foregroundStyle(Theme.textPrimary)
                             .frame(width: 62, alignment: .leading)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(country.money(r.nominal))
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                .font(.system(.body, design: .rounded).weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary)
                             Text(realMode == .today
                                  ? "지금 돈으로 \(country.money(r.realToday))"
                                  : "실질 \(country.money(r.realIndexed)) (2020년 기준)")
-                                .font(.caption2)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                         }
                         Spacer()
                         if let real = r.realRate {
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text("\(real >= 0 ? "▲" : "▼") \(Fmt.percent(abs(real)))")
-                                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                    .font(.system(.body, design: .rounded).weight(.semibold))
                                     .foregroundStyle(real >= 0 ? Theme.rise : Theme.fall)
                                 Text(r.gapYears > 1 ? "실질 · 연평균" : "실질")
-                                    .font(.caption2)
+                                    .font(.body)
                                     .foregroundStyle(Theme.textSecond)
                             }
                         } else {
                             Text("시작")
-                                .font(.caption2)
+                                .font(.body)
                                 .foregroundStyle(Theme.textSecond)
                         }
                     }
                     if let n = r.nominalRate, let i = r.inflationRate {
                         Text("내 인상 \(signed(n)) · 물가 \(signed(i))\(r.gapYears > 1 ? String(localized: " (\(r.gapYears)년 연평균)") : "")")
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Theme.textSecond)
                             .padding(.leading, 62)
                     }
@@ -2953,11 +2953,11 @@ private struct WageSimSection: View {
             Text(realTotal >= 0
                  ? "지금 월급 \(country.money(span.last.nominal))은 \(yearLabel(span.first.year))년 월급을 오늘 물가로 옮긴 \(country.money(span.first.realToday))보다 \(country.money(abs(lost))) 많아요."
                  : "지금 월급 \(country.money(span.last.nominal))은 \(yearLabel(span.first.year))년 월급을 오늘 물가로 옮긴 \(country.money(span.first.realToday))보다 \(country.money(abs(lost))) 적어요. 그만큼 구매력이 깎인 셈이에요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
             Text("실질임금 = 명목임금 ÷ 소비자물가지수 × 100. 인상률이 그해 물가상승률보다 낮으면 실질임금은 마이너스예요.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -2968,13 +2968,13 @@ private struct WageSimSection: View {
     private func singleEntryCard(_ r: WageRow) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("\(yearLabel(r.year))년 \(country.money(r.nominal))은")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
             Text("지금 \(country.money(r.realToday))")
                 .font(.system(.title2, design: .rounded, weight: .bold))
                 .foregroundStyle(Theme.accentText)
             Text("\(yearLabel(r.year))년 → \(yearLabel(baseYear))년 물가가 \(Fmt.percent(country.inflation(from: r.year, to: baseYear))) 올랐어요. 다른 해의 월급도 한 줄 더 넣으면 구매력 변화를 볼 수 있어요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -3016,7 +3016,7 @@ private struct ForecastAICard: View {
             }
             if let summary {
                 Text(summary)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
             } else if !loading {
@@ -3026,14 +3026,14 @@ private struct ForecastAICard: View {
                     HStack(spacing: 6) {
                         Image(systemName: "text.bubble")
                         Text(failed ? "다시 시도" : "이 예측, 어떻게 읽어야 할까?")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                     }
                     .foregroundStyle(Theme.accentText)
                 }
                 .buttonStyle(.borderless)
             }
             Text("기기 안에서 동작하는 애플 파운데이션 모델의 참고용 해석이에요. 투자 조언이 아닙니다.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(Theme.textSecond)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -3121,7 +3121,7 @@ private struct MoneyPowerSection: View {
             } footer: {
                 if let d = doublingYears {
                     Text("벌어들인 몫을 계속 다시 굴리면 약 \(Fmt.number(d.rounded()))년 뒤 두 배가 돼요.")
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(Theme.textSecond)
                 }
             }
@@ -3132,13 +3132,13 @@ private struct MoneyPowerSection: View {
             SimSheet(title: String(localized: "해석·저장")) {
                 SimInfoCard(title: String(localized: "이 숫자를 부르는 말")) {
                     Text("기회비용이라고 해요. 이 돈을 쓰거나 남에게 빌려주는 동안, 이만큼을 벌 기회를 내려놓는다는 뜻이에요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 SimInfoCard(title: String(localized: "누가 이 돈을 빌려 간다면")) {
                     Text("한 달에 \(Fmt.money(month)), 1년에 \(Fmt.money(perYear))보다 덜 받으면 손해예요. 모아 둔 돈에서 주든 빌린 돈에서 주든 내려놓는 몫은 같아요. 다만 빌린 돈의 이자율이 이 수익률보다 높으면, 빌려서 주는 쪽이 그 차이만큼 더 비싸요.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

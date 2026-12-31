@@ -580,6 +580,8 @@ final class ForegroundNotificationPresenter: NSObject, UNUserNotificationCenterD
     }
 
     /// 매도 알림을 누르면 그냥 앱만 열지 않고, 그 종목과 할 일을 바로 보여 준다.
+    /// `@MainActor` 가 없으면 끝났다는 답이 메인 밖에서 나가 UIKit 이 앱을 멈춘다(알림을 누르면 꺼짐).
+    @MainActor
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse) async {
         guard let raw = response.notification.request.content.userInfo["sellAssetKey"] as? String,

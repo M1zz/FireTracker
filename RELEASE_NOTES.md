@@ -4,8 +4,9 @@
 
 ### 앱스토어 (한국어)
 
+알림을 눌렀을 때 앱이 꺼지던 문제를 고쳤어요
 작던 글자를 키워 더 읽기 편해졌어요
-알림을 눌러도 앱이 꺼지지 않아요
+위젯에서 퇴사일이 더 크게 보여요
 
 ### App Store (Arabic)
 
@@ -14,13 +15,15 @@
 
 ### App Store (en)
 
-Small text is now larger, easier to read
-Tapping a notification no longer crashes
+Fixed a crash when tapping a notification
+Small text is larger and easier to read
+Your quit date is easier to read in widgets
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
-Tapping a notification no longer crashes
+Fixed a crash when tapping a notification
+Small text is larger and easier to read
+Your quit date is easier to read in widgets
 
 ### App Store (zh-Hans)
 
